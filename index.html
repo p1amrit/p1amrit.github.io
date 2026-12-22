@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#02050b">
+  <title>Amrit Gupta — Full-Stack Developer</title>
+  <meta name="description" content="Amrit Kumar Gupta builds web and Android apps. Explore CardPay, VIZOR, Luvdo and Folio, see the tools behind them and get in touch.">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <span class="halo-pointer" aria-hidden="true"></span>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="definitions">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.4" y="4.5" width="19.2" height="15" rx="3.4"/><path d="m3.5 6.5 7 5.2a2.5 2.5 0 0 0 3 0l7-5.2"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.56 11.56 0 0 0-3.66 22.53c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.09 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.27 3.36.97.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.29-5.27-5.72 0-1.26.45-2.29 1.19-3.1-.12-.3-.51-1.48.11-3.07 0 0 .97-.31 3.18 1.19a10.98 10.98 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.59.23 2.77.11 3.07.74.81 1.19 1.84 1.19 3.1 0 4.45-2.71 5.42-5.29 5.71.42.36.79 1.07.79 2.15v3.18c0 .31.21.68.8.56A11.56 11.56 0 0 0 12 .7Z"/></symbol>
+    <symbol id="in" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 8v9h3V10Zm1.5-5.2a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 1 0 0-3.4Zm4 5.2v9h3v-4.7c0-2.6 3-2.8 3-.1V19h3v-5.7c0-4.6-4.4-4.3-6-2.5V10Z"/></symbol>
+    <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M9 21h6m-3-4v4M6 7h4"/></symbol>
+    <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3.5"/><path d="M3 5v14a9 3.5 0 0 0 18 0V5M3 12a9 3.5 0 0 0 18 0"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="bar wrap">
+      <a class="brand" aria-label="Amrit Gupta home" href="#home"><svg aria-hidden="true" class="monogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 42" fill="#fff"><path pathLength="1" d="M0 39 24 3h8l9 36h-9l-1.9-8H16l5-7h7.5l-2.6-11L9.7 39Z"/><path pathLength="1" d="M73 11H56.5C49 11 44 18 45 24.5S51 32 55 32h5.8l2.3-7H53l2.5-7H74l-7 21H54c-9.2 0-15-4.5-17-13C34 13.5 44 3 57.5 3H76Z"/></svg></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a class="mobile-contact" href="#contact">Contact</a>
+      </nav>
+      <div class="end"><a class="btn outline talk" href="#contact"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg>Let’s talk</a>
+        <button type="button" class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="reading" aria-hidden="true"></div>
+  </header>
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="headline">
+      <div class="space" aria-hidden="true">
+        <img class="horizon" width="1817" height="866" alt="" src="assets/orbit.webp" fetchpriority="high">
+        <div class="sky"></div>
+        <div id="stars"></div><div class="aurora"></div>
+        <div class="streaks"><i></i><i></i></div>
+      </div>
+      <div class="intro wrap">
+        <div class="eyebrow enter">Hello, I’m</div>
+        <h1 id="headline" class="enter">Amrit Gupta<span>.</span></h1>
+        <p class="role enter">Full-Stack Developer</p>
+        <p class="lead enter">I build web and Android apps for video calls, multiplayer games and simulated payments.</p>
+        <div class="actions enter">
+          <a class="btn fill" href="#projects"><svg class="ico" aria-hidden="true"><use href="#grid"/></svg>View projects</a>
+          <a class="btn outline github" href="https://github.com/p1amrit" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <div class="drift">
+          <div class="trajectory"><i></i></div>
+          <div class="traveller">
+            <svg class="tether" viewBox="0 0 500 625" fill="none">
+              <defs>
+                <linearGradient id="cord" x1="384" y1="225" x2="429" y2="62" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#182434"/><stop offset=".25" stop-color="#495a72"/><stop offset=".55" stop-color="#879dbe"/><stop offset=".8" stop-color="#384358"/><stop offset="1" stop-color="#182536"/>
+                </linearGradient>
+                <path id="cable" d="M277 187C358 199 352 257 439 256 556 255 523 77 677 88S778 227 890 219"/>
+              </defs>
+              <use href="#cable" stroke="#070b12" stroke-width="6.4"/>
+              <use href="#cable" stroke="url(#cord)" stroke-width="5"/>
+              <use href="#cable" stroke="#aecdfb" stroke-width="1.2" transform="translate(0,-2.3)" opacity=".64"/>
+              <use href="#cable" stroke="#020819" stroke-width="4" stroke-dasharray=".7 1.7" opacity=".34"/>
+            </svg>
+            <img src="assets/eva.webp" alt="" class="suit" width="1122" height="1402" fetchpriority="high">
+            <span class="glint"></span>
+          </div>
+        </div>
+      </div>
+      <div class="tools wrap">
+        <a href="#projects" class="explore"><span class="mouse" aria-hidden="true"></span>Scroll to explore</a>
+        <div class="settings">
+          <button type="button" class="sound" aria-label="Ambient sound" aria-pressed="false">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="sound-label">Sound off</span>
+          </button>
+          <button type="button" class="motion" aria-label="Pause motion" title="Pause motion">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10m6-10v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="play" d="m6 4 10 6-10 6Z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="projects" aria-labelledby="work-title">
+      <div class="section-head reveal">
+        <h2 id="work-title">Selected projects<span>.</span></h2>
+        <a class="quiet-link" href="https://github.com/p1amrit?tab=repositories" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#git"/></svg>All repositories</a>
+      </div>
+      <div class="projects">
+        <article class="project reveal" data-id="cardpay">
+          <div class="cover cardpay" aria-hidden="true">
+            <div class="devices"><img alt="" width="900" height="1727" decoding="async" loading="lazy" src="assets/amount.png"><img alt="" width="900" height="1727" decoding="async" loading="lazy" src="assets/tap.png"><img alt="" width="900" height="1727" decoding="async" loading="lazy" src="assets/confirmed.png"></div>
+          </div>
+          <div class="caption"><div><h3>CardPay</h3><p>Android payment simulator</p></div><a class="details" href="#case-cardpay" aria-label="View CardPay details"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></a></div>
+          <div class="case" id="case-cardpay">
+            <p class="story">I built CardPay to follow a simulated sale from an Android tap to the merchant ledger. Try two partial refunds and see what the cashier can still return.</p>
+            <div class="tags"><span>Kotlin</span><span>Next.js</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span></div>
+            <div class="project-links"><a class="btn fill" href="https://github.com/p1amrit/CardPay-Showcase" target="_blank" rel="noopener noreferrer">GitHub showcase</a><a class="btn outline" href="https://github.com/p1amrit/CardPay-Showcase#watch-the-demo" target="_blank" rel="noopener noreferrer">Watch demos</a></div>
+            <a class="quiet-link close-case" href="#projects">Back to projects</a>
+          </div>
+        </article>
+        <article class="project reveal" data-id="vizor">
+          <div class="cover vizor" aria-hidden="true">
+            <svg viewBox="0 0 600 390" class="ribbons" preserveAspectRatio="none" fill="none" stroke-width="1.2" opacity=".6"><path stroke="hsl(196,100%,78%)" d="M-10 55 C155 -40 290 595 610 178"/><path stroke="hsl(200,100%,78%)" d="M-10 62 C155 -23 290 581 610 185"/><path stroke="hsl(204,100%,78%)" d="M-10 68 C155 -6 290 568 610 192"/><path stroke="hsl(208,100%,78%)" d="M-10 75 C155 12 290 554 610 199"/><path stroke="hsl(212,100%,78%)" d="M-10 81 C155 29 290 541 610 206"/><path stroke="hsl(216,100%,78%)" d="M-10 88 C155 46 290 527 610 213"/><path stroke="hsl(220,100%,78%)" d="M-10 95 C155 63 290 513 610 220"/><path stroke="hsl(223,100%,78%)" d="M-10 101 C155 80 290 500 610 228"/><path stroke="hsl(227,100%,78%)" d="M-10 108 C155 98 290 486 610 235"/><path stroke="hsl(231,100%,78%)" d="M-10 114 C155 115 290 473 610 242"/><path stroke="hsl(235,100%,78%)" d="M-10 121 C155 132 290 459 610 249"/><path stroke="hsl(239,100%,78%)" d="M-10 128 C155 149 290 445 610 256"/><path stroke="hsl(243,100%,78%)" d="M-10 134 C155 166 290 432 610 263"/><path stroke="hsl(247,100%,78%)" d="M-10 141 C155 184 290 418 610 270"/><path stroke="hsl(251,100%,78%)" d="M-10 147 C155 201 290 405 610 277"/><path stroke="hsl(255,100%,78%)" d="M-10 154 C155 218 290 391 610 284"/><path stroke="hsl(259,100%,78%)" d="M-10 161 C155 235 290 377 610 291"/><path stroke="hsl(263,100%,78%)" d="M-10 167 C155 252 290 364 610 298"/><path stroke="hsl(267,100%,78%)" d="M-10 174 C155 270 290 350 610 305"/><path stroke="hsl(270,100%,78%)" d="M-10 180 C155 287 290 337 610 313"/><path stroke="hsl(274,100%,78%)" d="M-10 187 C155 304 290 323 610 320"/><path stroke="hsl(278,100%,78%)" d="M-10 194 C155 321 290 309 610 327"/><path stroke="hsl(282,100%,78%)" d="M-10 200 C155 338 290 296 610 334"/><path stroke="hsl(286,100%,78%)" d="M-10 207 C155 356 290 282 610 341"/><path stroke="hsl(290,100%,78%)" d="M-10 213 C155 373 290 269 610 348"/><path stroke="hsl(294,100%,78%)" d="M-10 220 C155 390 290 255 610 355"/></svg>
+            <div class="vizmark"><svg viewBox="0 0 65 48" fill="currentColor"><rect x="2" y="5" width="39" height="38" rx="10"/><path d="M45 18 58 9q5-3 5 3v24q0 6-5 3l-13-9Z"/></svg>VIZOR</div>
+          </div>
+          <div class="caption"><div><h3>VIZOR</h3><p>Real-time video conferencing</p></div><a class="details" href="#case-vizor" aria-label="View VIZOR details"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></a></div>
+          <div class="case" id="case-vizor">
+            <p class="story">A meeting room opens from a shared link. I used WebRTC for the audio and video streams, with Socket.IO to connect participants. People can share their screen, send messages and react without leaving the call.</p>
+            <div class="tags"><span>React</span><span>WebRTC</span><span>Node.js</span><span>Socket.IO</span></div>
+            <div class="project-links"><a class="btn fill" href="https://github.com/p1amrit/vizor-v3" target="_blank" rel="noopener noreferrer">View on GitHub</a><a class="btn outline" href="https://github.com/p1amrit/VIZOR" target="_blank" rel="noopener noreferrer">Earlier version</a></div>
+            <a class="quiet-link close-case" href="#projects">Back to projects</a>
+          </div>
+        </article>
+        <article class="project reveal" data-id="luvdo">
+          <div class="cover luvdo" aria-hidden="true"><div class="dice-table"><div class="die first"><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:2/2"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:2/2"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:2/1"></b><b style="grid-area:2/3"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i></div><div class="die second"><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:2/2"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:3/3"></b></i></div></div></div>
+          <div class="caption"><div><h3>Luvdo</h3><p>Multiplayer Ludo with voice chat</p></div><a class="details" href="#case-luvdo" aria-label="View Luvdo details"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></a></div>
+          <div class="case" id="case-luvdo">
+            <p class="story">I wanted a game of online Ludo to feel like sitting around the same board. Players can talk while they play, team up in pairs and see their own pieces in the bottom-left corner. The server keeps the dice rolls and moves in sync across devices.</p>
+            <div class="tags"><span>TypeScript</span><span>React</span><span>WebRTC</span><span>Socket.IO</span><span>Capacitor</span></div>
+            <div class="project-links"><a class="btn fill" href="https://github.com/p1amrit/Luvdo" target="_blank" rel="noopener noreferrer">View on GitHub</a><a class="btn outline" href="https://luvdo.onrender.com/" target="_blank" rel="noopener noreferrer">Play Luvdo</a></div>
+            <a class="quiet-link close-case" href="#projects">Back to projects</a>
+          </div>
+        </article>
+        <article class="project reveal" data-id="folio">
+          <div class="cover folio" aria-hidden="true"><div class="browser"><i></i><img src="assets/folio.png" width="1280" height="960" decoding="async" loading="lazy" alt=""></div></div>
+          <div class="caption"><div><h3>Folio</h3><p>Local file previewer for the browser</p></div><a class="details" href="#case-folio" aria-label="View Folio details"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></a></div>
+          <div class="case" id="case-folio">
+            <p class="story">Drop a folder’s worth of mixed files into a single browser tab. Folio lets you move between PDFs, spreadsheets, images, archives and code without uploading the files. I used the browser’s File API so the contents stay on your device.</p>
+            <div class="tags"><span>JavaScript</span><span>File API</span><span>PDF.js</span><span>CSS</span></div>
+            <div class="project-links"><a class="btn fill" href="https://github.com/p1amrit/folio" target="_blank" rel="noopener noreferrer">View on GitHub</a><a class="btn outline" href="https://p1amrit.github.io/folio/" target="_blank" rel="noopener noreferrer">Try Folio</a></div>
+            <a class="quiet-link close-case" href="#projects">Back to projects</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="about" class="wrap section about" aria-labelledby="about-title">
+      <div class="notebook reveal" aria-hidden="true">
+        <div class="editor">
+          <div class="file-title"><i></i><i></i><i></i><span>amrit.ts</span><svg class="ico"><use href="#code"/></svg></div>
+          <pre><code><span><b>const</b> developer = {</span>
+<span>  name: <em>'Amrit Gupta'</em>,</span>
+<span>  city: <em>'Lucknow'</em>,</span>
+<span>  builds: [</span>
+<span>    <em>'web apps'</em>,</span>
+<span>    <em>'Android apps'</em></span>
+<span>  ]</span>
+<span>}</span>
+<span> </span>
+<span><b>export default</b> developer</span></code></pre>
+        </div>
+      </div>
+      <div class="bio reveal">
+        <h2 id="about-title">About me<span>.</span></h2>
+        <p>I’m Amrit Kumar Gupta, a final-year Information Technology student at SR Institute of Management and Technology in Lucknow, India.</p>
+        <p>When I built Luvdo, I wanted every player to see their own pieces in the bottom left. That small detail meant showing the same board four different ways, while keeping every move in sync.</p>
+        <a href="https://www.linkedin.com/in/p1amrit" target="_blank" rel="noopener noreferrer" class="quiet-link"><svg class="ico" aria-hidden="true"><use href="#in"/></svg>Connect on LinkedIn</a>
+      </div>
+    </section>
+    <section id="skills" class="wrap section skills" aria-labelledby="skills-title">
+      <div class="skill-text">
+        <h2 id="skills-title" class="reveal">Skills<span>.</span></h2>
+        <dl>
+        <div class="reveal"><dt><svg class="ico" aria-hidden="true"><use href="#monitor"/></svg>Front end &amp; mobile</dt><dd><span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Kotlin</span></dd></div>
+        <div class="reveal"><dt><svg class="ico" aria-hidden="true"><use href="#db"/></svg>Back end &amp; data</dt><dd><span>Node.js</span><span>Express</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span></dd></div>
+        <div class="reveal"><dt><svg class="ico" aria-hidden="true"><use href="#code"/></svg>Real-time &amp; tools</dt><dd><span>WebRTC</span><span>Socket.IO</span><span>Git</span><span>Docker</span><span>Postman</span></dd></div>
+      </dl>
+      </div>
+      <div class="planet reveal" aria-hidden="true">
+        <div class="orbital">
+          <div class="ring"></div><div class="ring tilt"></div>
+          <div class="globe"><canvas class="lattice" width="440" height="440"></canvas></div>
+          <div class="satellites"></div>
+        </div>
+        <p class="orbit-caption"></p>
+      </div>
+    </section>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <canvas class="galaxy" width="1280" height="600" aria-hidden="true"></canvas>
+      <div class="streaks" aria-hidden="true"><i></i><i></i></div>
+      <div class="wrap reveal">
+        <h2 id="contact-title">Let’s talk<span>.</span></h2>
+        <p>Have a project in mind or a role to discuss?</p>
+        <div class="email">
+          <a href="mailto:www.amritgupta@gmail.com">www.amritgupta@gmail.com</a>
+          <button aria-label="Copy email address" title="Copy email address" class="copy"><svg class="ico" aria-hidden="true"><use href="#duplicate"/></svg></button>
+          <span class="notice" role="status"></span>
+        </div>
+        <div class="social"><a class="quiet-link" target="_blank" rel="noopener noreferrer" href="https://github.com/p1amrit"><svg class="ico" aria-hidden="true"><use href="#git"/></svg>GitHub</a><a class="quiet-link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/p1amrit"><svg class="ico" aria-hidden="true"><use href="#in"/></svg>LinkedIn</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© 2026 Amrit Kumar Gupta</span><a href="#home">Back to top</a></div></footer>
+  <dialog id="project-info" aria-labelledby="project-title">
+    <div class="panel">
+      <button aria-label="Close project" class="close" autofocus><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button>
+      <div class="sheet-head"><span aria-hidden="true" class="grip"></span></div>
+      <div class="sheet-scroll"><div class="sheet-body">
+      <div class="showroom"><div class="preview"></div><div class="experience" hidden></div></div>
+      <div class="description">
+        <h2 id="project-title" aria-live="polite"></h2>
+        <div class="project-text"></div>
+      </div>
+      </div></div>
+      <div class="pager"><button type="button" class="previous">Previous</button><span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="next">Next project</button></div>
+    </div>
+  </dialog>
+</body>
+</html>
