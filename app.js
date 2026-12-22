@@ -144,13 +144,13 @@ if(window.IntersectionObserver){
 }
 let seed=115;
 const random=()=> (seed=(seed*16807)%2147483647)/2147483647;
-const density=fine.matches?83:38;
+const density=fine.matches?142:72;
 for(let i=0;i<(fine.matches?3:2);i++){
   const layer=document.createElement('div');
   const stars=[];
   for(let n=0;n<density;n++){
     const light=random();
-    const size=(random()*.73-.64).toFixed(2);
+    const size=(random()**2*.8-.68).toFixed(2);
     stars.push((random()*100).toFixed(2)+'vw '+(random()*76).toFixed(2)+'vh 0 '+size+'px rgba(179,208,255,'+(.3+light*.65).toFixed(2)+')');
   }
   layer.style.boxShadow=stars.join(',');
@@ -160,6 +160,19 @@ for(let i=0;i<(fine.matches?3:2);i++){
 
 // Ordinary anchors expose the case studies in phone file viewers without scripts.
 const projects=$$('.project');
+const clock=$('.local-time time');
+const lucknowTime=new Intl.DateTimeFormat('en-US',{
+  hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'
+});
+function updateClock(){
+  const now=new Date();
+  clock.dateTime=now.toISOString();
+  clock.textContent=lucknowTime.format(now)+' IST';
+}
+updateClock();
+setInterval(updateClock,15000);
+document.addEventListener('visibilitychange',updateClock);
+$('.credentials').addEventListener('toggle',measure);
 const sheet=$('.sheet-scroll');
 const sheetBody=$('.sheet-body');
 const dots=$$('.pips i');
@@ -175,7 +188,7 @@ function selectProject(index,direction=0){
   const body=$('.project-text');
   preview.textContent='';
   preview.appendChild(visual);
-  if(window.renderDemo) window.renderDemo(selected);
+  if(window.renderDemo) window.renderDemo(article.dataset.id);
   body.textContent='';
   while(details.firstChild)body.appendChild(details.firstChild);
   $('#project-title').textContent=$('h3',article).textContent;
@@ -319,7 +332,7 @@ async function setSound(on){
 sound.addEventListener('click',()=>setSound(!playing));
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden && playing) setSound(false);
-  if(!document.hidden) move();
+  if(!document.hidden) measure();
 });
 
 
@@ -330,19 +343,8 @@ document.addEventListener('visibilitychange',()=>{
       (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=3) ||
       (navigator.connection && navigator.connection.saveData);
   root.classList.toggle('lite',Boolean(limited));
-  $$('.editor code span').forEach((line,i)=>line.style.setProperty('--line',i));
-  const halo=$('.halo-pointer');
-  let mouseFrame=0,focusTarget,card,hx=0,hy=0,px=0,py=0;
-  function followMouse(){
-    mouseFrame=0;
-    if(paused||!fine.matches||dialog.open||document.hidden)return;
-    hx+=(px-hx)*.31;
-    hy+=(py-hy)*.31;
-    halo.style.transform='translate3d('+hx.toFixed(1)+'px,'+hy.toFixed(1)+'px,0)';
-    if(Math.abs(px-hx)+Math.abs(py-hy)>.4)mouseFrame=requestAnimationFrame(followMouse);
-  }
+  let focusTarget,card;
   function clearMouse(){
-    halo.classList.remove('visible','over');
     if(focusTarget){
       focusTarget.style.removeProperty('--mx');
       focusTarget.style.removeProperty('--my');
@@ -356,18 +358,14 @@ document.addEventListener('visibilitychange',()=>{
   if(!limited){
     document.addEventListener('pointermove',e=>{
       if(!fine.matches||paused||e.pointerType!=='mouse'||dialog.open)return;
-      px=e.clientX;py=e.clientY;
-      if(!halo.classList.contains('visible')){hx=px;hy=py}
       const button=e.target.closest('.actions .btn, .talk, .quiet-link, .motion, .copy');
       const tile=e.target.closest('.project');
       if(button!==focusTarget||tile!==card)clearMouse();
       focusTarget=button;card=tile;
-      halo.classList.add('visible');
-      halo.classList.toggle('over',!!e.target.closest('a,button'));
       if(button||tile){
         const rect=(button||tile).getBoundingClientRect();
-        const ox=(px-rect.left)/rect.width-.5;
-        const oy=(py-rect.top)/rect.height-.5;
+        const ox=(e.clientX-rect.left)/rect.width-.5;
+        const oy=(e.clientY-rect.top)/rect.height-.5;
         if(button){
           button.style.setProperty('--mx',(ox*10).toFixed(1)+'px');
           button.style.setProperty('--my',(oy*8).toFixed(1)+'px');
@@ -378,7 +376,6 @@ document.addEventListener('visibilitychange',()=>{
           card.style.setProperty('--shine-y',(50+oy*100).toFixed(1)+'%');
         }
       }
-      if(!mouseFrame)mouseFrame=requestAnimationFrame(followMouse);
     },{passive:true});
     document.documentElement.addEventListener('pointerleave',clearMouse);
     window.addEventListener('blur',clearMouse);
@@ -398,6 +395,7 @@ document.addEventListener('visibilitychange',()=>{
   ];
   $('.planet').removeAttribute('aria-hidden');
   holder.setAttribute('role','group');holder.setAttribute('aria-label','Technology examples');
+  caption.id='skill-example';
   caption.setAttribute('aria-live','polite');
   const labels=$$('.skills dd span');
   let lockUntil=0;
@@ -415,11 +413,30 @@ document.addEventListener('visibilitychange',()=>{
   function choose(index){
     tokens.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===index)));
     const [label,,info]=skills[index];
-    labels.forEach(el=>el.classList.toggle('picked',el.textContent===label));
+    labels.forEach(el=>{
+      const selected=el.textContent===label;
+      el.classList.toggle('picked',selected);
+      el.firstElementChild?.setAttribute('aria-pressed',String(selected));
+    });
     const line=document.createElement('b');line.textContent=label;
     caption.replaceChildren(line,document.createTextNode(info));
     caption.classList.remove('changed');
     if(!paused)requestAnimationFrame(()=>caption.classList.add('changed'));
+  }
+  // Only labels with project examples are interactive.
+  for(const label of labels){
+    const index=skills.findIndex(skill=>skill[0]===label.textContent);
+    if(index<0)continue;
+    const button=document.createElement('button');
+    button.type='button';
+    button.title='Show '+label.textContent+' example';
+    button.textContent=label.textContent;
+    button.setAttribute('aria-controls','skill-example');
+    button.addEventListener('click',()=>{
+      choose(index);
+      if(matchMedia('(max-width:780px)').matches) caption.scrollIntoView({block:'center'});
+    });
+    label.replaceChildren(button);
   }
   choose(0);
   let phase=-.58,width=0,radiusY=0,orbFrame=0,visible=false,focused=false;
@@ -553,8 +570,8 @@ document.addEventListener('visibilitychange',()=>{
 (function(){
   const show=$('.experience');
   if(!show || !show.replaceChildren || !document.createDocumentFragment)return;
-  const models=[
-    {
+  const models={
+    cardpay:{
       title:'Try a refund',
       markup:'<div class="receipt"><span class="receipt-label">Simulated payment</span><strong class="balance">₹1,000</strong><span>Available to refund</span><div class="receipt-track"><i></i></div><p class="readout" role="status">Sale recorded</p></div>',
       controls:['Refund ₹300','Refund ₹200','Reset'],
@@ -571,7 +588,7 @@ document.addEventListener('visibilitychange',()=>{
         });
       }
     },
-    {
+    vizor:{
       title:'Try reactions',
       markup:'<div class="meeting"><div class="speaker"><span>AG</span><small>You</small></div><div class="speaker"><span>G</span><small>Guest</small></div></div><p class="readout" role="status">Simulated meeting</p>',
       controls:['Wave','Applaud','Celebrate'],
@@ -593,7 +610,7 @@ document.addEventListener('visibilitychange',()=>{
         });
       }
     },
-    {
+    luvdo:{
       title:'Roll the dice',
       markup:'<div class="roll"><div class="cube"></div></div><p class="readout" role="status">Roll to try a turn</p>',
       controls:['Roll dice'],
@@ -626,7 +643,7 @@ document.addEventListener('visibilitychange',()=>{
         };
       }
     },
-    {
+    folio:{
       title:'Preview files',
       markup:'<div class="sample"><div class="sample-title"></div><div class="sample-body"></div></div>',
       controls:['Notes','Data','Code'],
@@ -645,17 +662,17 @@ document.addEventListener('visibilitychange',()=>{
         preview(0);
       }
     }
-  ];
+  };
   window.disposeDemo=function(){
     show.replaceChildren();
     show.hidden=true;
     $('.preview').hidden=false;
   };
-  window.renderDemo=function(i){
+  window.renderDemo=function(id){
     window.disposeDemo();
-    const model=models[i];
+    const model=models[id];
     const stage=document.createElement('div');
-    stage.className='demo-view demo-'+i;
+    stage.className='demo-view demo-'+id;
     stage.innerHTML='<span class="demo-kicker">Interactive example</span>'+model.markup;
     const controls=document.createElement('div');controls.className='demo-actions';
     const buttons=model.controls.map(label=>{

@@ -74,7 +74,7 @@ h1 span,h2 span{color:var(--blue)}
 .role{font-size:clamp(1.78rem,3.24vw,3.6rem);font-weight:550;width:max-content;line-height:1.25;letter-spacing:-.044em;background:linear-gradient(105deg,#82cfff 1%,#609fff 54%,#a097ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(1.04rem,1.31vw,1.35rem);line-height:1.68;font-weight:450;color:#bac4d4;letter-spacing:-.012em;max-width:24em;margin:1.3em 0 1.95em;text-wrap:pretty}
 .actions{gap:1rem}
-.github{padding-inline:1.55rem}
+.actions .btn.github{padding:0;width:clamp(54px,4.1vw,63px);border-radius:50%;flex:none}
 .github .ico{width:1.375rem;height:1.375rem}
 .tools{position:absolute;bottom:clamp(26px,4svh,60px);left:50%;transform:translateX(-50%);justify-content:space-between}
 .explore,.sound{gap:13px;font-size:.875rem;color:#c5cfe1;font-weight:500;min-height:44px;transition:color .3s}
@@ -132,8 +132,6 @@ h3{font-size:clamp(1.5rem,2.1vw,2.2rem);font-weight:650;letter-spacing:-.045em}
 .project:hover .devices,.project:hover .browser{scale:1.05}
 .vizor{background:radial-gradient(ellipse at 83% 90%,#5915bb,transparent 55%),radial-gradient(ellipse at 0% 5%,#4649dc,transparent 58%),#120934}
 .ribbons{position:absolute;width:100%;height:100%;inset:0;transition:transform 1s var(--ease)}
-.vizmark{display:flex;align-items:center;gap:2.3cqw;font-size:9cqw;letter-spacing:-.065em;font-weight:800;color:white;text-shadow:0 0 5cqw #1c0857}
-.vizmark svg{width:11cqw}
 .project:hover .ribbons{transform:scale(1.18) rotate(6deg)}
 .luvdo{background:radial-gradient(at 65% 12%,#ffd4d6,transparent 60%),linear-gradient(145deg,#a8528e,#fa8f9e 62%,#ffb890)}
 .dice-table{width:100%;height:100%;perspective:85cqw;position:absolute}

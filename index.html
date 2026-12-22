@@ -6,16 +6,31 @@
   <meta name="theme-color" content="#02050b">
   <title>Amrit Gupta — Full-Stack Developer</title>
   <meta name="description" content="Amrit Kumar Gupta builds web and Android apps. Explore CardPay, VIZOR, Luvdo and Folio, see the tools behind them and get in touch.">
+  <link rel="canonical" href="https://p1amrit.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Amrit Gupta — Full-Stack Developer">
+  <meta property="og:description" content="Web and Android projects by Amrit Kumar Gupta, including VIZOR, CardPay, Luvdo and Folio.">
+  <meta property="og:url" content="https://p1amrit.github.io/">
+  <meta property="og:image" content="https://p1amrit.github.io/assets/portfolio-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Amrit Gupta, full-stack developer. An astronaut floats above Earth's blue horizon.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="layout.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="layout.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
-  <span class="halo-pointer" aria-hidden="true"></span>
   <a class="skip" href="#main">Skip to content</a>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="definitions">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0C13.3 8.7 15.3 10.7 24 12 15.3 13.3 13.3 15.3 12 24 10.7 15.3 8.7 13.3 0 12 8.7 10.7 10.7 8.7 12 0Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="school" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9ZM6 11v6q6 5 12 0v-6M22 9v7"/></symbol>
+    <symbol id="work" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 5 20 0M12 13v3"/></symbol>
+    <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.6"/><path d="m7.6 14-1.5 8 5.9-3 5.9 3-1.5-8M9.6 9l1.6 1.5 3.1-3.2"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2q4 3 9 4 0 12-9 16Q3 18 3 6q5-1 9-4Z"/><path d="m8 12 3 3 5-6"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2.4" y="4.5" width="19.2" height="15" rx="3.4"/><path d="m3.5 6.5 7 5.2a2.5 2.5 0 0 0 3 0l7-5.2"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
     <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.56 11.56 0 0 0-3.66 22.53c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.09 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.27 3.36.97.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.29-5.27-5.72 0-1.26.45-2.29 1.19-3.1-.12-.3-.51-1.48.11-3.07 0 0 .97-.31 3.18 1.19a10.98 10.98 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.59.23 2.77.11 3.07.74.81 1.19 1.84 1.19 3.1 0 4.45-2.71 5.42-5.29 5.71.42.36.79 1.07.79 2.15v3.18c0 .31.21.68.8.56A11.56 11.56 0 0 0 12 .7Z"/></symbol>
@@ -49,21 +64,25 @@
         <img class="horizon" width="1817" height="866" alt="" src="assets/orbit.webp" fetchpriority="high">
         <div class="sky"></div>
         <div id="stars"></div><div class="aurora"></div>
+        <div class="sunrise"></div>
+        <div class="constellation"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="streaks"><i></i><i></i></div>
       </div>
       <div class="intro wrap">
-        <div class="eyebrow enter">Hello, I’m</div>
+        <div class="eyebrow enter"><svg class="ico" aria-hidden="true"><use href="#spark"/></svg>Hello, I’m</div>
         <h1 id="headline" class="enter">Amrit Gupta<span>.</span></h1>
         <p class="role enter">Full-Stack Developer</p>
-        <p class="lead enter">I build web and Android apps for video calls, multiplayer games and simulated payments.</p>
+        <p class="lead enter">I build web and Android apps for video calls, games and simulated payments.</p>
         <div class="actions enter">
           <a class="btn fill" href="#projects"><svg class="ico" aria-hidden="true"><use href="#grid"/></svg>View projects</a>
-          <a class="btn outline github" href="https://github.com/p1amrit" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+          <a class="btn outline resume" href="Amrit-Gupta-Resume.pdf" download aria-label="Download résumé (PDF)"><svg class="ico" aria-hidden="true"><use href="#download"/></svg>Résumé</a>
+          <a class="btn outline github" href="https://github.com/p1amrit" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="ico" aria-hidden="true"><use href="#git"/></svg></a>
         </div>
       </div>
       <div class="scene" aria-hidden="true">
         <div class="drift">
           <div class="trajectory"><i></i></div>
+          <div class="orbit-trace"></div>
           <div class="traveller">
             <svg class="tether" viewBox="0 0 500 625" fill="none">
               <defs>
@@ -101,28 +120,40 @@
         <a class="quiet-link" href="https://github.com/p1amrit?tab=repositories" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#git"/></svg>All repositories</a>
       </div>
       <div class="projects">
+        <article class="project featured reveal" data-id="vizor">
+          <div class="cover vizor" aria-hidden="true">
+            <svg viewBox="0 0 600 390" class="ribbons" preserveAspectRatio="none" fill="none" stroke-width="1.2" opacity=".6"><path stroke="hsl(196,100%,78%)" d="M-10 55 C155 -40 290 595 610 178"/><path stroke="hsl(200,100%,78%)" d="M-10 62 C155 -23 290 581 610 185"/><path stroke="hsl(204,100%,78%)" d="M-10 68 C155 -6 290 568 610 192"/><path stroke="hsl(208,100%,78%)" d="M-10 75 C155 12 290 554 610 199"/><path stroke="hsl(212,100%,78%)" d="M-10 81 C155 29 290 541 610 206"/><path stroke="hsl(216,100%,78%)" d="M-10 88 C155 46 290 527 610 213"/><path stroke="hsl(220,100%,78%)" d="M-10 95 C155 63 290 513 610 220"/><path stroke="hsl(223,100%,78%)" d="M-10 101 C155 80 290 500 610 228"/><path stroke="hsl(227,100%,78%)" d="M-10 108 C155 98 290 486 610 235"/><path stroke="hsl(231,100%,78%)" d="M-10 114 C155 115 290 473 610 242"/><path stroke="hsl(235,100%,78%)" d="M-10 121 C155 132 290 459 610 249"/><path stroke="hsl(239,100%,78%)" d="M-10 128 C155 149 290 445 610 256"/><path stroke="hsl(243,100%,78%)" d="M-10 134 C155 166 290 432 610 263"/><path stroke="hsl(247,100%,78%)" d="M-10 141 C155 184 290 418 610 270"/><path stroke="hsl(251,100%,78%)" d="M-10 147 C155 201 290 405 610 277"/><path stroke="hsl(255,100%,78%)" d="M-10 154 C155 218 290 391 610 284"/><path stroke="hsl(259,100%,78%)" d="M-10 161 C155 235 290 377 610 291"/><path stroke="hsl(263,100%,78%)" d="M-10 167 C155 252 290 364 610 298"/><path stroke="hsl(267,100%,78%)" d="M-10 174 C155 270 290 350 610 305"/><path stroke="hsl(270,100%,78%)" d="M-10 180 C155 287 290 337 610 313"/><path stroke="hsl(274,100%,78%)" d="M-10 187 C155 304 290 323 610 320"/><path stroke="hsl(278,100%,78%)" d="M-10 194 C155 321 290 309 610 327"/><path stroke="hsl(282,100%,78%)" d="M-10 200 C155 338 290 296 610 334"/><path stroke="hsl(286,100%,78%)" d="M-10 207 C155 356 290 282 610 341"/><path stroke="hsl(290,100%,78%)" d="M-10 213 C155 373 290 269 610 348"/><path stroke="hsl(294,100%,78%)" d="M-10 220 C155 390 290 255 610 355"/></svg>
+            <div class="screen">
+              <div class="screen-bar"><i></i><span>vizor-v1.vercel.app</span></div>
+              <img src="assets/vizor.png" alt="" loading="lazy" decoding="async" width="1280" height="608">
+            </div>
+          </div>
+          <div class="feature-copy">
+            <div class="feature-label"><svg class="ico" aria-hidden="true"><use href="#spark"/></svg>Featured project <span>2025</span></div>
+            <h3>VIZOR</h3>
+            <p>I led a team of four to build a video conferencing app. Guests can join by link, share their screen and chat without an account.</p>
+            <div class="stack"><span>React</span><span>Node.js</span><span>WebRTC</span><span>Socket.IO</span></div>
+            <div class="feature-actions">
+              <a class="btn fill" href="https://vizor-v1.vercel.app/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#monitor"/></svg>Live demo</a>
+              <a class="details" href="#case-vizor" aria-label="View VIZOR details">Details<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></a>
+            </div>
+          </div>
+          <div class="case" id="case-vizor">
+            <p class="story">In 2025, I led a team of four to build VIZOR. We used WebRTC for calls and Socket.IO for signaling. I added screen sharing by switching the video track mid-call, so participants stay connected. We deployed on Vercel and Render.</p>
+            <div class="tags"><span>React</span><span>WebRTC</span><span>Node.js</span><span>Socket.IO</span></div>
+            <div class="project-links"><a class="btn fill" href="https://vizor-v1.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="btn outline" href="https://github.com/p1amrit/vizor-v3" target="_blank" rel="noopener noreferrer">View on GitHub</a><a class="btn outline" href="https://github.com/p1amrit/VIZOR" target="_blank" rel="noopener noreferrer">Earlier version</a></div>
+            <a class="quiet-link close-case" href="#projects">Back to projects</a>
+          </div>
+        </article>
         <article class="project reveal" data-id="cardpay">
           <div class="cover cardpay" aria-hidden="true">
             <div class="devices"><img alt="" width="900" height="1727" decoding="async" loading="lazy" src="assets/amount.png"><img alt="" width="900" height="1727" decoding="async" loading="lazy" src="assets/tap.png"><img alt="" width="900" height="1727" decoding="async" loading="lazy" src="assets/confirmed.png"></div>
           </div>
           <div class="caption"><div><h3>CardPay</h3><p>Android payment simulator</p></div><a class="details" href="#case-cardpay" aria-label="View CardPay details"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></a></div>
           <div class="case" id="case-cardpay">
-            <p class="story">I built CardPay to follow a simulated sale from an Android tap to the merchant ledger. Try two partial refunds and see what the cashier can still return.</p>
+            <p class="story">I built an Android payment simulator and a merchant dashboard backed by a double-entry ledger. I tested up to 50 simultaneous refund requests against a single sale. The connected app passed 129 local tests.</p>
             <div class="tags"><span>Kotlin</span><span>Next.js</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span></div>
-            <div class="project-links"><a class="btn fill" href="https://github.com/p1amrit/CardPay-Showcase" target="_blank" rel="noopener noreferrer">GitHub showcase</a><a class="btn outline" href="https://github.com/p1amrit/CardPay-Showcase#watch-the-demo" target="_blank" rel="noopener noreferrer">Watch demos</a></div>
-            <a class="quiet-link close-case" href="#projects">Back to projects</a>
-          </div>
-        </article>
-        <article class="project reveal" data-id="vizor">
-          <div class="cover vizor" aria-hidden="true">
-            <svg viewBox="0 0 600 390" class="ribbons" preserveAspectRatio="none" fill="none" stroke-width="1.2" opacity=".6"><path stroke="hsl(196,100%,78%)" d="M-10 55 C155 -40 290 595 610 178"/><path stroke="hsl(200,100%,78%)" d="M-10 62 C155 -23 290 581 610 185"/><path stroke="hsl(204,100%,78%)" d="M-10 68 C155 -6 290 568 610 192"/><path stroke="hsl(208,100%,78%)" d="M-10 75 C155 12 290 554 610 199"/><path stroke="hsl(212,100%,78%)" d="M-10 81 C155 29 290 541 610 206"/><path stroke="hsl(216,100%,78%)" d="M-10 88 C155 46 290 527 610 213"/><path stroke="hsl(220,100%,78%)" d="M-10 95 C155 63 290 513 610 220"/><path stroke="hsl(223,100%,78%)" d="M-10 101 C155 80 290 500 610 228"/><path stroke="hsl(227,100%,78%)" d="M-10 108 C155 98 290 486 610 235"/><path stroke="hsl(231,100%,78%)" d="M-10 114 C155 115 290 473 610 242"/><path stroke="hsl(235,100%,78%)" d="M-10 121 C155 132 290 459 610 249"/><path stroke="hsl(239,100%,78%)" d="M-10 128 C155 149 290 445 610 256"/><path stroke="hsl(243,100%,78%)" d="M-10 134 C155 166 290 432 610 263"/><path stroke="hsl(247,100%,78%)" d="M-10 141 C155 184 290 418 610 270"/><path stroke="hsl(251,100%,78%)" d="M-10 147 C155 201 290 405 610 277"/><path stroke="hsl(255,100%,78%)" d="M-10 154 C155 218 290 391 610 284"/><path stroke="hsl(259,100%,78%)" d="M-10 161 C155 235 290 377 610 291"/><path stroke="hsl(263,100%,78%)" d="M-10 167 C155 252 290 364 610 298"/><path stroke="hsl(267,100%,78%)" d="M-10 174 C155 270 290 350 610 305"/><path stroke="hsl(270,100%,78%)" d="M-10 180 C155 287 290 337 610 313"/><path stroke="hsl(274,100%,78%)" d="M-10 187 C155 304 290 323 610 320"/><path stroke="hsl(278,100%,78%)" d="M-10 194 C155 321 290 309 610 327"/><path stroke="hsl(282,100%,78%)" d="M-10 200 C155 338 290 296 610 334"/><path stroke="hsl(286,100%,78%)" d="M-10 207 C155 356 290 282 610 341"/><path stroke="hsl(290,100%,78%)" d="M-10 213 C155 373 290 269 610 348"/><path stroke="hsl(294,100%,78%)" d="M-10 220 C155 390 290 255 610 355"/></svg>
-            <div class="vizmark"><svg viewBox="0 0 65 48" fill="currentColor"><rect x="2" y="5" width="39" height="38" rx="10"/><path d="M45 18 58 9q5-3 5 3v24q0 6-5 3l-13-9Z"/></svg>VIZOR</div>
-          </div>
-          <div class="caption"><div><h3>VIZOR</h3><p>Real-time video conferencing</p></div><a class="details" href="#case-vizor" aria-label="View VIZOR details"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></a></div>
-          <div class="case" id="case-vizor">
-            <p class="story">A meeting room opens from a shared link. I used WebRTC for the audio and video streams, with Socket.IO to connect participants. People can share their screen, send messages and react without leaving the call.</p>
-            <div class="tags"><span>React</span><span>WebRTC</span><span>Node.js</span><span>Socket.IO</span></div>
-            <div class="project-links"><a class="btn fill" href="https://github.com/p1amrit/vizor-v3" target="_blank" rel="noopener noreferrer">View on GitHub</a><a class="btn outline" href="https://github.com/p1amrit/VIZOR" target="_blank" rel="noopener noreferrer">Earlier version</a></div>
+            <div class="project-links"><a class="btn fill" href="https://github.com/p1amrit/CardPay-Showcase" target="_blank" rel="noopener noreferrer">GitHub showcase</a><a class="btn outline" href="https://github.com/p1amrit/CardPay-Showcase#watch-the-demo" target="_blank" rel="noopener noreferrer">Watch demos</a><a class="btn outline" href="https://github.com/p1amrit/CardPay-Showcase/blob/main/VERIFICATION.md" target="_blank" rel="noopener noreferrer">Test results</a></div>
             <a class="quiet-link close-case" href="#projects">Back to projects</a>
           </div>
         </article>
@@ -140,7 +171,7 @@
           <div class="cover folio" aria-hidden="true"><div class="browser"><i></i><img src="assets/folio.png" width="1280" height="960" decoding="async" loading="lazy" alt=""></div></div>
           <div class="caption"><div><h3>Folio</h3><p>Local file previewer for the browser</p></div><a class="details" href="#case-folio" aria-label="View Folio details"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></a></div>
           <div class="case" id="case-folio">
-            <p class="story">Drop a folder’s worth of mixed files into a single browser tab. Folio lets you move between PDFs, spreadsheets, images, archives and code without uploading the files. I used the browser’s File API so the contents stay on your device.</p>
+            <p class="story">I built Folio to preview PDFs, spreadsheets, archives and code without uploading them. It reads files locally with the browser’s File API, renders PDFs with PDF.js and blocks scripted network requests.</p>
             <div class="tags"><span>JavaScript</span><span>File API</span><span>PDF.js</span><span>CSS</span></div>
             <div class="project-links"><a class="btn fill" href="https://github.com/p1amrit/folio" target="_blank" rel="noopener noreferrer">View on GitHub</a><a class="btn outline" href="https://p1amrit.github.io/folio/" target="_blank" rel="noopener noreferrer">Try Folio</a></div>
             <a class="quiet-link close-case" href="#projects">Back to projects</a>
@@ -149,36 +180,42 @@
       </div>
     </section>
     <section id="about" class="wrap section about" aria-labelledby="about-title">
-      <div class="notebook reveal" aria-hidden="true">
-        <div class="editor">
-          <div class="file-title"><i></i><i></i><i></i><span>amrit.ts</span><svg class="ico"><use href="#code"/></svg></div>
-          <pre><code><span><b>const</b> developer = {</span>
-<span>  name: <em>'Amrit Gupta'</em>,</span>
-<span>  city: <em>'Lucknow'</em>,</span>
-<span>  builds: [</span>
-<span>    <em>'web apps'</em>,</span>
-<span>    <em>'Android apps'</em></span>
-<span>  ]</span>
-<span>}</span>
-<span> </span>
-<span><b>export default</b> developer</span></code></pre>
-        </div>
-      </div>
       <div class="bio reveal">
         <h2 id="about-title">About me<span>.</span></h2>
-        <p>I’m Amrit Kumar Gupta, a final-year Information Technology student at SR Institute of Management and Technology in Lucknow, India.</p>
-        <p>When I built Luvdo, I wanted every player to see their own pieces in the bottom left. That small detail meant showing the same board four different ways, while keeping every move in sync.</p>
-        <a href="https://www.linkedin.com/in/p1amrit" target="_blank" rel="noopener noreferrer" class="quiet-link"><svg class="ico" aria-hidden="true"><use href="#in"/></svg>Connect on LinkedIn</a>
+        <p>I’m Amrit Kumar Gupta, a final-year IT student in Lucknow, India. I work across the frontend and backend, with a particular interest in application security.</p>
+        <p>I built Folio so people could preview documents without uploading them. In CardPay, I tested what happens when 50 refund requests arrive at once for the same sale.</p>
+        <div class="bio-links">
+          <a href="Amrit-Gupta-Resume.pdf" class="quiet-link" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#download"/></svg>View résumé</a>
+          <a href="https://www.linkedin.com/in/p1amrit" target="_blank" rel="noopener noreferrer" class="quiet-link"><svg class="ico" aria-hidden="true"><use href="#in"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="history reveal">
+        <div class="milestone">
+          <svg class="ico" aria-hidden="true"><use href="#work"/></svg><div><p>Jun – Aug 2026</p><h3>Cybersecurity Intern</h3><span>IBM PBEL, virtual internship</span></div>
+        </div>
+        <div class="milestone">
+          <svg class="ico" aria-hidden="true"><use href="#school"/></svg><div><p>Expected 2027</p><h3>B.Tech in Information Technology</h3><span>SR Institute of Management and Technology, Lucknow (AKTU)</span></div>
+        </div>
+        <details class="credentials">
+          <summary><svg class="ico" aria-hidden="true"><use href="#award"/></svg>Credentials &amp; training<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <ul>
+            <li>FutureSkills Prime EDA, Gold (80%)</li>
+            <li>IBM PBEL Cybersecurity Internship Certificate</li>
+            <li>Deloitte Cyber Job Simulation, Forage</li>
+            <li>Google AI Agents Intensive Badge</li>
+          </ul>
+        </details>
       </div>
     </section>
     <section id="skills" class="wrap section skills" aria-labelledby="skills-title">
       <div class="skill-text">
         <h2 id="skills-title" class="reveal">Skills<span>.</span></h2>
         <dl>
-        <div class="reveal"><dt><svg class="ico" aria-hidden="true"><use href="#monitor"/></svg>Front end &amp; mobile</dt><dd><span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Kotlin</span></dd></div>
-        <div class="reveal"><dt><svg class="ico" aria-hidden="true"><use href="#db"/></svg>Back end &amp; data</dt><dd><span>Node.js</span><span>Express</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span></dd></div>
+        <div class="reveal"><dt><svg class="ico" aria-hidden="true"><use href="#monitor"/></svg>Front end &amp; mobile</dt><dd><span>React</span><span>Next.js</span><span>TypeScript</span><span>JavaScript</span><span>Tailwind CSS</span><span>Kotlin</span><span>Jetpack Compose</span><span>Capacitor</span></dd></div>
+        <div class="reveal"><dt><svg class="ico" aria-hidden="true"><use href="#db"/></svg>Back end &amp; data</dt><dd><span>Node.js</span><span>Express</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>SQL</span><span>MongoDB</span><span>Supabase</span></dd></div>
         <div class="reveal"><dt><svg class="ico" aria-hidden="true"><use href="#code"/></svg>Real-time &amp; tools</dt><dd><span>WebRTC</span><span>Socket.IO</span><span>Git</span><span>Docker</span><span>Postman</span></dd></div>
-      </dl>
+          <div class="reveal"><dt><svg class="ico" aria-hidden="true"><use href="#shield"/></svg>Security tools</dt><dd><span>Kali Linux</span><span>Burp Suite</span><span>Nmap</span><span>Wireshark</span><span>Metasploit</span></dd></div>
+        </dl>
       </div>
       <div class="planet reveal" aria-hidden="true">
         <div class="orbital">
@@ -193,6 +230,7 @@
       <canvas class="galaxy" width="1280" height="600" aria-hidden="true"></canvas>
       <div class="streaks" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap reveal">
+        <div class="local-time">Lucknow, India <time></time></div>
         <h2 id="contact-title">Let’s talk<span>.</span></h2>
         <p>Have a project in mind or a role to discuss?</p>
         <div class="email">
@@ -200,7 +238,7 @@
           <button aria-label="Copy email address" title="Copy email address" class="copy"><svg class="ico" aria-hidden="true"><use href="#duplicate"/></svg></button>
           <span class="notice" role="status"></span>
         </div>
-        <div class="social"><a class="quiet-link" target="_blank" rel="noopener noreferrer" href="https://github.com/p1amrit"><svg class="ico" aria-hidden="true"><use href="#git"/></svg>GitHub</a><a class="quiet-link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/p1amrit"><svg class="ico" aria-hidden="true"><use href="#in"/></svg>LinkedIn</a></div>
+        <div class="social"><a class="quiet-link" href="Amrit-Gupta-Resume.pdf" download><svg class="ico" aria-hidden="true"><use href="#download"/></svg>Résumé</a><a class="quiet-link" target="_blank" rel="noopener noreferrer" href="https://github.com/p1amrit"><svg class="ico" aria-hidden="true"><use href="#git"/></svg>GitHub</a><a class="quiet-link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/p1amrit"><svg class="ico" aria-hidden="true"><use href="#in"/></svg>LinkedIn</a></div>
       </div>
     </section>
   </main>
