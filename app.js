@@ -9,7 +9,6 @@ const sections = navItems.map(a=>$(a.hash));
 const sceneStates=[];
 const hero = $('.hero');
 const drift = $('.drift');
-const motion = $('.motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(pointer:fine) and (min-width:821px)');
 const progress = $('.reading');
@@ -134,12 +133,9 @@ hero.addEventListener('pointermove',e=>{
   schedule();
 },{passive:true});
 hero.addEventListener('pointerleave',()=>{tx=ty=0;schedule()});
-function setPaused(value) {
+function applyMotionPreference(value) {
   paused=value;
   root.classList.toggle('still',paused);
-  root.classList.toggle('opt-in',reduced.matches && !paused);
-  motion.title=paused?'Resume motion':'Pause motion';
-  motion.setAttribute('aria-label',motion.title);
   if(paused){
     finishIntro();
     tx=ty=x=y=0;
@@ -150,12 +146,8 @@ function setPaused(value) {
   if(typeof window.syncMotion==='function')window.syncMotion();
   schedule();
 }
-setPaused(reduced.matches);
-motion.addEventListener('click',()=>{
-  root.classList.add('arrived');
-  setPaused(!paused);
-});
-function preferenceChanged(e){root.classList.add('arrived');setPaused(e.matches)}
+applyMotionPreference(reduced.matches);
+function preferenceChanged(e){root.classList.add('arrived');applyMotionPreference(e.matches)}
 if(reduced.addEventListener)reduced.addEventListener('change',preferenceChanged);
 else if(reduced.addListener)reduced.addListener(preferenceChanged);
 window.addEventListener('resize',()=>{
@@ -171,7 +163,7 @@ window.addEventListener('scroll',schedule,{passive:true});
 window.addEventListener('pageshow',measure);
 askPanel.addEventListener('close',measure);
 window.addEventListener('load',measure);
-document.addEventListener('visibilitychange',schedule);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) measure()});
 if(window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
 if(document.fonts) document.fonts.ready.then(measure);
 if(window.IntersectionObserver){
@@ -336,52 +328,6 @@ $('.copy').addEventListener('click', async()=>{
   noticeTimer=setTimeout(()=>notice.textContent='',3000);
 });
 
-// A quiet, slowly evolving chord. No audio context is opened until requested.
-const sound=$('.sound');
-let audio, master, playing=false, suspend;
-function buildSound(){
-  audio=new (window.AudioContext || window.webkitAudioContext)();
-  master=audio.createGain();
-  master.gain.value=0;
-  master.connect(audio.destination);
-  [110,164.81,220.24,277.18,329.63,493.88,659.25].forEach((hz,i)=>{
-    const voice=audio.createOscillator();
-    const level=audio.createGain();
-    const lfo=audio.createOscillator();
-    const depth=audio.createGain();
-    voice.frequency.value=hz;
-    lfo.frequency.value=.027+i*.011;
-    level.gain.value=.045/(1+i*.62);
-    depth.gain.value=level.gain.value*.85;
-    lfo.connect(depth).connect(level.gain);
-    voice.connect(level).connect(master);
-    lfo.start();
-    voice.start();
-  });
-}
-async function setSound(on){
-  clearTimeout(suspend);
-  try{
-    if(!audio)buildSound();
-    if(on) await audio.resume();
-    const time=audio.currentTime;
-    master.gain.cancelScheduledValues(time);
-    master.gain.setTargetAtTime(on ? .78 : 0, time, on ? .5 : .09);
-    playing=on;
-    if(!on)suspend=setTimeout(()=>audio.suspend(),600);
-    sound.setAttribute('aria-pressed',String(on));
-    $('#sound-label').textContent=on?'Sound on':'Sound off';
-  }catch {
-    $('#sound-label').textContent='Audio unavailable';
-  }
-}
-sound.addEventListener('click',()=>setSound(!playing));
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden && playing) setSound(false);
-  if(!document.hidden) measure();
-});
-
-
 // Ambient motion. Mobile gets fewer layers, and no extra work when the scene is off screen.
 (function(){
   if (!document.createDocumentFragment) return;
@@ -404,7 +350,7 @@ document.addEventListener('visibilitychange',()=>{
   if(!limited){
     document.addEventListener('pointermove',e=>{
       if(!fine.matches||paused||e.pointerType!=='mouse'||dialog.open||askPanel.open)return;
-      const button=e.target.closest('.actions .btn, .talk, .quiet-link, .motion, .copy');
+      const button=e.target.closest('.actions .btn, .talk, .quiet-link, .copy');
       const tile=e.target.closest('.project');
       if(button!==focusTarget||tile!==card)clearMouse();
       focusTarget=button;card=tile;

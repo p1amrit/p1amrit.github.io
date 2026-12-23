@@ -18,9 +18,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="layout.css?v=2">
-  <link rel="stylesheet" href="experience.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="layout.css?v=5">
+  <link rel="stylesheet" href="experience.css?v=5">
   <script>
     // Never delay a deep link, history restoration or a reduced-motion visit.
     if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
@@ -29,8 +29,8 @@
       setTimeout(() => document.documentElement.classList.remove('intro-running'), 2500);
     }
   </script>
-  <script src="app.js?v=3" defer></script>
-  <script src="assistant/chat.js?v=4" type="module"></script>
+  <script src="app.js?v=5" defer></script>
+  <script src="assistant/chat.js?v=5" type="module"></script>
 </head>
 <body>
   <button id="splash" type="button" aria-label="Skip AG introduction">
@@ -126,15 +126,6 @@
       </div>
       <div class="tools wrap">
         <a href="#projects" class="explore"><span class="mouse" aria-hidden="true"></span>Scroll to explore</a>
-        <div class="settings">
-          <button type="button" class="sound" aria-label="Ambient sound" aria-pressed="false">
-            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span id="sound-label">Sound off</span>
-          </button>
-          <button type="button" class="motion" aria-label="Pause motion" title="Pause motion">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10m6-10v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="play" d="m6 4 10 6-10 6Z" fill="currentColor"/></svg>
-          </button>
-        </div>
       </div>
     </section>
     <section class="section wrap" id="projects" aria-labelledby="work-title">

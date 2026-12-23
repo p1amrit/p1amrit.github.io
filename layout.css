@@ -36,9 +36,8 @@ section{min-width:0}
 .wrap{max-width:calc(100% - 2 * max(env(safe-area-inset-right,0px),env(safe-area-inset-left,0px)) - 34px)}
 footer .wrap{padding-bottom:calc(2.2rem + var(--safe-b))}
 .email a{min-width:0;overflow-wrap:anywhere}
-.copy,.motion{flex:none}
-.motion{width:44px;height:44px}
-:not(.js):root :is(.settings,.copy,.reading){display:none}
+.copy{flex:none}
+:not(.js):root :is(.copy,.reading){display:none}
 :root:not(.js) .ring b,:root:not(.js) .traveller,:root:not(.js) .streaks i,:root:not(.js) .glint,:root:not(.js) .mouse:before{animation:none}
 @supports not (background-clip:text){.role{color:#88bfff}}
 @supports not (translate:-50% -50%){.drift{transform:translate(-50%,-50%)!important}}
@@ -181,12 +180,9 @@ dialog[open]{animation:rise .33s var(--ease)}
   .sky{background:radial-gradient(ellipse at 82% 64%,#13488b38,transparent 53%),linear-gradient(#01040a28 50%,transparent 75%,#03060c 100%)}
   #stars{mask-image:linear-gradient(black 56%,transparent 84%)}
   .streaks i{left:87%;width:21vw;top:10%}.streaks i:nth-child(2){top:56%;left:34%}
-  .tools{grid-row:3;position:relative;bottom:auto;left:auto;transform:none;padding-bottom:calc(12px + var(--safe-b));padding-top:2px;align-self:end;gap:10px;flex-wrap:wrap}
-  .settings{gap:16px}
-  .explore,.sound{gap:.62rem;font-size:.875rem}
+  .tools{grid-row:3;justify-content:center;position:relative;bottom:auto;left:auto;transform:none;padding-bottom:calc(12px + var(--safe-b));padding-top:2px;align-self:end;gap:10px;flex-wrap:wrap}
+  .explore{gap:.62rem;font-size:.875rem}
   .mouse{height:26px;width:17px}
-  .wave{gap:2px}
-  .motion{background:#0d192ba8}
   .scrolled .bar{height:var(--header)}
 }
 @media(max-width:700px){
@@ -222,8 +218,7 @@ dialog[open]{animation:rise .33s var(--ease)}
 }
 @media(max-width:359px){
   .brand{width:42px}
-  .explore,.sound{gap:.45rem;font-size:.81rem}
-  .settings{gap:9px}
+  .explore{gap:.45rem;font-size:.81rem}
   .tools .mouse{display:none}
   .actions .btn:not(.talk){gap:.34em}
   .email{gap:.3rem}
@@ -233,7 +228,7 @@ dialog[open]{animation:rise .33s var(--ease)}
   .pager button{font-size:.85rem}
   .pips{gap:4px}
 }
-@media(max-width:305px){.actions{grid-template-columns:1fr}.explore{display:none}.tools{justify-content:end}.end .talk .ico{display:none}.brand{width:36px}nav{flex-wrap:wrap}}
+@media(max-width:305px){.actions{grid-template-columns:1fr}.explore{display:none}.end .talk .ico{display:none}.brand{width:36px}nav{flex-wrap:wrap}}
 @media (min-width:540px) and (max-width:1100px) and (orientation:landscape){
   .hero{min-height:100vh;min-height:100svh}
   .intro{padding:calc(var(--header) + var(--safe-t) + 20px) 0 calc(90px + var(--safe-b))}
@@ -291,8 +286,8 @@ dialog[open]{animation:rise .33s var(--ease)}
 .still *,.still *:before,.still *:after{animation-play-state:paused!important;transition:none!important}
 .arrived .enter,.arrived .drift,.arrived .horizon,.still .enter,.still .drift,.still .horizon,.still dialog[open],.still .reveal,.still .seen *,.still .sheet-body,.still nav a,.still .fill:after{animation:none!important}
 @media(prefers-reduced-motion:reduce){
-  :root:not(.opt-in){scroll-behavior:auto}
-  :root:not(.opt-in) *,:root:not(.opt-in) *:before,:root:not(.opt-in) *:after{transition:none!important;animation:none!important}
+  :root{scroll-behavior:auto}
+  :root *,:root *:before,:root *:after{transition:none!important;animation:none!important}
 }
 @media(forced-colors:active){.role{color:CanvasText}.btn{border:1px solid ButtonText}}
 
@@ -339,7 +334,7 @@ h1 span{color:#72afff;text-shadow:0 0 26px #568bff70}
 .trajectory i:before{top:100%;width:6px;height:7px;box-shadow:0 0 10px 4px #94ccff}
 .traveller{transform-origin:50% 43%}
 @media(pointer:fine) and (hover:hover) and (min-width:821px){
-  .actions .btn,.topbar .talk,.quiet-link,.motion,.copy{transition:translate .32s var(--ease),transform .32s var(--ease),border-color .35s,background-color .3s,color .25s;translate:var(--mx,0) var(--my,0)}
+  .actions .btn,.topbar .talk,.quiet-link,.copy{transition:translate .32s var(--ease),transform .32s var(--ease),border-color .35s,background-color .3s,color .25s;translate:var(--mx,0) var(--my,0)}
   .project{perspective:1300px}
   .project .cover{transition:transform .65s var(--ease),box-shadow .55s var(--ease)}
   .project:not(.featured):hover .cover{transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) translateY(-6px);box-shadow:0 28px 42px #0003,0 0 42px #19365e4d}
@@ -405,7 +400,7 @@ h1 span{color:#72afff;text-shadow:0 0 26px #568bff70}
 .still .monogram path{stroke:none}
 .still .project:hover .cover,.still .btn:hover{transform:none}
 .lite .glint,.lite .aurora,.lite .streaks i,.lite .trajectory i,.lite #stars div{animation:none}
-@media(prefers-reduced-motion:reduce){:root:not(.opt-in) .monogram path{stroke:none}}
+@media(prefers-reduced-motion:reduce){:root .monogram path{stroke:none}}
 
 
 /* The project viewer is a sheet on mobile and a split showcase on wide screens. */

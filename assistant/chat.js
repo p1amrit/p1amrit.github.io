@@ -1,4 +1,5 @@
 import {answer} from './engine.mjs?v=4';
+import {renderAnswer,typeAnswer} from './reply.mjs?v=5';
 
 const panel=document.querySelector('#ask-panel');
 const trigger=document.querySelector('.ask-trigger');
@@ -42,7 +43,11 @@ function followUps(model,result){
     .sort((a,b)=>Number(visited.has(a.key))-Number(visited.has(b.key)))
     .slice(0,result.key==='clarify'?4:2).map(({q})=>q);
 }
-let modelPromise,context='',revision=0,busy=false;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let modelPromise,context='',revision=0,busy=false,finishTyping=null;
+function completeReply(){finishTyping?.()}
+reduced.addEventListener('change',completeReply);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)completeReply()});
 function loadModel(){
   if(!modelPromise) modelPromise=fetch(new URL('model.json?v=4',import.meta.url))
     .then(r=>{if(!r.ok)throw Error('Model unavailable');return r.json()})
@@ -100,7 +105,10 @@ function suggest(prompts){
 function updateSend(){send.disabled=busy||!input.value.trim()}
 async function ask(question){
   if(!question||busy)return;
+  // A follow-up can start immediately, even while the previous reply is appearing.
+  completeReply();
   const turn=++revision;
+  log.setAttribute('aria-busy','true');
   busy=true;
   welcome.hidden=true;
   reset.hidden=false;
@@ -109,13 +117,14 @@ async function ask(question){
   updateSend();
   const pair=element('div','exchange');
   pair.append(element('p','question',question));
-  const pending=element('p','loading-answer','Loading the on-device model…');
+  const pending=element('p','loading-answer','Preparing your answer…');
   pair.append(pending);
   log.append(pair);
   if(log.children.length>24)log.firstElementChild.remove();
   body.scrollTop=body.scrollHeight;
   const model=await loadModel();
   if(turn!==revision)return;
+  const following=body.scrollHeight-body.clientHeight-body.scrollTop<18;
   pending.remove();
   const result=model?answer(model,question,context):{
     key:'retry',context:'',sources:[['Download Resume','Amrit-Gupta-Resume.pdf']],
@@ -125,18 +134,38 @@ async function ask(question){
   const reply=element('div','reply');
   const label=element('div','reply-label','Ask Amrit');
   label.prepend(element('span','ai-orb'));
-  const content=element('div','answer');
-  content.append(element('p','',result.text));
-  for(const [title,detail] of result.items||[]){
-    const point=element('div','answer-point');
-    point.append(element('strong','',title),element('p','',detail));
-    content.append(point);
+  const content=renderAnswer(result);
+  reply.append(label);
+  pair.append(reply);
+  visited.add(result.key);
+  busy=false;
+  updateSend();
+
+  function ready(follow){
+    finishTyping=null;
+    if(turn!==revision)return;
+    label.append(copyButton(content));
+    addSources(reply,result.sources);
+    suggest(model?followUps(model,result):[question]);
+    log.setAttribute('aria-busy','false');
+    if(follow){
+      // Never skip the answer to bring links and suggestions into view.
+      body.scrollTop=Math.min(body.scrollHeight-body.clientHeight,Math.max(pair.offsetTop,body.scrollTop));
+    }
   }
-  label.append(copyButton(content));
-  reply.append(label,content);
-  if(result.sources.length){
+  if(!model||reduced.matches||!panel.open||document.hidden){
+    reply.append(content);
+    ready(following);
+  }else{
+    if(following)body.scrollTop=body.scrollHeight;
+    finishTyping=typeAnswer(reply,content,body,ready);
+  }
+}
+
+function addSources(reply,sources){
+  if(sources.length){
     const links=element('div','references');
-    for(const [name,url] of result.sources){
+    for(const [name,url] of sources){
       const link=element('a','reference',name);
       link.href=url;
       if(url==='Amrit-Gupta-Resume.pdf'){
@@ -147,13 +176,6 @@ async function ask(question){
     }
     reply.append(links);
   }
-  pair.append(reply);
-  visited.add(result.key);
-  suggest(model?followUps(model,result):[question]);
-  busy=false;
-  updateSend();
-  // Keep the start of the latest answer visible, including when the keyboard is open.
-  body.scrollTop=Math.min(body.scrollHeight-body.clientHeight,pair.offsetTop);
 }
 function resize(){
   const viewport=window.visualViewport;
@@ -174,11 +196,13 @@ trigger.addEventListener('click',()=>{
 });
 panel.querySelector('.chat-close').addEventListener('click',()=>panel.close());
 panel.addEventListener('click',event=>{if(event.target===panel)panel.close()});
-panel.addEventListener('close',()=>{sync();trigger.focus({preventScroll:true})});
+panel.addEventListener('close',()=>{completeReply();sync();trigger.focus({preventScroll:true})});
 window.visualViewport?.addEventListener('resize',resize);
 window.visualViewport?.addEventListener('scroll',resize);
 reset.addEventListener('click',()=>{
   ++revision;
+  completeReply();
+  log.setAttribute('aria-busy','false');
   context='';
   visited.clear();
   busy=false;
