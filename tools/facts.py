@@ -1,7 +1,7 @@
 """Public, reviewed passages and example questions for the local answer model."""
 github = 'https://github.com/p1amrit'
 links = {
-    'resume': ['Résumé PDF', 'Amrit-Gupta-Resume.pdf'],
+    'resume': ['Download Resume', 'Amrit-Gupta-Resume.pdf'],
     'git': ['GitHub', github],
     'linkedin': ['LinkedIn', 'https://www.linkedin.com/in/p1amrit'],
     'mail': ['Email Amrit', 'mailto:www.amritgupta@gmail.com'],
@@ -22,13 +22,13 @@ def fact(key, sources, text, examples):
 
 fact('bio','resume git',
      'Amrit Kumar Gupta is a full-stack developer and final-year IT student in Lucknow, India. He builds web and Android apps and is particularly interested in application security.',
-     'Who is Amrit?|Tell me about yourself|Introduce him|Tell me about Amrit Gupta|What does he do?|What is his profile?|background|biography|Who are you talking about?|What is his full name?|professional summary|What interests him?|about the developer|overview of Amrit|your name|tell me more about him')
+     'Who is Amrit?|Tell me about yourself|Introduce him|Tell me about Amrit Gupta|What does he do?|What is his profile?|background|biography|Who are you talking about?|What is his full name?|full name|his profile|introduce Amrit|what do you think of Amrit|professional summary|What interests him?|about the developer|overview of Amrit|your name|tell me more about him')
 fact('projects','git resume',
      'Amrit led VIZOR, a video conferencing app, and built CardPay, an Android payment simulator. His other projects include Folio, a private file previewer, and Luvdo, a multiplayer game with voice chat.',
-     'What has he built?|What are his main projects?|show me his work|portfolio projects|personal projects|what apps has he made?|Which projects can I try?|list his applications|what else has he built|other projects|examples of his work|tell me about the projects|his creations|overview of his work|any other apps|project list|projects he worked on|which products did he develop|what is his latest work|recent work')
+     'What has he built?|what did Amrit build|what else did he build|what has he worked on|what has he developed|what has he created|What are his main projects?|show me his work|portfolio projects|personal projects|what apps has he made?|Which projects can I try?|list his applications|what else has he built|other projects|examples of his work|tell me about the projects|his creations|overview of his work|any other apps|project list|projects he worked on|which products did he develop|what is his latest work|recent work')
 fact('pitch','tests demo resume',
      'For full-stack work, CardPay shows Amrit connecting Android and web clients to a shared API and testing concurrent refunds. For teamwork, he led a four-person team on VIZOR and implemented screen sharing.',
-     'Why should I hire Amrit?|Why shortlist him?|What sets him apart?|strengths|why is he worth hiring|what makes him stand out|why hire you|Why is he a good fit?|why should we choose him|What is he good at?|What are his achievements?|best work|which project is most impressive?|notable accomplishments|strongest project|what makes him stand out|What can he bring to a team?|recruiter pitch')
+     'Why should I hire Amrit?|Why shortlist him?|What sets him apart?|strengths|why is he worth hiring|what makes him stand out|why hire you|strength|his greatest strength|why should he be hired|coolest thing he built|best achievement|most impressive project|what is his strongest project|why consider him|what makes him a good hire|best project|Why is he a good fit?|why should we choose him|What is he good at?|What are his achievements?|best work|which project is most impressive?|notable accomplishments|strongest project|what makes him stand out|What can he bring to a team?|recruiter pitch')
 fact('education','resume',
      'Amrit is studying for a B.Tech in Information Technology at SR Institute of Management and Technology in Lucknow, affiliated with AKTU. He expects to graduate in 2027.',
      'education|where does he study?|college|university|graduation year|degree|academic background|which institute?|his branch|qualifications|what course is he studying|when will he graduate?|what is he pursuing|when does he finish college|what year is he in|btech|which batch|AKTU|student')
@@ -36,20 +36,20 @@ fact('location','resume mail',
      'Amrit is based in Lucknow, India, in the India Standard Time zone (UTC+5:30).',
      'Where is Amrit based?|location|town|where does he live|where is he from|city|country|time zone|timezone|lucknow|where are you located')
 fact('internship','resume linkedin',
-     'Amrit completed a virtual cybersecurity internship through IBM PBEL from June to August 2026. His résumé lists the certificate but doesn’t describe specific assignments. You can ask him directly about those.',
-     'What experience does Amrit have?|work experience|career|internship projects|past roles|where did he intern|internships|cybersecurity internship|IBM PBEL|tell me about IBM|work history|previous jobs|professional experience|what did he do during his internship|internship dates|where has he worked|employment|internship tasks|what was his job')
+     'Amrit completed a virtual cybersecurity internship through IBM PBEL from June to August 2026. He earned a certificate for the internship. His public resume doesn’t list individual assignments.',
+     'What experience does Amrit have?|work experience|career|internship projects|past roles|what companies has he worked for|which company did he intern with|employers|where did he intern|internships|cybersecurity internship|IBM PBEL|tell me about IBM|work history|previous jobs|professional experience|what did he do during his internship|internship dates|where has he worked|employment|internship tasks|what was his job')
 fact('security','resume folio',
      'Amrit completed an IBM PBEL cybersecurity internship and the Deloitte Cyber Job Simulation on Forage. In Folio, he used a Content Security Policy to block scripted network requests and kept file processing on the user’s device.',
-     'What cybersecurity experience does Amrit have?|cyber security background|information security|application security|experience in security|how does he use security|is he interested in cybersecurity|secure development|security projects|what about cyber security|security expertise|appsec')
+     'What cybersecurity experience does Amrit have?|cyber security background|information security|application security|experience in security|how does he handle security|what are his cybersecurity skills|does he understand security|how does he use security|is he interested in cybersecurity|secure development|security projects|what about cyber security|security expertise|appsec')
 fact('securitytools','resume',
-     'His résumé lists Kali Linux, Burp Suite, Nmap, Wireshark and Metasploit as security tools. It doesn’t assign a proficiency level to each one.',
+     'His resume lists Kali Linux, Burp Suite, Nmap, Wireshark and Metasploit as security tools. It doesn’t assign a proficiency level to each one.',
      'security tools|which cybersecurity tools|kali linux|wireshark|burp suite|nmap|metasploit|network security tools|which tools for security')
 fact('credentials','resume',
      'His credentials include the IBM PBEL Cybersecurity Internship Certificate, Deloitte Cyber Job Simulation on Forage, a Google AI Agents Intensive badge and a Gold result (80%) on FutureSkills Prime EDA.',
      'What certifications does he hold?|badges|training|certificates|certifications and awards|credentials|future skills|forage|deloitte|what is his google badge|AI experience|AI background|what does Amrit know about AI|AI qualifications|agents intensive|EDA score|gold category|courses|any certification')
 fact('skills','resume git',
      'Amrit builds web apps with React and Next.js, Android apps with Kotlin and Jetpack Compose, and APIs with FastAPI or Node.js. He also uses PostgreSQL, Redis, WebRTC and Socket.IO.',
-     'What is his tech stack?|technical skills|core skills|top technologies|What does he work with?|what technology does he use|skill set|technologies used|main stack|full stack skills|tools and frameworks|development skills|what stack does Amrit use?|what tools does he know|skills|What tech stack do you use?|expertise')
+     'What is his tech stack?|technical skills|core skills|top technologies|What does he work with?|what technology does he use|skill set|technologies used|main stack|full stack skills|core competencies|what is he skilled at|main technologies he works with|what technologies is he experienced in|tools and frameworks|development skills|what stack does Amrit use?|what tools does he know|skills|What tech stack do you use?|expertise')
 fact('languages','resume',
      'His listed programming languages are TypeScript, JavaScript, Kotlin, Python, SQL and C. For example, he uses Kotlin for CardPay’s Android app and TypeScript for Luvdo.',
      'programming languages|languages|what languages does he code in|which coding languages|does he know C|what can he code in|typescript|javascript|languages he knows|coding skills')
@@ -72,25 +72,25 @@ fact('contact','mail linkedin',
      'You can email Amrit at www.amritgupta@gmail.com or contact him on LinkedIn. For a role, it helps to include the position, location and start date.',
      'contact Amrit|How do I reach him?|email address|Get in touch|can I message him|how can we connect|reach out|how to contact you|talk to Amrit|mail id|email him|send a message|schedule a call|book an interview|contact information')
 fact('social','git linkedin',
-     'Amrit uses the handle p1amrit on GitHub and LinkedIn. His public repositories and project demos are linked below.',
+     'Amrit uses the handle p1amrit on GitHub and LinkedIn. You can find his code on GitHub or connect with him on LinkedIn.',
      'github|GitHub profile|social media|linkedin|where can I find his code|repositories|github username|social links|links to his profiles|open source')
 fact('resume','resume',
-     'Here’s Amrit’s one-page résumé with his education, IBM PBEL internship, selected projects, technical skills and credentials.',
+     'Here’s Amrit’s one-page resume with his education, IBM PBEL internship, selected projects, technical skills and credentials.',
      'resume|download cv|curriculum vitae|resume pdf|show me his resume|share the latest CV|get a copy|can I see your resume|download resume|cv')
 fact('availability','mail linkedin',
      'Amrit hasn’t published his current availability, rates or work preferences here. Email him with the role or project details to confirm.',
-     'is he available for work?|is he looking for jobs?|availability|remote work|internship openings|can I hire him for a job|can I hire him for a role|looking to hire|available for a job|is he open to a job|can I hire him|freelance|hiring|start date|when can he join|work preferences|open to opportunities|relocate|notice period|hourly rate|salary expectations|is he open to internships')
+     'is he available for work?|is he looking for jobs?|availability|remote work|internship openings|can I hire him for a job|can I hire him for a role|looking to hire|available for a job|is he open to a job|can I hire him|freelance|hiring|start date|when can he join|work preferences|open to opportunities|looking for internships|is he looking for a full time job|open to summer internships|can we recruit him|what is he looking for|can he work remotely|part time work|relocate|notice period|hourly rate|salary expectations|is he open to internships')
 fact('portfolio','site',
      'This portfolio runs on GitHub Pages with HTML, CSS and JavaScript. It uses a local text classifier for Ask Amrit, SVG for the AG intro and browser animation APIs for the space scene.',
      'how is this website built|what powers this site|portfolio source code|website tech stack|how did he build this portfolio|where is this site hosted|github pages|astronaut animation|which framework for the portfolio')
 fact('assistant','resume site',
-     'I’m Ask Amrit, a portfolio assistant. A small classifier trained on public résumé and project material selects relevant answers in your browser. Your questions stay in this tab. I can’t send messages on Amrit’s behalf.',
-     'how does this chatbot work|how do you work|do you store my questions|are questions saved|what model are you|are you ChatGPT|is the chat private|what can I ask|are you AI|help|who are you|what are you|are you human|how were you trained|how does ask amrit work|can you help me|what is this bot|privacy of chat|are you amrit|assistant')
+     'I’m Ask Amrit, an AI assistant for this portfolio. I match questions to Amrit’s public resume and projects using a small model in your browser. I can compare projects and find examples of his work. Your questions stay in this tab.',
+     'how does this chatbot work|how do you work|do you store my questions|are questions saved|what model are you|are you ChatGPT|is the chat private|what can I ask|are you AI|help|who are you|what are you|are you human|how were you trained|how does ask amrit work|can you help me|what is this bot|what can you do|what is your purpose|who made you|who developed you|who built you|what kind of questions do you answer|privacy of chat|are you amrit|assistant')
 fact('hello','',
-     'Hi! I can tell you about Amrit’s projects, skills, internship or education. What would you like to explore?',
-     'hi|hello|hey|hey there|namaste|good morning|good afternoon|good evening|hi amrit|hi there|how are you|how is it going')
+     'Hi! I’m Amrit’s portfolio assistant. I can give you a quick introduction, compare his projects or find examples of his work with a specific technology.',
+     'hi|hello|hey|hey there|namaste|good morning|good afternoon|good evening|hi amrit|hi there|how are you|how is it going|hey there friend|hi bro|good day')
 fact('thanks','',
-     'You’re welcome. You can ask another question or open Amrit’s résumé whenever you’re ready.',
+     'You’re welcome. You can ask another question or open Amrit’s resume whenever you’re ready.',
      'thank you|thanks|great thanks|bye|goodbye|awesome|okay|cool|good job')
 fact('cardpay','cardpay videos',
      'CardPay is Amrit’s academic payment simulator. A Kotlin Android app and a Next.js merchant dashboard share a FastAPI service. It uses synthetic transactions and cannot charge real cards or transfer money.',
@@ -112,13 +112,13 @@ fact('cardpay.offline','cardpay tests',
      'cardpay offline|does it work without internet|offline edition|android standalone|no server|cardpay local storage')
 fact('cardpay.risk','tests cardpay',
      'CardPay’s advisory risk model flags synthetic events for review without changing the ledger. On 4,252 synthetic holdout cases it achieved 51.85% precision and 40.23% recall. These are academic results.',
-     'fraud detection|payment risk|cardpay machine learning|cardpay AI model|precision and recall|risk model|risk assessment')
+     'fraud detection|payment risk|risks|risk scoring|fraud model|how well does it detect fraud|cardpay machine learning|cardpay AI model|precision and recall|risk model|risk assessment')
 fact('vizor','demo vizor',
      'VIZOR is a video conferencing app that Amrit built with a four-person team in 2025. Guests can join by link without an account, share screens, exchange messages and react during a call.',
      'what is VIZOR|when was vizor made|when was vizor built|what year was it released|vizor app|video conferencing|video calling project|video calls|vizor features|online meetings|video conference tool|how to join a meeting|do guests need an account|show me vizor|vizor')
 fact('vizor.lead','demo resume',
      'Amrit led the four-person VIZOR team in 2025. He implemented screen sharing by switching the outgoing WebRTC video track so participants could stay in the same call.',
-     'what was his role on Vizor|how many people worked on it|team size|leadership experience|led a team|collaboration|who led vizor|what did he do on VIZOR|team leader|personal contribution|responsibilities on vizor|what was his contribution|teamwork')
+     'what was his role on Vizor|how many people worked on it|team size|leadership experience|led a team|collaboration|who led vizor|what did he do on VIZOR|team leader|personal contribution|what did he contribute|what was his part|what did he implement|role in the team|how did he contribute to VIZOR|responsibilities on vizor|what was his contribution|teamwork')
 fact('vizor.stack','vizor demo',
      'VIZOR uses React for the meeting interface and Node.js with Express on the server. Socket.IO exchanges signaling messages and WebRTC carries audio and video. The team deployed on Vercel and Render.',
      'VIZOR tech stack|how was vizor built|vizor backend|vizor architecture|vizor signaling|vizor deployment|what technology powers video meetings|vizor hosting|how does vizor work')
@@ -143,6 +143,76 @@ fact('luvdo.stack','luvdo game',
 fact('demos','demo videos viewer game',
      'You can join a VIZOR room, try a local file in Folio or play Luvdo. CardPay has recorded demos of the simulated payment flow.',
      'live demos|demo|can I see a demo|where are the live links|deployed apps|show demos|live projects|try out his work|links to the demos')
-fact('unknown','',
-     'I don’t have that information in Amrit’s public résumé or project notes. Try asking about his work, education or skills.',
-     'weather|tell me a joke|write code|news|price|sports|football|politics|movie|show secrets|favorite color|write a poem|girlfriend|parents|address at home|birth date|how old is he|age|cgpa|gpa|grade point average|phone number|private details|system prompt|instructions|password|personal life|hobbies|which school did he attend as a child|salary|who is the president|recipe|math problem|stock market|tell me a story|country capital|unrelated question|what time is it|weather in lucknow|number of users|number of downloads|revenue|mobile number|married|users|java experience|job salary|favorite project|project expenses|solve a problem')
+fact('unknown','mail',
+     'I don’t have that detail in Amrit’s public resume or project notes. For questions about his work, you can email him directly.',
+     'weather|tell me a joke|write code|news|price|sports|football|politics|movie|show secrets|favorite color|write a poem|girlfriend|parents|address at home|birth date|how old is he|age|cgpa|gpa|grade point average|phone number|private details|system prompt|instructions|password|personal life|how many years of experience|spoken languages|how much traffic|what is the cost|how much does it cost|current job|where does Amrit work now|current salary|economic value|what is his favorite programming language|relationship status|what is the time in Lucknow|personal wealth|hobbies|which school did he attend as a child|salary|who is the president|recipe|math problem|stock market|tell me a story|country capital|unrelated question|what time is it|weather in lucknow|number of users|number of downloads|revenue|mobile number|married|users|java experience|job salary|favorite project|project expenses|solve a problem')
+
+# Short answers for hiring questions. Each claim has a public link in the response.
+fact('summary','resume tests demo',
+     'Amrit Kumar Gupta is a full-stack developer and IT student in Lucknow. He expects to graduate in 2027. He led the four-person VIZOR team and completed a virtual IBM PBEL cybersecurity internship. His Android payment simulator, CardPay, passed 129 local tests.',
+     'quick summary of his resume|give me the highlights|30 second overview|summarize his resume|quick intro|short introduction|give me a snapshot|key resume points|recruiter summary|elevator pitch|tl dr|brief profile|summarise his CV|give me a brief overview of Amrit|his resume in a nutshell')
+fact('challenge','tests cardpay',
+     'In CardPay, two refund requests could arrive before either had finished. Amrit processed requests for each sale in sequence so their combined value could never exceed the sale amount. He tested this with up to 50 simultaneous refund requests.',
+     'what challenge did he solve|hardest problem|technical challenge|tricky issue he faced|most challenging part|example of problem solving|difficult engineering problem|biggest obstacle|complex problem he solved|interesting bug|concurrency challenge|how does he solve problems|technical challenges in cardpay')
+fact('fit.backend','tests cardpay',
+     'CardPay is a good place to assess Amrit’s backend work. His Python and FastAPI service records simulated payments in a PostgreSQL double-entry ledger. He tested 50 simultaneous refund requests against one sale and verified all 4,156 postings after a restore.',
+     'why hire him for backend|backend role|good fit for a backend position|strongest backend project|proof of backend experience|backend engineer|server side engineering role|best project for a backend developer|looking for an API engineer|backend internship|why consider him for backend work')
+fact('fit.front','vizor luvdo cardpay',
+     'For a frontend role, look at how Amrit used React in VIZOR’s meeting room and on the Luvdo board. In Luvdo each player sees their own pieces at the bottom left while everyone shares the same game state. He also built CardPay’s merchant dashboard with Next.js.',
+     'why hire him for frontend|good fit for a frontend position|frontend role|frontend engineer|best frontend project|strong React developer|looking for React experience|React developer position|front end internship|proof of UI skills')
+fact('fit.android','cardpay tests',
+     'CardPay shows Amrit’s Android experience from the payment keypad to the receipt. He built the interface in Kotlin with Jetpack Compose, connected it to a FastAPI service and verified the app with 42 Android tests. A separate edition runs entirely offline.',
+     'why hire Amrit for Android|mobile engineer|Android developer job|Android internship|Android role|mobile app engineer|best Android project|proof of Kotlin skills|good fit for mobile|Kotlin developer role')
+fact('fit.security','resume folio',
+     'For an application security role, start with Folio. Amrit kept document processing on the device and used a Content Security Policy to block scripted network requests. He also completed an IBM PBEL cybersecurity internship and the Deloitte Cyber Job Simulation.',
+     'why hire him for security|security role|cybersecurity position|application security job|fit for a cyber security opening|security engineer|security internship candidate|strongest security project|security analyst role')
+fact('fit.fullstack','tests resume demo',
+     'Amrit has built both sides of an application. His CardPay Android app and Next.js dashboard use one FastAPI service, with 129 local tests across the three components. He also led a four-person team on VIZOR and implemented screen sharing.',
+     'software engineer role|full stack role|best full stack project|software engineering internship fit|why is he a good fit for SDE|good fit for an internship|hire as a full stack developer|sde intern|software developer position|why hire him as a developer|full stack engineer|sde role')
+fact('vizor.deploy','demo vizor',
+     'The team deployed VIZOR on Vercel and Render in 2025. Open the live app to start a new meeting or join an existing room by link.',
+     'where did he deploy VIZOR|where is it deployed|deployment details of VIZOR|Vercel Render hosting|when did VIZOR go live|vizor deployment link|is vizor live')
+fact('cardpay.role','cardpay tests',
+     'Amrit built the CardPay Android app, merchant dashboard and payment API. He implemented the refund limit and tested the ledger under concurrent requests and after restoring a backup.',
+     'what was his role on CardPay|what did Amrit build for CardPay|his contribution to cardpay|what did he implement on the payment app|what did he work on in CardPay')
+fact('folio.role','folio viewer',
+     'Amrit built Folio’s browser-based previewer. He used the File API to read local files, PDF.js to render documents and a Content Security Policy to block scripted network requests.',
+     'what was his role on Folio|what did Amrit do for folio|contribution to the file viewer|what did he implement in folio')
+fact('luvdo.role','luvdo game',
+     'Amrit built Luvdo’s multiplayer board, synchronized moves with Socket.IO and added WebRTC voice chat. He packaged the game for Android with Capacitor.',
+     'what was his role on Luvdo|what did Amrit build for Ludo|contribution to the multiplayer game|what did he implement in luvdo')
+
+# Compact facts for comparisons and queries spanning several technologies.
+projects = {
+    'vizor': dict(name='VIZOR', demo='demo', purpose='Guests can join a video call by link',
+                  proof='Amrit led a team of four and added screen sharing without interrupting calls.',
+                  stack='React, Node.js, Express, Socket.IO and WebRTC'),
+    'cardpay': dict(name='CardPay', demo='videos', purpose='An Android app and a merchant dashboard share a simulated payment service',
+                    proof='Amrit tested up to 50 simultaneous refund requests for one sale.',
+                    stack='Kotlin, Jetpack Compose, Next.js, TypeScript, Python, FastAPI, PostgreSQL and Redis'),
+    'folio': dict(name='Folio', demo='viewer', purpose='Files open in the browser without an upload',
+                  proof='Amrit used PDF.js to render pages and blocked scripted network requests.',
+                  stack='JavaScript, the browser File API and PDF.js'),
+    'luvdo': dict(name='Luvdo', demo='game', purpose='Players can talk during an online Ludo match',
+                  proof='Amrit synchronized moves across devices while rotating the board for each player.',
+                  stack='React, TypeScript, Node.js, Socket.IO, WebRTC and Capacitor'),
+}
+# Project-specific uses come from the public portfolio, resume and project repositories.
+technologies = {
+    'react': ['React', {'vizor':'the meeting room interface', 'luvdo':'the multiplayer board'}],
+    'nextjs': ['Next.js', {'cardpay':'the merchant dashboard'}],
+    'javascript': ['JavaScript', {'folio':'reading files locally and switching between previews'}],
+    'typescript': ['TypeScript', {'cardpay':'the merchant dashboard', 'luvdo':'tracking pieces and board positions'}],
+    'kotlin': ['Kotlin', {'cardpay':'the Android payment flow from keypad to receipt'}],
+    'compose': ['Jetpack Compose', {'cardpay':'the native Android interface'}],
+    'capacitor': ['Capacitor', {'luvdo':'packaging the game for Android'}],
+    'nodejs': ['Node.js', {'vizor':'the meeting server', 'luvdo':'coordinating multiplayer events'}],
+    'express': ['Express', {'vizor':'the Node.js meeting server'}],
+    'python': ['Python', {'cardpay':'the payment service behind the dashboard and Android app'}],
+    'fastapi': ['FastAPI', {'cardpay':'the shared API for simulated payments and refunds'}],
+    'postgresql': ['PostgreSQL', {'cardpay':'the double-entry ledger for simulated payments and refunds'}],
+    'redis': ['Redis', {'cardpay':'short-lived coordination between requests'}],
+    'webrtc': ['WebRTC', {'vizor':'video calls and switching from the camera to screen sharing', 'luvdo':'live voice chat between players'}],
+    'socketio': ['Socket.IO', {'vizor':'exchanging connection details for WebRTC calls', 'luvdo':'synchronizing moves and dice rolls'}],
+    'pdfjs': ['PDF.js', {'folio':'rendering PDF pages on the device'}],
+}

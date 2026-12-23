@@ -9,7 +9,7 @@ import numpy as np
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.preprocessing import normalize
 from sklearn.svm import LinearSVC
-from facts import facts, links
+from facts import facts, links, projects, technologies
 
 root = Path(__file__).resolve().parents[1]
 examples = []
@@ -51,6 +51,11 @@ class ProjectText(HTMLParser):
         if tag=='article': self.name=None
 
 ProjectText().feed((root/'index.html').read_text())
+for key, project in projects.items():
+    assert key in links and project['demo'] in links
+    add(key, project['purpose'])
+for label, uses in technologies.values():
+    assert set(uses) <= set(projects)
 # Word, phrase, and subword features support short questions and spelling variation.
 preprocess = """
 import {readFileSync} from 'node:fs';
@@ -69,7 +74,8 @@ for i,name in enumerate(vec.feature_names_):
     weights=np.rint(clf.coef_[:,i]*1000).astype(int)
     coeffs[name]=[int(n) for idx in np.flatnonzero(abs(weights)>=8) for n in (idx,weights[idx])]
 result={'labels':clf.classes_.tolist(), 'bias':np.rint(clf.intercept_*1000).astype(int).tolist(),
-    'coefficients':coeffs, 'facts':{k:[v['text'],v['sources']] for k,v in facts.items()}, 'links':links}
+    'coefficients':coeffs, 'facts':{k:[v['text'],v['sources']] for k,v in facts.items()}, 'links':links,
+    'projects':projects, 'technologies':technologies}
 target=root/'assistant/model.json'
 target.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(examples),'samples,',len(facts),'topics,',len(coeffs),'features,',target.stat().st_size,'bytes')

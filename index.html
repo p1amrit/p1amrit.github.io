@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=2">
   <link rel="stylesheet" href="layout.css?v=2">
-  <link rel="stylesheet" href="experience.css?v=3">
+  <link rel="stylesheet" href="experience.css?v=4">
   <script>
     // Never delay a deep link, history restoration or a reduced-motion visit.
     if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
@@ -30,7 +30,7 @@
     }
   </script>
   <script src="app.js?v=3" defer></script>
-  <script src="assistant/chat.js?v=3" type="module"></script>
+  <script src="assistant/chat.js?v=4" type="module"></script>
 </head>
 <body>
   <button id="splash" type="button" aria-label="Skip AG introduction">
@@ -98,7 +98,7 @@
         <p class="lead enter">I build web and Android apps for video calls, games and simulated payments.</p>
         <div class="actions enter">
           <a class="btn fill" href="#projects"><svg class="ico" aria-hidden="true"><use href="#grid"/></svg>View projects</a>
-          <a class="btn outline resume" href="Amrit-Gupta-Resume.pdf" download aria-label="Download résumé (PDF)"><svg class="ico" aria-hidden="true"><use href="#download"/></svg>Résumé</a>
+          <a class="btn outline resume" href="Amrit-Gupta-Resume.pdf" download aria-label="Download Resume (PDF)"><svg class="ico" aria-hidden="true"><use href="#download"/></svg>Resume</a>
           <a class="btn outline github" href="https://github.com/p1amrit" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="ico" aria-hidden="true"><use href="#git"/></svg></a>
         </div>
       </div>
@@ -208,7 +208,7 @@
         <p>I’m Amrit Kumar Gupta, a final-year IT student in Lucknow, India. I work across the frontend and backend, with a particular interest in application security.</p>
         <p>I built Folio so people could preview documents without uploading them. In CardPay, I tested what happens when 50 refund requests arrive at once for the same sale.</p>
         <div class="bio-links">
-          <a href="Amrit-Gupta-Resume.pdf" class="quiet-link" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#download"/></svg>View résumé</a>
+          <a href="Amrit-Gupta-Resume.pdf" class="quiet-link" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#download"/></svg>View Resume</a>
           <a href="https://www.linkedin.com/in/p1amrit" target="_blank" rel="noopener noreferrer" class="quiet-link"><svg class="ico" aria-hidden="true"><use href="#in"/></svg>LinkedIn</a>
         </div>
       </div>
@@ -261,7 +261,7 @@
           <button aria-label="Copy email address" title="Copy email address" class="copy"><svg class="ico" aria-hidden="true"><use href="#duplicate"/></svg></button>
           <span class="notice" role="status"></span>
         </div>
-        <div class="social"><a class="quiet-link" href="Amrit-Gupta-Resume.pdf" download><svg class="ico" aria-hidden="true"><use href="#download"/></svg>Résumé</a><a class="quiet-link" target="_blank" rel="noopener noreferrer" href="https://github.com/p1amrit"><svg class="ico" aria-hidden="true"><use href="#git"/></svg>GitHub</a><a class="quiet-link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/p1amrit"><svg class="ico" aria-hidden="true"><use href="#in"/></svg>LinkedIn</a></div>
+        <div class="social"><a class="quiet-link" href="Amrit-Gupta-Resume.pdf" download><svg class="ico" aria-hidden="true"><use href="#download"/></svg>Resume</a><a class="quiet-link" target="_blank" rel="noopener noreferrer" href="https://github.com/p1amrit"><svg class="ico" aria-hidden="true"><use href="#git"/></svg>GitHub</a><a class="quiet-link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/p1amrit"><svg class="ico" aria-hidden="true"><use href="#in"/></svg>LinkedIn</a></div>
       </div>
     </section>
   </main>
@@ -285,6 +285,9 @@
       <div class="chat-head">
         <span class="ai-orb" aria-hidden="true"></span>
         <h2 id="ask-title">Ask Amrit</h2>
+        <a class="chat-resume" href="Amrit-Gupta-Resume.pdf" download aria-label="Download Resume (PDF)" title="Download Resume">
+          <svg class="ico" aria-hidden="true"><use href="#download"/></svg><span>Resume</span>
+        </a>
         <button class="chat-reset" type="button" aria-label="Clear conversation" title="Clear conversation" hidden>
           <svg class="ico" aria-hidden="true"><use href="#retry"/></svg>
         </button>
@@ -295,8 +298,8 @@
       <div class="chat-body">
         <div class="chat-welcome">
           <div class="ai-portrait" aria-hidden="true"><span class="ai-orb"></span></div>
-          <h3>What would you like<br>to know?</h3>
-          <p>Explore Amrit’s work, skills and experience with AI trained on his public résumé and projects.</p>
+          <h3>Explore Amrit’s work</h3>
+          <p>Ask about a role, compare projects or see where Amrit used a technology.</p>
         </div>
         <div class="chat-log" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div>
         <div class="chat-suggestions" aria-label="Suggested questions"></div>
@@ -304,7 +307,7 @@
       <form class="composer">
         <div>
           <input id="question" type="text" maxlength="300" autocomplete="off" spellcheck="false"
-            placeholder="Ask about Amrit…" aria-label="Question about Amrit" enterkeyhint="send" required>
+            placeholder="Ask about Amrit or a project…" aria-label="Question about Amrit" enterkeyhint="send" required>
           <button class="chat-send" aria-label="Send question" disabled>
             <svg class="ico" aria-hidden="true"><use href="#send"/></svg>
           </button>

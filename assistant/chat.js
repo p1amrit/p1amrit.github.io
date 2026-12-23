@@ -1,4 +1,4 @@
-import {answer} from './engine.mjs';
+import {answer} from './engine.mjs?v=4';
 
 const panel=document.querySelector('#ask-panel');
 const trigger=document.querySelector('.ask-trigger');
@@ -10,21 +10,41 @@ const reset=panel.querySelector('.chat-reset');
 const form=panel.querySelector('form');
 const input=panel.querySelector('input');
 const send=panel.querySelector('.chat-send');
-const starters=['What did Amrit do on VIZOR?', 'How does CardPay handle refunds?', 'What’s his tech stack?', 'What’s his security background?'];
+const starters=['What did Amrit do on VIZOR?', 'Give me a 30-second overview', 'Compare VIZOR and CardPay', 'Which projects use WebRTC?'];
+const icons=['work','spark','grid','code'];
 const related={
-  vizor:['How does screen sharing work?', 'What stack did VIZOR use?', 'What was his role on VIZOR?'],
-  cardpay:['How was CardPay tested?', 'What’s the CardPay stack?', 'How do refunds work?'],
-  luvdo:['How does Luvdo work?', 'What is WebRTC used for?'],
-  folio:['What files can Folio open?', 'How does Folio protect privacy?'],
-  projects:['Show live demos', 'Tell me about CardPay', 'What is VIZOR?'],
+  vizor:['How does screen sharing work?', 'What stack did VIZOR use?', 'What was his role on VIZOR?', 'Open the VIZOR demo'],
+  cardpay:['How was CardPay tested?', 'How do refunds work?', 'What’s the CardPay stack?', 'Can CardPay work offline?'],
+  luvdo:['How does Luvdo work?', 'How does Luvdo use WebRTC?', 'Open the Luvdo demo'],
+  folio:['What files can Folio open?', 'How does Folio protect privacy?', 'Open the Folio demo'],
+  compare:['Compare their stacks', 'Show both demos'],
+  stacks:['What did he contribute to each?', 'Show both demos'],
+  projects:['Show live demos', 'Compare VIZOR and CardPay', 'Which projects use React?'],
   skills:['Which languages?', 'What about Android?', 'Show his projects'],
   security:['Which security tools?', 'Where did he intern?'],
   internship:['What certifications does he hold?', 'What are his skills?'],
-  unknown:['Who is Amrit?', 'Show his projects', 'How can I contact him?']
+  summary:['Why hire him?', 'What challenge did he solve?'],
+  pitch:['What challenge did he solve?', 'How can I contact him?'],
+  hello:['Give me a 30-second overview','Compare VIZOR and CardPay'],
+  clarify:['VIZOR','CardPay','Folio','Luvdo'],
+  unknown:['Show his projects', 'What’s his tech stack?', 'How can I contact him?'],
+  resume:['Summarize his resume','How can I contact him?']
 };
+const visited=new Set();
+function followUps(model,result){
+  const ids=result.context.ids;
+  const project=ids.length===1?ids[0]:'';
+  const choices=related[result.key]||(ids.length>1?related.compare:related[project])||
+    (result.key.startsWith('fit.')?['What challenge did he solve?', 'How can I contact him?']:[]);
+  const options=[...new Set([...choices,'Show his projects','View Resume','How can I contact him?','What’s his tech stack?'])];
+  return options.map(q=>({q,key:answer(model,q,result.context).key}))
+    .filter(({key})=>key!==result.key&&key!=='unknown')
+    .sort((a,b)=>Number(visited.has(a.key))-Number(visited.has(b.key)))
+    .slice(0,result.key==='clarify'?4:2).map(({q})=>q);
+}
 let modelPromise,context='',revision=0,busy=false;
 function loadModel(){
-  if(!modelPromise) modelPromise=fetch(new URL('model.json?v=3',import.meta.url))
+  if(!modelPromise) modelPromise=fetch(new URL('model.json?v=4',import.meta.url))
     .then(r=>{if(!r.ok)throw Error('Model unavailable');return r.json()})
     .catch(()=>{modelPromise=null;return null});
   return modelPromise;
@@ -35,10 +55,43 @@ function element(tag,cls,text){
   if(text)node.textContent=text;
   return node;
 }
+function icon(name){
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.classList.add('ico');
+  svg.setAttribute('aria-hidden','true');
+  const use=document.createElementNS(ns,'use');
+  use.setAttribute('href','#'+name);
+  svg.append(use);
+  return svg;
+}
+function copyButton(content){
+  const copy=element('button','copy-answer');
+  copy.type='button';
+  copy.setAttribute('aria-label','Copy answer');
+  copy.append(icon('duplicate'),element('span','','Copy'));
+  copy.addEventListener('click',async()=>{
+    const label=copy.lastChild;
+    try{
+      await navigator.clipboard.writeText(content.innerText);
+      label.textContent='Copied';
+    }catch{
+      const range=document.createRange();
+      range.selectNodeContents(content);
+      const selection=window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      label.textContent='Selected';
+    }
+    setTimeout(()=>{label.textContent='Copy'},1800);
+  });
+  return copy;
+}
 function suggest(prompts){
   suggestions.replaceChildren();
-  for(const prompt of prompts){
+  for(const [i,prompt] of prompts.entries()){
     const button=element('button','prompt',prompt);
+    if(prompts===starters)button.prepend(icon(icons[i]));
     button.type='button';
     button.addEventListener('click',()=>ask(prompt));
     suggestions.append(button);
@@ -65,27 +118,38 @@ async function ask(question){
   if(turn!==revision)return;
   pending.remove();
   const result=model?answer(model,question,context):{
-    key:'retry',context:'',sources:[['Résumé PDF','Amrit-Gupta-Resume.pdf']],
+    key:'retry',context:'',sources:[['Download Resume','Amrit-Gupta-Resume.pdf']],
     text:'I couldn’t load the model. Check your connection and try your question again.'
   };
   context=result.context;
   const reply=element('div','reply');
   const label=element('div','reply-label','Ask Amrit');
   label.prepend(element('span','ai-orb'));
-  reply.append(label,element('p','answer',result.text));
+  const content=element('div','answer');
+  content.append(element('p','',result.text));
+  for(const [title,detail] of result.items||[]){
+    const point=element('div','answer-point');
+    point.append(element('strong','',title),element('p','',detail));
+    content.append(point);
+  }
+  label.append(copyButton(content));
+  reply.append(label,content);
   if(result.sources.length){
     const links=element('div','references');
     for(const [name,url] of result.sources){
       const link=element('a','reference',name);
       link.href=url;
-      if(!url.startsWith('mailto:')){link.target='_blank';link.rel='noopener noreferrer'}
+      if(url==='Amrit-Gupta-Resume.pdf'){
+        link.download='';
+        link.prepend(icon('download'));
+      }else if(!url.startsWith('mailto:')){link.target='_blank';link.rel='noopener noreferrer'}
       links.append(link);
     }
     reply.append(links);
   }
   pair.append(reply);
-  const choices=related[context||result.key]||['Show his projects','View résumé','How can I contact him?'];
-  suggest(model?choices.filter(q=>answer(model,q,context).key!==result.key).slice(0,2):[question]);
+  visited.add(result.key);
+  suggest(model?followUps(model,result):[question]);
   busy=false;
   updateSend();
   // Keep the start of the latest answer visible, including when the keyboard is open.
@@ -116,6 +180,7 @@ window.visualViewport?.addEventListener('scroll',resize);
 reset.addEventListener('click',()=>{
   ++revision;
   context='';
+  visited.clear();
   busy=false;
   log.replaceChildren();
   reset.hidden=true;
