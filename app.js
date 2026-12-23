@@ -6,6 +6,7 @@ const topbar = $('.topbar');
 const menu = $('.menu');
 const navItems = $$('nav a');
 const sections = navItems.map(a=>$(a.hash));
+const sceneStates=[];
 const hero = $('.hero');
 const drift = $('.drift');
 const motion = $('.motion');
@@ -13,6 +14,30 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(pointer:fine) and (min-width:821px)');
 const progress = $('.reading');
 const dialog = $('#project-info');
+const splash = $('#splash');
+const askPanel = $('#ask-panel');
+function finishIntro() {
+  root.classList.remove('intro-running');
+  splash.remove();
+}
+if(root.classList.contains('intro-running')){
+  splash.addEventListener('click',finishIntro,{once:true});
+  splash.addEventListener('animationend',e=>{
+    if(e.target===splash) finishIntro();
+  });
+  window.addEventListener('keydown',finishIntro,{once:true});
+  window.addEventListener('scroll',finishIntro,{once:true,passive:true});
+  setTimeout(finishIntro,2200);
+} else finishIntro();
+
+// The highlight tracks the measured link, including after web fonts load.
+function selectNav(index) {
+  const link=navItems[index];
+  const nav=link.parentElement;
+  nav.style.setProperty('--nav-start',link.offsetLeft+'px');
+  nav.style.setProperty('--nav-width',link.offsetWidth+'px');
+  topbar.classList.toggle('at-contact',link.hash==='#contact');
+}
 
 function setMenu(open) {
   topbar.classList.toggle('open',open);
@@ -39,7 +64,7 @@ document.addEventListener('keydown',e=>{
 root.classList.add('js');
 
 // One paint callback combines scroll and pointer changes. It stops when idle.
-let paused=false, previousWidth=innerWidth, pending=0, readLayout=true;
+let lastNav=-1, paused=false, previousWidth=innerWidth, pending=0, readLayout=true;
 let bounds=[],height=0,docHeight=0,active=-1,tx=0,ty=0,x=0,y=0,last=0;
 function schedule(){
   if(!pending && !document.hidden) pending=requestAnimationFrame(paint);
@@ -51,6 +76,7 @@ function measure(){
 function paint(now){
   pending=0;
   const scroll=Math.max(0,window.scrollY||0);
+  const resized=readLayout;
   if(readLayout){
     height=hero.offsetHeight;
     docHeight=root.scrollHeight;
@@ -65,10 +91,28 @@ function paint(now){
     navItems.forEach((a,i)=>i===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
     active=current;
   }
+  if(resized || current!==lastNav){
+    selectNav(current);
+    lastNav=current;
+  }
   topbar.classList.toggle('scrolled',scroll>26);
   root.classList.toggle('away',scroll>=height);
   progress.style.transform='scaleX('+Math.min(1,scroll/limit).toFixed(5)+')';
-  if(paused || scroll>=height || dialog.open) return;
+  if(paused || dialog.open || askPanel.open) return;
+  // Drive each scene directly from page position. Wheel and touch keep native inertia.
+  for (let i=0;i<sections.length;i++){
+    const start=bounds[i]-scroll;
+    const end=(bounds[i+1]??docHeight)-scroll;
+    const entering=Math.max(0,Math.min(1,(start-innerHeight*.58)/(innerHeight*.42)));
+    const leaving=Math.max(0,Math.min(1,(innerHeight*.40-end)/(innerHeight*.40)));
+    const value=(entering-leaving).toFixed(3);
+    if(sceneStates[i]!==value){
+      sceneStates[i]=value;
+      sections[i].style.setProperty('--depth',Math.abs(value));
+      sections[i].style.setProperty('--direction',value);
+    }
+  }
+  if(scroll>=height)return;
   const step=1-Math.exp(-Math.min(56,now-last||16)/108);
   last=now;
   x+=(tx-x)*step;
@@ -97,6 +141,7 @@ function setPaused(value) {
   motion.title=paused?'Resume motion':'Pause motion';
   motion.setAttribute('aria-label',motion.title);
   if(paused){
+    finishIntro();
     tx=ty=x=y=0;
     drift.style.removeProperty('transform');
     $('.horizon').style.removeProperty('transform');
@@ -124,6 +169,7 @@ window.addEventListener('resize',()=>{
 },{passive:true});
 window.addEventListener('scroll',schedule,{passive:true});
 window.addEventListener('pageshow',measure);
+askPanel.addEventListener('close',measure);
 window.addEventListener('load',measure);
 document.addEventListener('visibilitychange',schedule);
 if(window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
@@ -357,7 +403,7 @@ document.addEventListener('visibilitychange',()=>{
   }
   if(!limited){
     document.addEventListener('pointermove',e=>{
-      if(!fine.matches||paused||e.pointerType!=='mouse'||dialog.open)return;
+      if(!fine.matches||paused||e.pointerType!=='mouse'||dialog.open||askPanel.open)return;
       const button=e.target.closest('.actions .btn, .talk, .quiet-link, .motion, .copy');
       const tile=e.target.closest('.project');
       if(button!==focusTarget||tile!==card)clearMouse();
@@ -481,11 +527,11 @@ document.addEventListener('visibilitychange',()=>{
     drawOrbit();renderSphere();
   }
   function queue(){
-    if(!orbFrame && visible && !paused && !document.hidden && !dialog.open && !focused && !hover && !drag)orbFrame=requestAnimationFrame(tick);
+    if(!orbFrame && visible && !paused && !document.hidden && !dialog.open && !askPanel.open && !focused && !hover && !drag)orbFrame=requestAnimationFrame(tick);
   }
   function tick(now){
     orbFrame=0;
-    if(!visible || paused || document.hidden || dialog.open || focused || hover || drag)return;
+    if(!visible || paused || document.hidden || dialog.open || askPanel.open || focused || hover || drag)return;
     const delta=previous?Math.min(now-previous,64):16;
     if(delta>33 && delta<62 && ++slow>16)root.classList.add('lite');
     previous=now;

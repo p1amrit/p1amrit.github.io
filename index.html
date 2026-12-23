@@ -20,11 +20,30 @@
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=2">
   <link rel="stylesheet" href="layout.css?v=2">
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="experience.css?v=3">
+  <script>
+    // Never delay a deep link, history restoration or a reduced-motion visit.
+    if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      document.documentElement.classList.add('intro-running');
+      setTimeout(() => document.documentElement.classList.remove('intro-running'), 2500);
+    }
+  </script>
+  <script src="app.js?v=3" defer></script>
+  <script src="assistant/chat.js?v=3" type="module"></script>
 </head>
 <body>
+  <button id="splash" type="button" aria-label="Skip AG introduction">
+    <span class="launch">
+      <span class="launch-orbit"></span>
+      <svg viewBox="0 0 76 42" aria-hidden="true"><use href="#ag-mark"/></svg>
+    </span>
+  </button>
   <a class="skip" href="#main">Skip to content</a>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="definitions">
+    <g id="ag-mark"><path pathLength="1" d="M0 39 24 3h8l9 36h-9l-1.9-8H16l5-7h7.5l-2.6-11L9.7 39Z"/><path pathLength="1" d="M73 11H56.5C49 11 44 18 45 24.5S51 32 55 32h5.8l2.3-7H53l2.5-7H74l-7 21H54c-9.2 0-15-4.5-17-13C34 13.5 44 3 57.5 3H76Z"/></g>
+    <symbol id="retry" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.6 7"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0C13.3 8.7 15.3 10.7 24 12 15.3 13.3 13.3 15.3 12 24 10.7 15.3 8.7 13.3 0 12 8.7 10.7 10.7 8.7 12 0Z" stroke="none" fill="currentColor"/></symbol>
     <symbol id="school" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9ZM6 11v6q6 5 12 0v-6M22 9v7"/></symbol>
@@ -44,7 +63,7 @@
   </svg>
   <header class="topbar">
     <div class="bar wrap">
-      <a class="brand" aria-label="Amrit Gupta home" href="#home"><svg aria-hidden="true" class="monogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 42" fill="#fff"><path pathLength="1" d="M0 39 24 3h8l9 36h-9l-1.9-8H16l5-7h7.5l-2.6-11L9.7 39Z"/><path pathLength="1" d="M73 11H56.5C49 11 44 18 45 24.5S51 32 55 32h5.8l2.3-7H53l2.5-7H74l-7 21H54c-9.2 0-15-4.5-17-13C34 13.5 44 3 57.5 3H76Z"/></svg></a>
+      <a class="brand" aria-label="Amrit Gupta home" href="#home"><svg aria-hidden="true" class="monogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 42" fill="#fff"><use href="#ag-mark"/></svg></a>
       <nav id="navigation" aria-label="Main">
         <a href="#home" aria-current="location">Home</a>
         <a href="#projects">Projects</a>
@@ -52,11 +71,15 @@
         <a href="#skills">Skills</a>
         <a class="mobile-contact" href="#contact">Contact</a>
       </nav>
-      <div class="end"><a class="btn outline talk" href="#contact"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg>Let’s talk</a>
+      <div class="end">
+        <button type="button" class="ask-trigger" aria-haspopup="dialog" aria-controls="ask-panel" hidden>
+          <span class="ai-orb" aria-hidden="true"></span>Ask Amrit
+        </button>
+        <a class="btn outline talk" href="#contact" aria-label="Let’s talk"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg><span>Let’s talk</span></a>
         <button type="button" class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
       </div>
+      <div class="reading" aria-hidden="true"></div>
     </div>
-    <div class="reading" aria-hidden="true"></div>
   </header>
   <main id="main">
     <section id="home" class="hero" aria-labelledby="headline">
@@ -255,6 +278,39 @@
       </div>
       </div></div>
       <div class="pager"><button type="button" class="previous">Previous</button><span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="next">Next project</button></div>
+    </div>
+  </dialog>
+  <dialog id="ask-panel" aria-labelledby="ask-title" aria-describedby="ask-privacy">
+    <div class="chat-shell">
+      <div class="chat-head">
+        <span class="ai-orb" aria-hidden="true"></span>
+        <h2 id="ask-title">Ask Amrit</h2>
+        <button class="chat-reset" type="button" aria-label="Clear conversation" title="Clear conversation" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#retry"/></svg>
+        </button>
+        <button class="chat-close" type="button" aria-label="Close Ask Amrit" autofocus>
+          <svg class="ico" aria-hidden="true"><use href="#close"/></svg>
+        </button>
+      </div>
+      <div class="chat-body">
+        <div class="chat-welcome">
+          <div class="ai-portrait" aria-hidden="true"><span class="ai-orb"></span></div>
+          <h3>What would you like<br>to know?</h3>
+          <p>Explore Amrit’s work, skills and experience with AI trained on his public résumé and projects.</p>
+        </div>
+        <div class="chat-log" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div>
+        <div class="chat-suggestions" aria-label="Suggested questions"></div>
+      </div>
+      <form class="composer">
+        <div>
+          <input id="question" type="text" maxlength="300" autocomplete="off" spellcheck="false"
+            placeholder="Ask about Amrit…" aria-label="Question about Amrit" enterkeyhint="send" required>
+          <button class="chat-send" aria-label="Send question" disabled>
+            <svg class="ico" aria-hidden="true"><use href="#send"/></svg>
+          </button>
+        </div>
+        <p id="ask-privacy">Runs on this device. Questions stay in this tab.</p>
+      </form>
     </div>
   </dialog>
 </body>
