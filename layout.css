@@ -38,7 +38,7 @@ footer .wrap{padding-bottom:calc(2.2rem + var(--safe-b))}
 .email a{min-width:0;overflow-wrap:anywhere}
 .copy{flex:none}
 :not(.js):root :is(.copy,.reading){display:none}
-:root:not(.js) .ring b,:root:not(.js) .traveller,:root:not(.js) .streaks i,:root:not(.js) .glint,:root:not(.js) .mouse:before{animation:none}
+:root:not(.js) .ring b,:root:not(.js) .traveller,:root:not(.js) .streaks i,:root:not(.js) .glint{animation:none}
 @supports not (background-clip:text){.role{color:#88bfff}}
 @supports not (translate:-50% -50%){.drift{transform:translate(-50%,-50%)!important}}
 .reading{position:absolute;bottom:-1px;left:0;height:2px;width:100%;pointer-events:none;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#4e80ff,#a5dbff 65%,#b49fff)}
@@ -105,7 +105,6 @@ dialog[open]{animation:rise .33s var(--ease)}
   .lead{max-width:min(24em,47vw)}
   .drift{height:min(63svh,49vw);left:75%}
   .about{gap:5%;grid-template-columns:.85fr 1.15fr}
-  .tools{bottom:calc(24px + var(--safe-b))}
 }
 @media(max-width:900px){
   .bar{display:flex;justify-content:space-between}
@@ -162,9 +161,9 @@ dialog[open]{animation:rise .33s var(--ease)}
   footer .wrap{font-size:.85rem}
   .wrap{width:89%}
 }
-/* The artwork owns the flexible middle row, so text and buttons never cover it. */
+/* The artwork owns the flexible second row, so text and buttons never cover it. */
 @media (max-width:539px), (max-width:1100px) and (orientation:portrait){
-  .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(clamp(176px,47vw,370px),1fr) auto;align-items:stretch;isolation:isolate}
+  .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(clamp(176px,47vw,370px),1fr);align-items:stretch;isolation:isolate}
   .intro{grid-row:1;margin-inline:auto;padding:calc(var(--header) + var(--safe-t) + 24px) 0 0;padding-top:calc(var(--header) + var(--safe-t) + clamp(14px,4svh,64px))}
   .eyebrow{font-size:.82rem;line-height:1.36;gap:.68rem;letter-spacing:.18em}
   .eyebrow:before{width:2.25rem}
@@ -180,9 +179,6 @@ dialog[open]{animation:rise .33s var(--ease)}
   .sky{background:radial-gradient(ellipse at 82% 64%,#13488b38,transparent 53%),linear-gradient(#01040a28 50%,transparent 75%,#03060c 100%)}
   #stars{mask-image:linear-gradient(black 56%,transparent 84%)}
   .streaks i{left:87%;width:21vw;top:10%}.streaks i:nth-child(2){top:56%;left:34%}
-  .tools{grid-row:3;justify-content:center;position:relative;bottom:auto;left:auto;transform:none;padding-bottom:calc(12px + var(--safe-b));padding-top:2px;align-self:end;gap:10px;flex-wrap:wrap}
-  .explore{gap:.62rem;font-size:.875rem}
-  .mouse{height:26px;width:17px}
   .scrolled .bar{height:var(--header)}
 }
 @media(max-width:700px){
@@ -214,12 +210,9 @@ dialog[open]{animation:rise .33s var(--ease)}
   h1{font-size:min(14.45vw,3.9rem)}
   .intro .lead{margin:.7rem 0 1rem;line-height:1.44}
   .actions .btn:not(.talk){min-height:47px}
-  .tools{padding-bottom:calc(7px + var(--safe-b))}
 }
 @media(max-width:359px){
   .brand{width:42px}
-  .explore{gap:.45rem;font-size:.81rem}
-  .tools .mouse{display:none}
   .actions .btn:not(.talk){gap:.34em}
   .email{gap:.3rem}
   .email a{letter-spacing:-.047em}
@@ -228,7 +221,7 @@ dialog[open]{animation:rise .33s var(--ease)}
   .pager button{font-size:.85rem}
   .pips{gap:4px}
 }
-@media(max-width:305px){.actions{grid-template-columns:1fr}.explore{display:none}.end .talk .ico{display:none}.brand{width:36px}nav{flex-wrap:wrap}}
+@media(max-width:305px){.actions{grid-template-columns:1fr}.end .talk .ico{display:none}.brand{width:36px}nav{flex-wrap:wrap}}
 @media (min-width:540px) and (max-width:1100px) and (orientation:landscape){
   .hero{min-height:100vh;min-height:100svh}
   .intro{padding:calc(var(--header) + var(--safe-t) + 20px) 0 calc(90px + var(--safe-b))}
@@ -243,7 +236,6 @@ dialog[open]{animation:rise .33s var(--ease)}
   .intro{padding:calc(66px + var(--safe-t)) 0 calc(60px + var(--safe-b))}
   .intro .lead{font-size:1rem;margin:.65em 0 .95em;line-height:1.42;max-width:52%}
   .actions .btn:not(.talk){min-height:44px;height:auto;padding:.65rem 1rem;font-size:.93rem}
-  .tools{bottom:calc(5px + var(--safe-b))}
   h1{font-size:min(7.9vw,4.1rem)}
   .role{font-size:min(3.7vw,1.85rem)}
   .eyebrow{font-size:.8rem}
@@ -260,7 +252,6 @@ dialog[open]{animation:rise .33s var(--ease)}
   .hero .drift{left:79%;height:min(38vw,63svh)}
   .role{font-size:clamp(1.32rem,3.7vw,1.7rem)}
   .intro h1{font-size:8vw}
-  .tools{bottom:calc(6px + var(--safe-b))}
   .sheet-head{display:none}
 }
 @media (max-height:540px) and (orientation:landscape){

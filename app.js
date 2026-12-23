@@ -198,14 +198,16 @@ for(let i=0;i<(fine.matches?3:2);i++){
 
 // Ordinary anchors expose the case studies in phone file viewers without scripts.
 const projects=$$('.project');
-const clock=$('.local-time time');
+const clocks=$$('.local-time time, .profile-local time');
 const lucknowTime=new Intl.DateTimeFormat('en-US',{
   hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'
 });
 function updateClock(){
   const now=new Date();
-  clock.dateTime=now.toISOString();
-  clock.textContent=lucknowTime.format(now)+' IST';
+  for(const clock of clocks){
+    clock.dateTime=now.toISOString();
+    clock.textContent=lucknowTime.format(now)+' IST';
+  }
 }
 updateClock();
 setInterval(updateClock,15000);

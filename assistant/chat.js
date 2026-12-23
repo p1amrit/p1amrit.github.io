@@ -9,10 +9,31 @@ const log=panel.querySelector('.chat-log');
 const suggestions=panel.querySelector('.chat-suggestions');
 const reset=panel.querySelector('.chat-reset');
 const form=panel.querySelector('form');
-const input=panel.querySelector('input');
+const input=panel.querySelector('#question');
+const expand=panel.querySelector('.chat-expand');
+const shuffle=panel.querySelector('.refresh-prompts');
 const send=panel.querySelector('.chat-send');
-const starters=['What did Amrit do on VIZOR?', 'Give me a 30-second overview', 'Compare VIZOR and CardPay', 'Which projects use WebRTC?'];
-const icons=['work','spark','grid','code'];
+const sets=[
+  [
+    ['ask-meeting','What did Amrit do on VIZOR?'],
+    ['ask-timer','Give me a 30-second overview'],
+    ['ask-compare','Compare VIZOR and CardPay'],
+    ['code','Which projects use WebRTC?']
+  ],
+  [
+    ['shield','How does Folio keep files private?'],
+    ['work','What did he do at IBM?'],
+    ['db','How does CardPay handle refunds?'],
+    ['monitor','Which projects use React?']
+  ],
+  [
+    ['school','Where did Amrit study?'],
+    ['code','What languages does he know?'],
+    ['work','What was his toughest challenge?'],
+    ['mail','How can I get in touch?']
+  ]
+];
+let setIndex=0;
 const related={
   vizor:['How does screen sharing work?', 'What stack did VIZOR use?', 'What was his role on VIZOR?', 'Open the VIZOR demo'],
   cardpay:['How was CardPay tested?', 'How do refunds work?', 'What’s the CardPay stack?', 'Can CardPay work offline?'],
@@ -95,15 +116,31 @@ function copyButton(content){
 }
 function suggest(prompts){
   suggestions.replaceChildren();
-  for(const [i,prompt] of prompts.entries()){
-    const button=element('button','prompt',prompt);
-    if(prompts===starters)button.prepend(icon(icons[i]));
+  for(const [symbol,question] of prompts){
+    const button=element('button','prompt');
     button.type='button';
-    button.addEventListener('click',()=>ask(prompt));
+    if(symbol)button.append(icon(symbol));
+    button.append(element('span','',question),icon('up-right'));
+    button.addEventListener('click',()=>ask(question));
     suggestions.append(button);
   }
 }
-function updateSend(){send.disabled=busy||!input.value.trim()}
+shuffle.addEventListener('click',()=>{
+  setIndex=(setIndex+1)%sets.length;
+  suggest(sets[setIndex]);
+});
+expand.addEventListener('click',()=>{
+  const wide=panel.classList.toggle('wide');
+  const label=wide?'Restore chat size':'Expand chat';
+  expand.setAttribute('aria-label',label);
+  expand.title=label;
+  expand.replaceChildren(icon(wide?'ask-restore':'ask-open'));
+});
+function updateSend(){
+  send.disabled=busy||!input.value.trim();
+  input.style.height='auto';
+  if(input.value)input.style.height=input.scrollHeight+'px';
+}
 async function ask(question){
   if(!question||busy)return;
   // A follow-up can start immediately, even while the previous reply is appearing.
@@ -111,6 +148,7 @@ async function ask(question){
   const turn=++revision;
   log.setAttribute('aria-busy','true');
   busy=true;
+  panel.classList.add('in-chat');
   welcome.hidden=true;
   reset.hidden=false;
   suggestions.replaceChildren();
@@ -134,7 +172,7 @@ async function ask(question){
   context=result.context;
   const reply=element('div','reply');
   const label=element('div','reply-label','Ask Amrit');
-  label.prepend(element('span','ai-orb'));
+  label.prepend(icon('chat-icon'));
   const content=renderAnswer(result);
   reply.append(label);
   pair.append(reply);
@@ -147,7 +185,8 @@ async function ask(question){
     if(turn!==revision)return;
     label.append(copyButton(content));
     addSources(reply,result.sources);
-    suggest(model?followUps(model,result):[question]);
+    const prompts=model?followUps(model,result):[question];
+    suggest(prompts.map(q=>[null,q]));
     log.setAttribute('aria-busy','false');
     if(follow){
       // Never skip the answer to bring links and suggestions into view.
@@ -172,7 +211,13 @@ function addSources(reply,sources){
       if(url==='Amrit-Gupta-Resume.pdf'){
         link.download='';
         link.prepend(icon('download'));
-      }else if(!url.startsWith('mailto:')){link.target='_blank';link.rel='noopener noreferrer'}
+      }else if(url.startsWith('mailto:')){
+        link.prepend(icon('mail'));
+      }else{
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+        link.append(icon('up-right'));
+      }
       links.append(link);
     }
     reply.append(links);
@@ -183,6 +228,7 @@ function resize(){
   if(!viewport||!panel.open)return;
   panel.style.setProperty('--chat-height',viewport.height+'px');
   panel.style.setProperty('--chat-offset',viewport.offsetTop+'px');
+  panel.classList.toggle('compact',viewport.height<=550);
 }
 function sync(){
   document.documentElement.classList.toggle('sheet-open',panel.open);
@@ -209,18 +255,26 @@ reset.addEventListener('click',()=>{
   busy=false;
   log.replaceChildren();
   reset.hidden=true;
+  panel.classList.remove('in-chat');
   welcome.hidden=false;
   input.value='';
   updateSend();
-  suggest(starters);
+  setIndex=0;
+  suggest(sets[setIndex]);
   body.scrollTop=0;
-  input.focus({preventScroll:true});
+  const focusTarget=matchMedia('(pointer:fine)').matches?input:shuffle;
+  focusTarget.focus({preventScroll:true});
 });
 input.addEventListener('input',updateSend);
+input.addEventListener('keydown',event=>{
+  if(event.key!=='Enter'||event.shiftKey||event.isComposing)return;
+  event.preventDefault();
+  if(!send.disabled)form.requestSubmit();
+});
 form.addEventListener('submit',event=>{
   event.preventDefault();
-  ask(input.value.trim());
+  ask(input.value.trim().replace(/\s+/g,' '));
   input.focus({preventScroll:true});
 });
-suggest(starters);
+suggest(sets[setIndex]);
 trigger.hidden=typeof panel.showModal!=='function';

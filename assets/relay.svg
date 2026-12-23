@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 278" fill="none">
+  <defs>
+    <linearGradient id="alloy" x2=".32" y2="1">
+      <stop stop-color="#fff"/><stop offset=".23" stop-color="#cddded"/><stop offset=".44" stop-color="#8fabc6"/>
+      <stop offset=".72" stop-color="#546a84"/><stop offset="1" stop-color="#253954"/>
+    </linearGradient>
+    <linearGradient id="bar" x2="0" y2="1">
+      <stop stop-color="#647894"/><stop offset=".19" stop-color="#fbffff"/><stop offset=".41" stop-color="#a7bfd7"/>
+      <stop offset=".54" stop-color="#465671"/><stop offset="1" stop-color="#132436"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".86" y2=".34">
+      <stop stop-color="#74421e"/><stop offset=".13" stop-color="#eca44c"/><stop offset=".21" stop-color="#fff3bd"/>
+      <stop offset=".36" stop-color="#bf742d"/><stop offset=".47" stop-color="#8d4b19"/><stop offset=".62" stop-color="#ffd184"/>
+      <stop offset=".7" stop-color="#d89847"/><stop offset=".88" stop-color="#a96728"/><stop offset="1" stop-color="#f9bb67"/>
+    </linearGradient>
+    <linearGradient id="cells" x2="1" y2=".45">
+      <stop stop-color="#061332"/><stop offset=".35" stop-color="#133785"/><stop offset=".55" stop-color="#2165bb"/>
+      <stop offset=".6" stop-color="#2d7ed5"/><stop offset=".83" stop-color="#123b7e"/><stop offset="1" stop-color="#05122f"/>
+    </linearGradient>
+    <linearGradient id="reflect" x2=".6" y2="1">
+      <stop stop-color="#93ccff" stop-opacity=".4"/><stop offset=".26" stop-color="#65b2ff" stop-opacity=".16"/>
+      <stop offset=".8" stop-color="#06172d" stop-opacity="0"/><stop offset="1" stop-color="#000619" stop-opacity=".54"/>
+    </linearGradient>
+    <linearGradient id="hull" x2="1" y2=".24">
+      <stop stop-color="#eff7ff"/><stop offset=".46" stop-color="#abb9ca"/><stop offset=".69" stop-color="#8094a9"/><stop offset="1" stop-color="#3b526e"/>
+    </linearGradient>
+    <radialGradient id="dish" cx=".68" cy=".97" r=".9">
+      <stop stop-color="#f9ffff"/><stop offset=".46" stop-color="#cdddea"/><stop offset=".82" stop-color="#8c9fb8"/><stop offset="1" stop-color="#6e829e"/>
+    </radialGradient>
+    <pattern id="tiles" width="9" height="7" patternUnits="userSpaceOnUse">
+      <rect x=".55" y=".55" width="7.95" height="5.95" rx=".9" stroke="#a7daff" stroke-opacity=".7" stroke-width=".55"/>
+      <path d="M1 2.5h7M1 4.5h7" stroke="#74b1f6" stroke-width=".28"/>
+    </pattern>
+    <g id="array">
+      <path fill="#213658" stroke="#738baa" stroke-width=".75" d="M-2 43v3h112v-3"/>
+      <rect x="-2" y="-2" width="112" height="46" rx=".5" fill="#354765" stroke="url(#alloy)" stroke-width="1.3"/>
+      <rect width="108" height="42" fill="url(#cells)"/>
+      <rect width="108" height="42" fill="url(#tiles)"/>
+      <rect width="108" height="42" fill="url(#reflect)"/>
+      <path d="M36-1v44M72-1v44" stroke="#091c3e" stroke-width="3.3"/>
+      <path d="M35-1v44M71-1v44M-1-1h111M-1 43h111" stroke="#b0cbed" stroke-width="1.15"/>
+      <path d="M37-1v44M73-1v44M-1 21h110" stroke="#7494bd" stroke-width=".8"/>
+      <path d="M34 3h4m-4 36h4M70 3h4m-4 36h4" stroke="url(#gold)" stroke-width="2.6"/>
+      <path d="M-2-2H109" stroke="#f1fcff" stroke-width=".9"/>
+    </g>
+    <g id="port">
+      <circle r="6" fill="#253948" stroke="#d4e4ee" stroke-width="1.3"/>
+      <circle r="4" fill="#091122" stroke="#b08659" stroke-width=".9"/>
+      <circle r="2.6" fill="#2f577d"/>
+      <circle cx="-1" cy="-1" r="1.1" fill="#dfffff"/>
+    </g>
+    <g id="joint">
+      <path d="M-5-10H5V10H-5Z" fill="url(#bar)" stroke="#173151"/>
+      <path d="M-3-10v20M3-10v20" stroke="#d2e4fc" stroke-width="1"/>
+    </g>
+    <pattern id="foil" width="16" height="13" patternUnits="userSpaceOnUse">
+      <path d="m0 0 8 7 8-7M8 7l-3 6" stroke="#512000" stroke-opacity=".53" stroke-width=".9"/>
+      <path d="m0 1 8 7 8-7M6 13l3-6" stroke="#fff2bb" stroke-opacity=".59" stroke-width=".75"/>
+      <path d="m0 12 3-8 4 4Z" fill="#b75611" opacity=".31"/>
+    </pattern>
+  </defs>
+  <g transform="translate(177 149) rotate(-30)">
+    <!-- Array boom, pivots and the two folding solar wings. -->
+    <g transform="skewY(7)">
+      <path d="M-70-4H70V4H-70Z" fill="url(#bar)"/>
+      <path d="M-60-24-43 0l-17 24M60-21 45 0l15 21" stroke="#a7bfd8" stroke-width="1.5"/>
+      <use href="#joint" x="-41"/><use href="#joint" x="44"/>
+      <use href="#array" transform="matrix(1.065 0 -.24 1.24 -164 -26)"/>
+      <use href="#array" transform="matrix(.94 0 -.24 1.08 62 -23)"/>
+    </g>
+    <!-- Lower instrument cluster and antennas. -->
+    <path d="m-8 32-3 56m29-52 3 27" stroke="#98a9bd" stroke-width="1.15"/>
+    <path d="m-10 59-1 18" stroke="#d7e6ff" stroke-width="2"/>
+    <path d="m-17 26 36 6-3 16-10 7-25-4Z" fill="url(#alloy)"/>
+    <path d="m-18 43 26 4-2 8-25-4Z" fill="#21344b"/>
+    <path d="m-16 43 20 3" stroke="#bbd3ef"/>
+    <path d="m-19 33-3 18m2-17-2.8 13" stroke="#ddb367" stroke-width="2"/>
+    <path d="M-33-27 25-20 39-31 39 27 24 41-34 34Z" fill="url(#alloy)" stroke="#293440" stroke-width="1.4"/>
+    <path d="M-33-27-17-38 39-31 25-20Z" fill="#f4f8ff" stroke="#fff"/>
+    <path d="M-33-27 25-20 24 41-34 34Z" fill="url(#hull)" stroke="#e3ebf3"/>
+    <path d="m25-20 14-11v58L24 41Z" fill="#2a3b52"/>
+    <path d="m27-17 10-8v47l-10 10Z" fill="#10192e" stroke="#687c95"/>
+    <path d="m27-7 10-9M27 -2l10-9m-10 14 10-9M27 9l10-9M27 15l10-9M27 21l10-9M27 27l10-9" stroke="#8197b5" stroke-width="1.25"/>
+    <path d="m-31-24 53 7v47l-54-7Z" fill="url(#gold)"/>
+    <path d="m-31-24 53 7v47l-54-7Z" fill="url(#foil)"/>
+    <g transform="matrix(.99 .126 -.02 1 -5 3)">
+      <path d="M-27-12h54M-27 15h53" stroke="#523724" stroke-width="1.6"/>
+      <path d="M-27-13h54M-27 14h53" stroke="#e6e7db" stroke-width=".8"/>
+      <rect x="-14" y="-15" width="32" height="29" rx="2" fill="#34475d" stroke="#e9f2fa" stroke-width="1.4"/>
+      <rect x="-12" y="-13" width="28" height="25" fill="url(#alloy)"/>
+      <rect x="-10" y="-11" width="24" height="21" rx="1" fill="#0e1d32"/>
+      <path d="M-8-8h20M-8-6h20M-8-4h20" stroke="#96a8bb" stroke-width="1.2"/>
+      <circle cx="-6" cy="5" r="1.5" fill="#82efff"/>
+      <circle cx="-1.5" cy="5" r="1.4" fill="#6c88a2"/>
+      <use href="#port" x="-22" y="1" transform="scale(.91)"/>
+      <path d="M-26 25h52M-26 30h52" stroke="#213145" stroke-width="1.5"/>
+      <path d="M-23 27h5m2 0h5m2 0h7m2 0h5m2 0h7" stroke="#ecf4ff" stroke-width="1.2"/>
+    </g>
+    <path d="m-35-25 2 59m56-53 1 60" stroke="#effaff" stroke-width="1.6"/>
+    <path d="m-16-29 6-24h17l8 27Z" fill="url(#bar)" stroke="#6c8398" stroke-width="1.2"/>
+    <path d="m-19-30 31 4M-17-33l27 4" stroke="#f0f6fa" stroke-width="1.5"/>
+    <!-- The dish rotates independently on its mounting bracket. -->
+    <g transform="translate(-3 -56) rotate(-9)">
+      <path d="M-41-3Q-34 22-6 24Q26 25 41-3Z" fill="url(#hull)" stroke="#5d769b"/>
+      <ellipse cy="-3" rx="41" ry="16" fill="url(#dish)" stroke="#effaff" stroke-width="2"/>
+      <path d="M-39-5Q-29-19 0-18Q28-18 39-6" stroke="white" stroke-width="2"/>
+      <path d="M0 4 1-22" stroke="#364464" stroke-width="3.4"/>
+      <path d="M1 4V-22" stroke="#e5edff" stroke-width="1"/>
+      <path d="M-36 2 0-29 36 2M4 13 0-29" stroke="#465778" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M-36 1 0-30 36 1M5 13 0-29" stroke="#eef7ff" stroke-width=".85"/>
+      <rect x="-4" y="-34" width="8" height="11" rx="2" fill="url(#gold)" stroke="#554235"/>
+      <ellipse cy="-34" rx="4.4" ry="1.6" fill="#fff3c7"/>
+    </g>
+  </g>
+</svg>

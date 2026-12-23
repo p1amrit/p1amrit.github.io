@@ -34,7 +34,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #93c9ff;outline-offset:6p
 .brand{width:clamp(51px,4.1vw,68px);padding:6px 0;transition:transform .45s var(--ease)}
 .brand img{width:100%;height:auto}
 .brand:hover{transform:scale(1.07)}
-nav,.end,.actions,.tools,.btn,.quiet-link,.explore,.social,.project-links,.email{display:flex;align-items:center}
+nav,.end,.actions,.btn,.quiet-link,.social,.project-links,.email{display:flex;align-items:center}
 nav{gap:clamp(1.75rem,3.3vw,3.8rem)}
 nav a{font-size:.96rem;font-weight:550;letter-spacing:-.015em;position:relative;padding-block:12px;color:#bfc6d5;transition:color .25s}
 nav a:hover,nav a[aria-current]{color:white}
@@ -76,11 +76,6 @@ h1 span,h2 span{color:var(--blue)}
 .actions{gap:1rem}
 .actions .btn.github{padding:0;width:clamp(54px,4.1vw,63px);border-radius:50%;flex:none}
 .github .ico{width:1.375rem;height:1.375rem}
-.tools{position:absolute;bottom:clamp(26px,4svh,60px);left:50%;transform:translateX(-50%)}
-.explore{gap:13px;font-size:.875rem;color:#c5cfe1;font-weight:500;min-height:44px;transition:color .3s}
-.explore:hover{color:white}
-.mouse{width:19px;height:29px;border:1.5px solid #a9bad0;border-radius:20px;display:flex;justify-content:center}
-.mouse:before{content:"";width:2.5px;height:6px;background:#b1d7ff;border-radius:6px;margin-top:6px;animation:scrollhint 2.35s infinite}
 .copy,.details,.close{border:1px solid #ffffff47;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;transition:transform .35s var(--ease),border-color .3s,background .35s}
 .copy:hover,.close:hover,.project:hover .details{background:#6daaff26;border-color:#83b8ff}
 .enter{animation:rise .9s var(--ease) both}
@@ -88,7 +83,6 @@ h1 span,h2 span{color:var(--blue)}
 @keyframes rise{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
 @keyframes planet-in{from{opacity:.5;scale:1.09;translate:0 4%}}
 @keyframes arrive{from{opacity:0;rotate:8deg;scale:.92}}
-@keyframes scrollhint{0%{opacity:0;transform:translateY(0)}25%{opacity:1}85%,100%{opacity:0;transform:translateY(9px)}}
 @keyframes twinkle{from{opacity:.38}to{opacity:1}}
 @keyframes shoot{0%{opacity:0;transform:rotate(-28deg) translateX(0)}2%{opacity:.8}8%,100%{opacity:0;transform:rotate(-28deg) translateX(-25vw)}}
 @keyframes float{0%{transform:translate3d(-1%,1.3%,0) rotate(-4deg)}100%{transform:translate3d(1%,-1.6%,0) rotate(-8deg)}}

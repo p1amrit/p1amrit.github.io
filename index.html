@@ -18,9 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="layout.css?v=5">
-  <link rel="stylesheet" href="experience.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="layout.css?v=7">
+  <link rel="stylesheet" href="experience.css?v=7">
+  <link rel="stylesheet" href="assistant/chat.css?v=7">
   <script>
     // Never delay a deep link, history restoration or a reduced-motion visit.
     if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
@@ -29,8 +30,8 @@
       setTimeout(() => document.documentElement.classList.remove('intro-running'), 2500);
     }
   </script>
-  <script src="app.js?v=5" defer></script>
-  <script src="assistant/chat.js?v=6" type="module"></script>
+  <script src="app.js?v=7" defer></script>
+  <script src="assistant/chat.js?v=7" type="module"></script>
 </head>
 <body>
   <button id="splash" type="button" aria-label="Skip AG introduction">
@@ -42,6 +43,16 @@
   <a class="skip" href="#main">Skip to content</a>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="definitions">
     <g id="ag-mark"><path pathLength="1" d="M0 39 24 3h8l9 36h-9l-1.9-8H16l5-7h7.5l-2.6-11L9.7 39Z"/><path pathLength="1" d="M73 11H56.5C49 11 44 18 45 24.5S51 32 55 32h5.8l2.3-7H53l2.5-7H74l-7 21H54c-9.2 0-15-4.5-17-13C34 13.5 44 3 57.5 3H76Z"/></g>
+    <symbol id="chat-icon" viewBox="0 0 24 24"><path d="M12 3c5.6 0 10 3.8 10 8.7s-4.4 8.7-10 8.7a12 12 0 0 1-4.1-.7L3 21l1.3-4a8 8 0 0 1-2.3-5.3C2 6.8 6.4 3 12 3Z"/><path stroke-width="2.5" d="M7.8 12h.01M12 12h.01m4.2 0h.01"/></symbol>
+    <symbol id="ask-open" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></symbol>
+    <symbol id="ask-restore" viewBox="0 0 24 24"><path d="M20 10h-6V4M10 20v-6H4m10-4 6-6M10 14l-6 6"/></symbol>
+    <symbol id="new-chat" viewBox="0 0 24 24"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="m10 11 8-8a2.12 2.12 0 0 1 3 3l-8 8-4 1Z"/></symbol>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="location-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="private" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="ask-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5"/><path d="m12 13 3-3m-5-8h4m4.3 4.4L20 4.7"/></symbol>
+    <symbol id="ask-meeting" viewBox="0 0 24 24"><rect x="2" y="5.5" width="13" height="13" rx="2.6"/><path d="m15 10 6-3.5v11L15 14"/></symbol>
+    <symbol id="ask-compare" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></symbol>
     <symbol id="retry" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.6 7"/></symbol>
     <symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
@@ -73,7 +84,7 @@
       </nav>
       <div class="end">
         <button type="button" class="ask-trigger" aria-haspopup="dialog" aria-controls="ask-panel" hidden>
-          <span class="ai-orb" aria-hidden="true"></span>Ask Amrit
+          <svg class="ico" aria-hidden="true"><use href="#chat-icon"/></svg>Ask Amrit
         </button>
         <a class="btn outline talk" href="#contact" aria-label="Let’s talk"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg><span>Let’s talk</span></a>
         <button type="button" class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
@@ -123,9 +134,6 @@
             <span class="glint"></span>
           </div>
         </div>
-      </div>
-      <div class="tools wrap">
-        <a href="#projects" class="explore"><span class="mouse" aria-hidden="true"></span>Scroll to explore</a>
       </div>
     </section>
     <section class="section wrap" id="projects" aria-labelledby="work-title">
@@ -274,36 +282,60 @@
   <dialog id="ask-panel" aria-labelledby="ask-title" aria-describedby="ask-privacy">
     <div class="chat-shell">
       <div class="chat-head">
-        <span class="ai-orb" aria-hidden="true"></span>
+        <svg class="ico" aria-hidden="true"><use href="#chat-icon"/></svg>
         <h2 id="ask-title">Ask Amrit</h2>
         <a class="chat-resume" href="Amrit-Gupta-Resume.pdf" download aria-label="Download Resume (PDF)" title="Download Resume">
           <svg class="ico" aria-hidden="true"><use href="#download"/></svg><span>Resume</span>
         </a>
-        <button class="chat-reset" type="button" aria-label="Clear conversation" title="Clear conversation" hidden>
-          <svg class="ico" aria-hidden="true"><use href="#retry"/></svg>
+        <button class="chat-reset" type="button" aria-label="Clear conversation" title="New chat" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#new-chat"/></svg>
         </button>
-        <button class="chat-close" type="button" aria-label="Close Ask Amrit" autofocus>
+        <button class="chat-expand" type="button" aria-label="Expand chat" title="Expand chat">
+          <svg class="ico" aria-hidden="true"><use href="#ask-open"/></svg>
+        </button>
+        <button class="chat-close" type="button" aria-label="Close Ask Amrit" title="Close" autofocus>
           <svg class="ico" aria-hidden="true"><use href="#close"/></svg>
         </button>
       </div>
+      <aside class="chat-profile" aria-label="Amrit Gupta">
+        <div class="relay-sky" aria-hidden="true">
+          <span class="relay-orbit"></span>
+          <span class="relay-light"></span>
+          <img src="assets/relay.svg" alt="" decoding="async" width="360" height="278">
+        </div>
+        <svg class="chat-mark" aria-hidden="true" viewBox="0 0 76 42" fill="currentColor"><use href="#ag-mark"/></svg>
+        <div class="profile-details">
+          <p class="profile-name">Amrit Gupta</p>
+          <p class="profile-role">Full-Stack Developer</p>
+          <p class="profile-local"><svg class="ico" aria-hidden="true"><use href="#location-pin"/></svg>Lucknow, India <time></time></p>
+          <div class="profile-links">
+            <a href="https://github.com/p1amrit" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+            <a href="https://www.linkedin.com/in/p1amrit" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#in"/></svg>LinkedIn</a>
+          </div>
+        </div>
+      </aside>
       <div class="chat-body">
         <div class="chat-welcome">
-          <div class="ai-portrait" aria-hidden="true"><span class="ai-orb"></span></div>
-          <h3>Explore Amrit’s work</h3>
-          <p>Ask about a role, compare projects or see where Amrit used a technology.</p>
+          <h3>What would you<br> like to know?</h3>
+          <div class="starter-heading">
+            <p>Suggested questions</p>
+            <button class="refresh-prompts" type="button" aria-label="Show different questions" title="Show different questions">
+              <svg class="ico" aria-hidden="true"><use href="#retry"/></svg>Shuffle
+            </button>
+          </div>
         </div>
         <div class="chat-log" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div>
-        <div class="chat-suggestions" aria-label="Suggested questions"></div>
+        <div class="chat-suggestions" role="group" aria-label="Suggested questions"></div>
       </div>
       <form class="composer">
-        <div>
-          <input id="question" type="text" maxlength="300" autocomplete="off" spellcheck="false"
-            placeholder="Ask about Amrit or a project…" aria-label="Question about Amrit" enterkeyhint="send" required>
+        <div class="message-field">
+          <textarea id="question" rows="1" maxlength="300" autocomplete="off" spellcheck="false"
+            placeholder="Ask about Amrit or a project…" aria-label="Question about Amrit" enterkeyhint="send" required></textarea>
           <button class="chat-send" aria-label="Send question" disabled>
             <svg class="ico" aria-hidden="true"><use href="#send"/></svg>
           </button>
         </div>
-        <p id="ask-privacy">Runs on this device. Questions stay in this tab.</p>
+        <p id="ask-privacy"><svg class="ico" aria-hidden="true"><use href="#private"/></svg>Private chat. Questions stay on this device.</p>
       </form>
     </div>
   </dialog>
