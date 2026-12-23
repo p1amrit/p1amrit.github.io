@@ -1,3 +1,4 @@
+import {banter} from './banter.mjs?v=6';
 import {tokenize,features,correct} from './words.mjs?v=4';
 
 // Evaluate the quantized SVM decision functions using the training vocabulary.
@@ -36,7 +37,13 @@ export function answer(model,input,previous=''){
   const prior=typeof previous==='string'
     ? {ids:Object.hasOwn(projects,previous)?[previous]:[],key:previous}
     : previous;
-  const raw=correct(model,input.trim().slice(0,300));
+  const question=input.trim().slice(0,300);
+  const aside=banter(question,prior.aside);
+  if(aside){
+    // A joke is a detour. Keep the preceding subject for the next follow-up.
+    return {key:'banter',text:aside.text,items:[],sources:[],context:{...prior,aside:aside.state}};
+  }
+  const raw=correct(model,question);
   const q=raw.replace(/^(?:hi|hello|hey|namaste)\b[ ,!]+(?:amrit\b[ ,!]+)?/,'').trim()||raw;
   const words=tokenize(q);
   const named=unique(words.filter(word=>Object.hasOwn(projects,word)));
@@ -54,6 +61,7 @@ export function answer(model,input,previous=''){
   };
   const unknown=()=>result('unknown',...facts.unknown,named);
   const clarify=()=>result('clarify','Which project do you mean? I can look up VIZOR, CardPay, Folio or Luvdo.',[]);
+  if(/^(?:hi|hello|hey|namaste|yo)(?: amrit| bro| there| dude| bhai)?[.!? ]*$/.test(raw))return fact('hello');
   if(!q||unavailable.test(q))return unknown();
   // Do not infer a skill from an unrelated mention or a spelling match.
   if(/\b(?:in|use|know|with|using|knows|learn|on) go\b|\bgo (?:developer|programming|language)\b/.test(q))return unknown();
@@ -173,7 +181,6 @@ export function answer(model,input,previous=''){
     /\b(?:demo|contribution|contribute|lead|team|source code|built)\b/.test(q)))return clarify();
   if(/\b(?:programming|coding) languages?\b/.test(q))return fact('languages');
   if(/\b(?:who are you|your name|are you amrit|introduce yourself)\b/.test(q))return fact('assistant');
-  if(/^(?:hi|hello|hey|namaste)(?: amrit| bro| there)?[.!? ]*$/.test(q))return fact('hello');
   if(/\b(?:resume|cv)\b/.test(q)&&words.length<=2)return fact('resume');
   if(/^(?:what did (?:he|you|amrit) (?:build|create|make)|what has (?:he|amrit) built)[? ]*$/.test(q))return fact('projects');
   if(/^(?:how does it work|what was his role|what did he contribute|his contribution)[? ]*$/.test(q))return clarify();

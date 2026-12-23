@@ -1,4 +1,4 @@
-import {answer} from './engine.mjs?v=4';
+import {answer} from './engine.mjs?v=6';
 import {renderAnswer,typeAnswer} from './reply.mjs?v=5';
 
 const panel=document.querySelector('#ask-panel');
@@ -26,6 +26,7 @@ const related={
   internship:['What certifications does he hold?', 'What are his skills?'],
   summary:['Why hire him?', 'What challenge did he solve?'],
   pitch:['What challenge did he solve?', 'How can I contact him?'],
+  banter:['What did Amrit build?', 'What’s his tech stack?'],
   hello:['Give me a 30-second overview','Compare VIZOR and CardPay'],
   clarify:['VIZOR','CardPay','Folio','Luvdo'],
   unknown:['Show his projects', 'What’s his tech stack?', 'How can I contact him?'],

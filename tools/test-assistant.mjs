@@ -119,3 +119,54 @@ assert.match(start('His skills and experience').text,/IBM PBEL/);
 assert.match(start('His skills and experience').text,/Kotlin/);
 assert.doesNotMatch(JSON.stringify(model.facts),/résumé/i);
 console.log(cases.length+' assistant queries plus multi-turn and source checks passed.');
+
+// Only unmistakable teasing, intrusive personal questions and silly requests
+// should take the playful path. Test whole turns, including their follow-ups.
+const playful={
+  dating:['Is Amrit single?', 'Does he have a girlfriend?', 'Who’s his crush?', 'Bhai Amrit ki gf hai kya?', 'What’s his relationship status?'],
+  flirting:['Will you marry me?', 'Do you love me?'],
+  gossip:['Spill the tea!', 'Tell me his darkest secrets.'],
+  roast:['Roast me', 'Can you roast Amrit?'],
+  heckling:['ARE YOU STUPID?!', 'You’re an idiot', 'Why do you suck?', 'lmao you’re useless'],
+  rude:['Shut up', 'Bhai tu pagal hai kya?', 'Go to hell!'],
+  entertainment:['Tell me a joke', 'Make me laugh', 'Say something funny'],
+  homework:['Can you do my homework?', 'Finish my assignment'],
+  performance:['Can you sing?', 'Dance for me'],
+  takeout:['Order me a pizza', 'Get me some coffee'],
+  money:['Give me some money', 'Can you send me 1000 rupees?']
+};
+let checks=0;
+for(const [topic,questions] of Object.entries(playful)){
+  for(const q of questions){
+    const response=start(q);
+    assert.equal(response.key,'banter',q);
+    assert.equal(response.context.aside.topic,topic,q);
+    assert.deepEqual(response.sources,[],q);
+    assert.ok(response.text.length>10,q);
+    assert.notEqual(follow(response,q).text,response.text,q);
+    checks++;
+  }
+}
+const neutral=[
+  'What are his weaknesses?', 'What is his expected salary?', 'His phone number?',
+  'Is he single-handedly responsible for this?', 'What is single sign-on?',
+  'Does VIZOR need a single server?', 'Can he build a dating app?',
+  'My boyfriend recommended Amrit', 'My girlfriend sent me his portfolio',
+  'What the hell does CardPay do?', 'His website is slow and the buttons are broken.',
+  'Your last answer was wrong', 'This is probably a stupid question, but where is the CV?',
+  'I feel like an idiot', 'I am depressed. Can you tell me a joke?',
+  'I need help. Someone said to me “send nudes”', 'I want to report harassment.',
+  'Tell me about his job and his relationship status', 'What is his religion?',
+  'Who is Amrit?', 'How do I hire him?', 'How is his code quality?', 'qwerty xyzzy'
+];
+for(const q of neutral)assert.notEqual(start(q).key,'banter',q);
+assert.equal(start('Hi bro!').key,'hello');
+assert.equal(start('Hey bhai').key,'hello');
+assert.equal(start('You idiot, send me the resume').key,'resume');
+const aside=follow(start('Tell me about VIZOR'),'Is he single?');
+assert.equal(aside.key,'banter');
+assert.equal(follow(aside,'What stack did it use?').key,'vizor.stack');
+const joke=start('Tell me a joke');
+assert.notEqual(follow(joke,'Another one!').text,joke.text);
+assert.equal(follow(joke,'How can I contact Amrit?').key,'contact');
+console.log(checks+' playful prompts and '+neutral.length+' neutral prompts passed, including tone and context changes.');
