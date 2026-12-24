@@ -10,8 +10,8 @@
   background:radial-gradient(closest-side,#243ac582,#214fc240 45%,#326dff0a 80%,transparent);
 }
 .flower canvas{position:absolute;inset:0;visibility:hidden}
-.flower.rendered canvas{visibility:visible}
-.flower.rendered img,.flower-moving .globe{visibility:hidden}
+.flower.rendered canvas{visibility:inherit}
+.flower.rendered img{visibility:hidden}
 #main>.flower{position:fixed;inset:0 auto auto 0;z-index:-1;will-change:transform}
 .flower-moving .contact{
   padding-block:clamp(215px,32svh,380px) clamp(95px,15svh,180px);
@@ -26,4 +26,10 @@
 }
 @media(max-height:530px) and (orientation:landscape){
   .flower-home{top:52%;width:min(46vw,82svh)}
+}
+
+/* Avoid resampling a moving background through multiple blurs on slow GPUs. */
+.flower-lite .actions .outline{backdrop-filter:none;background-color:#081123dd}
+body:has(.flower-lite) .topbar.scrolled{
+  -webkit-backdrop-filter:none;backdrop-filter:none;background-color:#030712fa;
 }

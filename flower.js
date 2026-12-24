@@ -15,6 +15,8 @@ function lily(){
   // Tangent normals come from the neighboring rows and columns of each patch.
   function patch(rows,cols,kind,hue,point,closed=false){
     const base=vertices.length/10;
+    // Petal grids are 36 by 12. The tubes and anthers have even counts.
+    const step=kind===0?3:2;
     const grid=Array.from({length:rows+1},(_,i)=>Array.from({length:cols+1},(_,j)=>point(i/rows,j/cols)));
     for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
       const row=grid[i];
@@ -23,11 +25,9 @@ function lily(){
       vertices.push(...row[j],...unit(cross(du,dv)),i/rows,j/cols,kind,hue);
       const a=base+i*(cols+1)+j,b=a+cols+1;
       if(i<rows&&j<cols)indices.push(a,b,a+1,a+1,b,b+1);
-      // Reuse the same vertices at half resolution when frame times are high.
-      // Keep all six sides on the narrow filaments.
-      const step=cols===6?1:2;
-      if(i<rows&&j<cols&&i%2===0&&j%step===0){
-        const c=b+cols+1;
+      // The lighter mesh shares the normals of the detailed surface.
+      if(i<rows&&j<cols&&i%step===0&&j%step===0){
+        const c=a+step*(cols+1);
         coarse.push(a,c,a+step,a+step,c,c+step);
       }
     }
