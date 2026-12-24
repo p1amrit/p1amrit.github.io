@@ -11,18 +11,18 @@
   <meta property="og:title" content="Amrit Gupta — Full-Stack Developer">
   <meta property="og:description" content="Web and Android projects by Amrit Kumar Gupta, including VIZOR, CardPay, Luvdo and Folio.">
   <meta property="og:url" content="https://p1amrit.github.io/">
-  <meta property="og:image" content="https://p1amrit.github.io/assets/portfolio-preview.jpg">
+  <meta property="og:image" content="https://p1amrit.github.io/assets/portfolio-preview.jpg?v=9">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Amrit Gupta, full-stack developer. A blue space lily blooms above Earth's horizon.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=8">
-  <link rel="stylesheet" href="layout.css?v=8">
-  <link rel="stylesheet" href="experience.css?v=7">
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="layout.css?v=9">
+  <link rel="stylesheet" href="experience.css?v=9">
   <link rel="stylesheet" href="assistant/chat.css?v=7">
-  <link rel="stylesheet" href="flower.css?v=8">
+  <link rel="stylesheet" href="flower.css?v=9">
   <script>
     // Never delay a deep link, history restoration or a reduced-motion visit.
     if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
@@ -31,8 +31,8 @@
       setTimeout(() => document.documentElement.classList.remove('intro-running'), 2500);
     }
   </script>
-  <script src="app.js?v=8" defer></script>
-  <script src="assistant/chat.js?v=7" type="module"></script>
+  <script src="app.js?v=9" defer></script>
+  <script src="assistant/chat.js?v=9" type="module"></script>
   <script src="flower-scene.js?v=8" type="module"></script>
 </head>
 <body>
@@ -78,6 +78,19 @@
     <div class="bar wrap">
       <a class="brand" aria-label="Amrit Gupta home" href="#home"><svg aria-hidden="true" class="monogram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 42" fill="#fff"><use href="#ag-mark"/></svg></a>
       <nav id="navigation" aria-label="Main">
+        <svg class="nav-lily" viewBox="-12 -12 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="petal-light" x1="0" y1="1" x2="0" y2="0">
+              <stop stop-color="#848fff"/><stop offset="1" stop-color="#b0ebff"/>
+            </linearGradient>
+            <path id="petal" fill="url(#petal-light)" d="M0-1.6C-3.5-4.3-2.9-8.7 1.8-12 3-7.7 2.7-4.3 0-1.6Z"/>
+          </defs>
+          <use href="#petal"/><use href="#petal" transform="rotate(45)"/>
+          <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/>
+          <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/>
+          <use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+          <circle r="1.1" fill="#ffde99"/>
+        </svg>
         <a href="#home" aria-current="location">Home</a>
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
@@ -88,8 +101,10 @@
         <button type="button" class="ask-trigger" aria-haspopup="dialog" aria-controls="ask-panel" hidden>
           <svg class="ico" aria-hidden="true"><use href="#chat-icon"/></svg>Ask Amrit
         </button>
-        <a class="btn outline talk" href="#contact" aria-label="Let’s talk"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg><span>Let’s talk</span></a>
-        <button type="button" class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+        <a class="talk" href="#contact">Let’s talk<svg aria-hidden="true" class="ico"><use href="#up-right"/></svg></a>
+        <button type="button" class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open menu">
+          <span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"></span>
+        </button>
       </div>
       <div class="reading" aria-hidden="true"></div>
     </div>
@@ -120,11 +135,6 @@
           <div class="flower" aria-hidden="true">
             <img src="assets/lily.webp" alt="" width="1080" height="1080" fetchpriority="high">
             <canvas width="720" height="720"></canvas>
-          </div>
-        </div>
-        <div class="drift">
-          <div class="traveller">
-            <img src="assets/eva.webp" alt="" class="suit" width="1122" height="1402" decoding="async">
           </div>
         </div>
       </div>

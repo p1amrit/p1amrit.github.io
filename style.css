@@ -27,25 +27,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #93c9ff;outline-offset:6p
 .definitions{position:absolute;width:0;height:0;overflow:hidden}
 .ico{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .wrap{width:min(85%,1360px);margin-inline:auto}
-.topbar{position:fixed;top:0;left:0;width:100%;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.bar{height:var(--header);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;transition:height .45s var(--ease)}
-.topbar.scrolled,.topbar.open{background:rgba(3,6,13,.87);border-color:var(--rule);backdrop-filter:blur(12px)}
-.scrolled .bar{height:72px}
-.brand{width:clamp(51px,4.1vw,68px);padding:6px 0;transition:transform .45s var(--ease)}
-.brand img{width:100%;height:auto}
-.brand:hover{transform:scale(1.07)}
-nav,.end,.actions,.btn,.quiet-link,.social,.project-links,.email{display:flex;align-items:center}
-nav{gap:clamp(1.75rem,3.3vw,3.8rem)}
-nav a{font-size:.96rem;font-weight:550;letter-spacing:-.015em;position:relative;padding-block:12px;color:#bfc6d5;transition:color .25s}
-nav a:hover,nav a[aria-current]{color:white}
-nav a:after{position:absolute;content:"";height:2px;width:1.28rem;left:calc(50% - .64rem);bottom:3px;transform:scaleX(0);border-radius:5px;background:var(--blue);box-shadow:0 0 12px #589bff;transition:transform .4s var(--ease)}
-nav a[aria-current]:after{transform:scaleX(1)}
-.mobile-contact,.menu{display:none}
-.end{justify-self:end;gap:1rem}
+.actions,.btn,.quiet-link,.social,.project-links,.email{display:flex;align-items:center}
 .btn{position:relative;justify-content:center;gap:.68rem;border-radius:99px;padding:0 1.67rem;height:clamp(54px,4.1vw,63px);font-size:1rem;font-weight:700;letter-spacing:-.02em;white-space:nowrap;border:1px solid transparent;transition:transform .35s var(--ease),background .3s,border-color .3s,box-shadow .4s}
 .outline{border-color:#ffffff50;background:rgba(12,19,30,.34);backdrop-filter:blur(14px)}
-.talk{font-size:.94rem;font-weight:600;padding:0 1.32rem;height:46px;gap:.6rem}
-.talk .ico{width:1.12rem}
 .btn:hover{transform:translateY(-3px)}
 .outline:hover{background:rgba(96,146,226,.14);border-color:#9bc4ff}
 .fill{color:#060b13;background:#f8fbff;box-shadow:0 3px 25px #9cc8ff18}
@@ -62,9 +46,6 @@ nav a[aria-current]:after{transform:scaleX(1)}
 #stars div{position:absolute;height:2px;width:2px;top:0;left:0;border-radius:50%;animation:twinkle 6s ease-in-out infinite alternate}
 .streaks i{width:8.8vw;height:1px;position:absolute;left:55%;top:12%;background:linear-gradient(to right,#cfe7ff,transparent);transform:rotate(-28deg);opacity:0;animation:shoot 12s 1.8s linear infinite}
 .streaks i:nth-child(2){left:93%;top:16%;animation-delay:7.6s}
-.drift{height:min(11.2vw,17svh,180px);aspect-ratio:4/5;position:absolute;left:54%;top:73%;translate:-50% -50%;animation:arrive 1.9s var(--ease) both}
-.traveller{width:100%;height:100%;animation:float 9s ease-in-out infinite alternate;will-change:transform}
-.suit{width:100%;height:100%;object-fit:contain;scale:-1 1;rotate:-9deg}
 .intro{padding:calc(var(--header) + 2rem) 0 calc(100px + 2.6rem);position:relative}
 .eyebrow{font-size:clamp(.875rem,1.05vw,1rem);font-weight:650;letter-spacing:.21em;text-transform:uppercase;color:#add0ff;display:flex;align-items:center;gap:.9rem}
 .eyebrow:before{content:"";width:2.85rem;height:1.5px;background:linear-gradient(90deg,#3f86f9,#b0ddff);box-shadow:0 0 12px #448aff88}
@@ -82,10 +63,8 @@ h1 span,h2 span{color:var(--blue)}
 .enter:nth-child(2){animation-delay:70ms}.enter:nth-child(3){animation-delay:140ms}.enter:nth-child(4){animation-delay:210ms}.enter:nth-child(5){animation-delay:280ms}
 @keyframes rise{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
 @keyframes planet-in{from{opacity:.5;scale:1.09;translate:0 4%}}
-@keyframes arrive{from{opacity:0;rotate:8deg;scale:.92}}
 @keyframes twinkle{from{opacity:.38}to{opacity:1}}
 @keyframes shoot{0%{opacity:0;transform:rotate(-28deg) translateX(0)}2%{opacity:.8}8%,100%{opacity:0;transform:rotate(-28deg) translateX(-25vw)}}
-@keyframes float{0%{transform:translate3d(-1%,1.3%,0) rotate(-4deg)}100%{transform:translate3d(1%,-1.6%,0) rotate(-8deg)}}
 .section{padding-block:clamp(75px,8.8vw,150px)}
 .section+.section{border-top:1px solid var(--rule)}
 h2{font-size:clamp(2.8rem,5.1vw,5.3rem)}

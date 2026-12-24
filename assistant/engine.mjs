@@ -1,4 +1,4 @@
-import {banter} from './banter.mjs?v=6';
+import {banter} from './banter.mjs?v=9';
 import {tokenize,features,correct} from './words.mjs?v=4';
 
 // Evaluate the quantized SVM decision functions using the training vocabulary.

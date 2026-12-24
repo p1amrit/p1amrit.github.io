@@ -18,15 +18,12 @@
 }
 .flower-moving .contact:before{mask-image:linear-gradient(transparent 16%,black 47%)}
 @media(min-width:540px) and (max-width:1040px) and (orientation:landscape){
-  .drift{left:60%;top:78%}
   .flower-home{width:min(47vw,80svh);left:77%}
 }
 @media(max-width:539px),(max-width:1100px) and (orientation:portrait){
   .flower-home{left:50%;top:49%;width:100%;height:100%;container-type:size}
   .flower-home .flower{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;height:auto;width:min(100%,112cqh)}
-  .drift{left:14%;top:78%;height:min(16vw,22%);animation-duration:1.25s}
 }
 @media(max-height:530px) and (orientation:landscape){
   .flower-home{top:52%;width:min(46vw,82svh)}
-  .drift{top:81%;left:59%}
 }

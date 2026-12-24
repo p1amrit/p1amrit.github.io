@@ -35,7 +35,7 @@ const topics = [
     id:'roast',
     match:/\b(?:roast (?:me|him|amrit|yourself|this site|this website|this portfolio)|make fun of (?:me|him|amrit)|insult me|give me a roast)\b/,
     lines:[
-      'There’s an astronaut in the middle of this portfolio and somehow this conversation is the thing that went furthest off course.',
+      'Amrit built a 3D flower from scratch and you came here to get roasted by a text box.',
       'Somewhere, a perfectly good “View projects” button is wondering what it did wrong.'
     ]
   },
@@ -45,7 +45,7 @@ const topics = [
     lines:[
       'A one-line bug report with no steps to reproduce. My favorite.',
       'Excellent. I’ll put that in the feedback folder marked “vivid, but hard to act on.”',
-      'I’d ask for a second opinion, but the astronaut has been remarkably quiet.'
+      'I’d ask the lily for a second opinion, but it only responds to scrolling.'
     ]
   },
   {

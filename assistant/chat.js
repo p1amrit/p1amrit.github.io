@@ -1,4 +1,4 @@
-import {answer} from './engine.mjs?v=6';
+import {answer} from './engine.mjs?v=9';
 import {renderAnswer,typeAnswer} from './reply.mjs?v=5';
 
 const panel=document.querySelector('#ask-panel');
@@ -71,7 +71,7 @@ function completeReply(){finishTyping?.()}
 reduced.addEventListener('change',completeReply);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)completeReply()});
 function loadModel(){
-  if(!modelPromise) modelPromise=fetch(new URL('model.json?v=4',import.meta.url))
+  if(!modelPromise) modelPromise=fetch(new URL('model.json?v=9',import.meta.url))
     .then(r=>{if(!r.ok)throw Error('Model unavailable');return r.json()})
     .catch(()=>{modelPromise=null;return null});
   return modelPromise;

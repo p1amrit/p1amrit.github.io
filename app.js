@@ -8,7 +8,6 @@ const navItems = $$('nav a');
 const sections = navItems.map(a=>$(a.hash));
 const sceneStates=[];
 const hero = $('.hero');
-const drift = $('.drift');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(pointer:fine) and (min-width:821px)');
 const progress = $('.reading');
@@ -29,24 +28,30 @@ if(root.classList.contains('intro-running')){
   setTimeout(finishIntro,2200);
 } else finishIntro();
 
-// The highlight tracks the measured link, including after web fonts load.
+// The lily follows the active link in either the horizontal or vertical menu.
 function selectNav(index) {
   const link=navItems[index];
   const nav=link.parentElement;
-  nav.style.setProperty('--nav-start',link.offsetLeft+'px');
-  nav.style.setProperty('--nav-width',link.offsetWidth+'px');
-  topbar.classList.toggle('at-contact',link.hash==='#contact');
+  if(link.offsetWidth){
+    nav.style.setProperty('--nav-x',link.offsetLeft+'px');
+    nav.style.setProperty('--nav-y',(link.offsetTop+link.offsetHeight/2)+'px');
+    nav.style.setProperty('--turn',(index*90)+'deg');
+  }
+  const talk=topbar.querySelector('.talk');
+  if(link.hash==='#contact')talk.setAttribute('aria-current','location');
+  else talk.removeAttribute('aria-current');
 }
 
 function setMenu(open) {
   topbar.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',String(open));
+  menu.querySelector('.menu-label').textContent=open?'Close':'Menu';
   menu.setAttribute('aria-label',open?'Close menu':'Open menu');
 }
 menu.addEventListener('click',e=>{
   const open=!topbar.classList.contains('open');
   setMenu(open);
-  if(open && e.detail===0) navItems[0].focus({preventScroll:true});
+  if(open && e.detail===0)navItems[0].focus({preventScroll:true});
 });
 document.addEventListener('click',e=>{
   if(topbar.classList.contains('open') && !e.target.closest('.menu')) setMenu(false);
@@ -116,9 +121,6 @@ function paint(now){
   last=now;
   x+=(tx-x)*step;
   y+=(ty-y)*step;
-  // The smaller travel distance prevents the astronaut from covering the controls.
-  const shift=fine.matches?scroll*.12:Math.min(12,scroll*.045);
-  drift.style.transform='translate3d('+x.toFixed(2)+'px,'+(y+shift).toFixed(2)+'px,0)';
   if(fine.matches){
     const t=Math.min(1,scroll/height);
     $('.horizon').style.transform='translate3d('+(-x*.19).toFixed(1)+'px,'+(t*height*.087-y*.2).toFixed(1)+'px,0) scale('+(1.015+t*.085).toFixed(3)+')';
@@ -139,7 +141,6 @@ function applyMotionPreference(value) {
   if(paused){
     finishIntro();
     tx=ty=x=y=0;
-    drift.style.removeProperty('transform');
     $('.horizon').style.removeProperty('transform');
     $('#stars').style.removeProperty('transform');
   }
@@ -157,14 +158,21 @@ window.addEventListener('resize',()=>{
     tx=ty=x=y=0;
     setMenu(false);
     measure();
-  } else schedule();
+  } else {
+    if(!menu.offsetWidth && topbar.classList.contains('open'))setMenu(false);
+    schedule();
+  }
 },{passive:true});
 window.addEventListener('scroll',schedule,{passive:true});
 window.addEventListener('pageshow',measure);
 askPanel.addEventListener('close',measure);
 window.addEventListener('load',measure);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) measure()});
-if(window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+if(window.ResizeObserver){
+  const observer=new ResizeObserver(measure);
+  observer.observe(document.body);
+  observer.observe($('#navigation'));
+}
 if(document.fonts) document.fonts.ready.then(measure);
 if(window.IntersectionObserver){
   const reveal=new IntersectionObserver(entries=>{
@@ -352,7 +360,7 @@ $('.copy').addEventListener('click', async()=>{
   if(!limited){
     document.addEventListener('pointermove',e=>{
       if(!fine.matches||paused||e.pointerType!=='mouse'||dialog.open||askPanel.open)return;
-      const button=e.target.closest('.actions .btn, .talk, .quiet-link, .copy');
+      const button=e.target.closest('.actions .btn, .quiet-link, .copy');
       const tile=e.target.closest('.project');
       if(button!==focusTarget||tile!==card)clearMouse();
       focusTarget=button;card=tile;
