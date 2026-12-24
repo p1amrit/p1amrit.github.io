@@ -38,14 +38,10 @@ footer .wrap{padding-bottom:calc(2.2rem + var(--safe-b))}
 .email a{min-width:0;overflow-wrap:anywhere}
 .copy{flex:none}
 :not(.js):root :is(.copy,.reading){display:none}
-:root:not(.js) .ring b,:root:not(.js) .traveller,:root:not(.js) .streaks i,:root:not(.js) .glint{animation:none}
+:root:not(.js) .ring b,:root:not(.js) .traveller,:root:not(.js) .streaks i{animation:none}
 @supports not (background-clip:text){.role{color:#88bfff}}
 @supports not (translate:-50% -50%){.drift{transform:translate(-50%,-50%)!important}}
 .reading{position:absolute;bottom:-1px;left:0;height:2px;width:100%;pointer-events:none;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#4e80ff,#a5dbff 65%,#b49fff)}
-.glint{position:absolute;width:13%;aspect-ratio:1;left:6%;top:6%;background:radial-gradient(closest-side,white,#b5e4ffa1 20%,#5496f900);opacity:0;animation:flash 9s 1.6s ease-in-out infinite}
-.glint:before,.glint:after{content:"";position:absolute;top:49%;left:-35%;width:170%;height:2px;background:linear-gradient(90deg,transparent,white,transparent);border-radius:50%}
-.glint:after{transform:rotate(90deg) scale(.76)}
-@keyframes flash{0%,35%,62%,100%{opacity:0;transform:scale(.25) rotate(0)}46%{opacity:.93;transform:scale(1.08) rotate(35deg)}57%{opacity:.08;transform:scale(.64) rotate(71deg)}}
 @keyframes surface{from{opacity:.18;transform:translate3d(0,20px,0)}to{opacity:1;transform:none}}
 @keyframes settle{from{transform:translate3d(0,10%,0) scale(.96)}}
 @keyframes unfold{from{opacity:.15;transform:translate3d(0,10px,0) scale(.96)}}
@@ -97,13 +93,11 @@ dialog[open]{animation:rise .33s var(--ease)}
 .pips i{width:6px;height:6px;background:#45516a;border-radius:12px;transition:transform .3s var(--ease),background .3s}
 .pips i.active{background:#a4cbff;transform:scale(1.32)}
 @media(min-width:1900px){
-  .drift{left:calc(50% + 425px);height:min(64svh,670px)}
   .hero{min-height:max(100svh,880px)}
 }
 @media(max-width:1100px){
   .wrap{width:88%}
   .lead{max-width:min(24em,47vw)}
-  .drift{height:min(63svh,49vw);left:75%}
   .about{gap:5%;grid-template-columns:.85fr 1.15fr}
 }
 @media(max-width:900px){
@@ -114,7 +108,6 @@ dialog[open]{animation:rise .33s var(--ease)}
   .intro .lead{font-size:1rem}
   .actions{gap:.75rem}
   h1{font-size:8.35vw}
-  .drift{height:47vw;left:76.5%}
   .skills dl>div{grid-template-columns:1fr;gap:1.25rem}
   .skills dl{margin-top:2rem}
   .about{grid-template-columns:.78fr 1.22fr}
@@ -163,7 +156,7 @@ dialog[open]{animation:rise .33s var(--ease)}
 }
 /* The artwork owns the flexible second row, so text and buttons never cover it. */
 @media (max-width:539px), (max-width:1100px) and (orientation:portrait){
-  .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(clamp(176px,47vw,370px),1fr);align-items:stretch;isolation:isolate}
+  .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(clamp(176px,47vw,370px),1fr);align-items:stretch}
   .intro{grid-row:1;margin-inline:auto;padding:calc(var(--header) + var(--safe-t) + 24px) 0 0;padding-top:calc(var(--header) + var(--safe-t) + clamp(14px,4svh,64px))}
   .eyebrow{font-size:.82rem;line-height:1.36;gap:.68rem;letter-spacing:.18em}
   .eyebrow:before{width:2.25rem}
@@ -174,7 +167,6 @@ dialog[open]{animation:rise .33s var(--ease)}
   .actions .btn:not(.talk){width:100%;min-width:0;height:auto;min-height:51px;padding:.65em .38em;line-height:1.25;font-size:clamp(.91rem,3.95vw,1.02rem);gap:.52em;white-space:normal;text-align:center}
   .actions .ico{width:1.25em;height:1.25em}
   .scene{grid-row:2;position:relative;inset:auto;margin:0;width:100%;min-height:0;z-index:-1}
-  .drift{left:54%;top:51%;height:89%;max-height:79vw;aspect-ratio:4/5;animation-duration:1.25s}
   .horizon{inset:auto auto -5% -42%;width:177%;height:min(61%,143vw);mask-image:linear-gradient(transparent,#000 19%,#000 68%,transparent 92%);-webkit-mask-image:linear-gradient(transparent,#000 19%,#000 68%,transparent 92%)}
   .sky{background:radial-gradient(ellipse at 82% 64%,#13488b38,transparent 53%),linear-gradient(#01040a28 50%,transparent 75%,#03060c 100%)}
   #stars{mask-image:linear-gradient(black 56%,transparent 84%)}
@@ -225,7 +217,6 @@ dialog[open]{animation:rise .33s var(--ease)}
 @media (min-width:540px) and (max-width:1100px) and (orientation:landscape){
   .hero{min-height:100vh;min-height:100svh}
   .intro{padding:calc(var(--header) + var(--safe-t) + 20px) 0 calc(90px + var(--safe-b))}
-  .drift{height:min(43vw,65svh);left:77%}
   .intro .lead{max-width:49vw}
   .horizon{inset:12% 0 auto}
 }
@@ -239,7 +230,6 @@ dialog[open]{animation:rise .33s var(--ease)}
   h1{font-size:min(7.9vw,4.1rem)}
   .role{font-size:min(3.7vw,1.85rem)}
   .eyebrow{font-size:.8rem}
-  .drift{height:min(36vw,68svh);top:51%}
   .sheet-head{display:none}
   .close{right:10px;top:10px}
   dialog,.panel{max-height:95vh;max-height:95dvh}
@@ -249,7 +239,6 @@ dialog[open]{animation:rise .33s var(--ease)}
   .actions{gap:8px}
   .actions .btn:not(.talk){padding-inline:12px;font-size:.89rem;gap:.48rem}
   .intro .lead{max-width:55%}
-  .hero .drift{left:79%;height:min(38vw,63svh)}
   .role{font-size:clamp(1.32rem,3.7vw,1.7rem)}
   .intro h1{font-size:8vw}
   .sheet-head{display:none}
@@ -318,11 +307,6 @@ dialog[open]{animation:rise .33s var(--ease)}
 h1 span{color:#72afff;text-shadow:0 0 26px #568bff70}
 .role{background-image:linear-gradient(108deg,#88dbff 3%,#6dacf9 54%,#b09eff 92%)}
 .intro .lead{max-width:25em}
-.trajectory{position:absolute;left:47%;top:50%;width:162%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-33deg) scaleY(.37);border-radius:50%;border:1.6px solid #82baff42;box-shadow:0 0 12px #477fcc1a,inset 0 0 10px #568cf21c}
-.trajectory:before{content:"";position:absolute;inset:5.2%;border-radius:50%;border:1.4px dashed #9ccfff29}
-.trajectory i{position:absolute;inset:0;animation:revolve 31s linear infinite;border-radius:50%;border-top:2px solid #bddbff49}
-.trajectory i:after,.trajectory i:before{content:"";position:absolute;top:-6px;left:50%;width:9px;height:13px;border-radius:50%;background:#def5ff;box-shadow:0 0 14px 6px #7dbbff,0 0 28px 12px #277bff7a}
-.trajectory i:before{top:100%;width:6px;height:7px;box-shadow:0 0 10px 4px #94ccff}
 .traveller{transform-origin:50% 43%}
 @media(pointer:fine) and (hover:hover) and (min-width:821px){
   .actions .btn,.topbar .talk,.quiet-link,.copy{transition:translate .32s var(--ease),transform .32s var(--ease),border-color .35s,background-color .3s,color .25s;translate:var(--mx,0) var(--my,0)}
@@ -338,8 +322,6 @@ h1 span{color:#72afff;text-shadow:0 0 26px #568bff70}
 @media(max-width:539px),(orientation:portrait) and (max-width:1100px){
   .intro .lead{max-width:28em}
   .aurora{width:131%;top:36%;left:-10%}
-  .trajectory{width:153%;transform:translate(-50%,-50%) rotate(-29deg) scaleY(.35)}
-  .drift{max-height:81vw}
   .role{font-weight:600}
   .scene{isolation:isolate}
 }
@@ -387,10 +369,10 @@ h1 span{color:#72afff;text-shadow:0 0 26px #568bff70}
 .contact .email a{position:relative}
 .contact .email a:after{content:"";position:absolute;bottom:-2px;left:0;right:0;height:1px;background:#95cfff;transform-origin:left;transform:scaleX(0);transition:transform .5s var(--ease)}
 .contact .email a:hover:after{transform:scaleX(1)}
-.still .monogram path,.still .still .orbit-caption,.still .aurora,.still .glint,.still .reveal,.still .seen *{animation:none!important}
+.still .monogram path,.still .still .orbit-caption,.still .aurora,.still .reveal,.still .seen *{animation:none!important}
 .still .monogram path{stroke:none}
 .still .project:hover .cover,.still .btn:hover{transform:none}
-.lite .glint,.lite .aurora,.lite .streaks i,.lite .trajectory i,.lite #stars div{animation:none}
+.lite .aurora,.lite .streaks i,.lite #stars div{animation:none}
 @media(prefers-reduced-motion:reduce){:root .monogram path{stroke:none}}
 
 
@@ -488,7 +470,7 @@ h1 span{color:#72afff;text-shadow:0 0 26px #568bff70}
 .still .reaction,.still .experience,.still .galaxy{animation:none!important}
 
 
-/* Lighting follows the slope of the horizon, behind the astronaut. */
+/* Lighting follows the slope of the horizon. */
 .sky{
   background:radial-gradient(ellipse at 78% 42%,#193f8e44,transparent 48%),
     linear-gradient(90deg,#02050ec9,#02051180 30%,#01061115 64%,transparent 84%),
@@ -522,15 +504,6 @@ h1 span{color:#72afff;text-shadow:0 0 26px #568bff70}
 .constellation i:nth-child(4){--x:82%;--y:15%;--size:14px;animation-delay:-1s}
 .constellation i:nth-child(5){--x:43%;--y:60%;--size:10px;animation-delay:-5s}
 @keyframes glow{from{opacity:.4;scale:.75}to{opacity:1;scale:1.2}}
-.orbit-trace{
-  position:absolute;width:171%;aspect-ratio:1;left:47%;top:50%;
-  transform:translate(-50%,-50%) rotate(-33deg) scaleY(.381);
-  border-radius:50%;border:1.3px solid #94bdff25;
-  mask-image:linear-gradient(100deg,#000,transparent 41%,transparent 62%,#000);
-}
-.trajectory{border-color:#95c7ff73}
-.trajectory i{animation-delay:-5s}
-.trajectory i:after{width:8px;height:18px}
 .eyebrow{gap:.8rem;color:#abceff;font-size:clamp(.82rem,1vw,.96rem);letter-spacing:.2em}
 .eyebrow:before{display:none}
 .eyebrow .ico,.feature-label .ico{color:#95c7ff;filter:drop-shadow(0 0 9px #5395ffb8)}
@@ -558,7 +531,6 @@ h1 span{color:#72afff;text-shadow:0 0 26px #568bff70}
 @media(max-width:539px),(max-width:1100px) and (orientation:portrait){
   .sky{background:radial-gradient(ellipse at 82% 64%,#13488b38,transparent 53%),linear-gradient(#01040a28 50%,transparent 75%,#03060c 100%)}
   .sunrise{width:74%;left:29%;top:calc(105% - min(20.7%, 48.5vw));transform:translate(-50%,-50%) rotate(-17deg)}
-  .orbit-trace{width:162%;transform:translate(-50%,-50%) rotate(-29deg) scaleY(.36)}
   .hero .eyebrow{gap:.55rem}
   .eyebrow .ico{width:1rem;height:1rem}
   .actions{grid-template-columns:1.3fr 1fr auto;gap:clamp(7px,2.4vw,12px)}

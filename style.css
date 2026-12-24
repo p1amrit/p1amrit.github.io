@@ -51,9 +51,10 @@ nav a[aria-current]:after{transform:scaleX(1)}
 .fill{color:#060b13;background:#f8fbff;box-shadow:0 3px 25px #9cc8ff18}
 .fill:hover{background:#deedff;box-shadow:0 6px 35px #779cd347}
 .btn:active,.copy:active{transform:scale(.96)}
-.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:680px;min-height:max(100svh,680px);background:#01040b;overflow:hidden}
+#main{isolation:isolate}
+.hero{position:relative;display:flex;align-items:center;min-height:680px;min-height:max(100svh,680px);overflow:hidden}
 .space,.sky,#stars,.streaks{position:absolute;inset:0;pointer-events:none}
-.space{z-index:-2;overflow:hidden}
+.space{background:#01040b;z-index:-2;overflow:hidden}
 .scene{position:absolute;inset:0;pointer-events:none;z-index:-1}
 .horizon{position:absolute;inset:8% 0 auto;width:100%;height:100%;object-fit:fill;transform-origin:center bottom;mask-image:linear-gradient(transparent,#000 12%,#000 74%,transparent 92%);animation:planet-in 2.2s var(--ease) both}
 .sky{background:radial-gradient(ellipse at 81% 38%,#163f842f,transparent 45%),linear-gradient(90deg,rgba(1,4,10,.76),rgba(1,4,10,.47) 33%,rgba(1,4,10,.08) 67%,transparent 86%),linear-gradient(transparent 80%,#03060c 100%)}
@@ -61,10 +62,9 @@ nav a[aria-current]:after{transform:scaleX(1)}
 #stars div{position:absolute;height:2px;width:2px;top:0;left:0;border-radius:50%;animation:twinkle 6s ease-in-out infinite alternate}
 .streaks i{width:8.8vw;height:1px;position:absolute;left:55%;top:12%;background:linear-gradient(to right,#cfe7ff,transparent);transform:rotate(-28deg);opacity:0;animation:shoot 12s 1.8s linear infinite}
 .streaks i:nth-child(2){left:93%;top:16%;animation-delay:7.6s}
-.drift{height:44vw;height:min(66svh,44vw,840px);aspect-ratio:4/5;position:absolute;left:74.8%;top:49%;translate:-50% -50%;will-change:auto;animation:arrive 1.9s var(--ease) both}
+.drift{height:min(11.2vw,17svh,180px);aspect-ratio:4/5;position:absolute;left:54%;top:73%;translate:-50% -50%;animation:arrive 1.9s var(--ease) both}
 .traveller{width:100%;height:100%;animation:float 9s ease-in-out infinite alternate;will-change:transform}
-.tether,.suit{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
-.suit{object-fit:contain;}
+.suit{width:100%;height:100%;object-fit:contain;scale:-1 1;rotate:-9deg}
 .intro{padding:calc(var(--header) + 2rem) 0 calc(100px + 2.6rem);position:relative}
 .eyebrow{font-size:clamp(.875rem,1.05vw,1rem);font-weight:650;letter-spacing:.21em;text-transform:uppercase;color:#add0ff;display:flex;align-items:center;gap:.9rem}
 .eyebrow:before{content:"";width:2.85rem;height:1.5px;background:linear-gradient(90deg,#3f86f9,#b0ddff);box-shadow:0 0 12px #448aff88}

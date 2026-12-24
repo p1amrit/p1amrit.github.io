@@ -14,14 +14,15 @@
   <meta property="og:image" content="https://p1amrit.github.io/assets/portfolio-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Amrit Gupta, full-stack developer. An astronaut floats above Earth's blue horizon.">
+  <meta property="og:image:alt" content="Amrit Gupta, full-stack developer. A blue space lily blooms above Earth's horizon.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=7">
-  <link rel="stylesheet" href="layout.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="layout.css?v=8">
   <link rel="stylesheet" href="experience.css?v=7">
   <link rel="stylesheet" href="assistant/chat.css?v=7">
+  <link rel="stylesheet" href="flower.css?v=8">
   <script>
     // Never delay a deep link, history restoration or a reduced-motion visit.
     if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
@@ -30,8 +31,9 @@
       setTimeout(() => document.documentElement.classList.remove('intro-running'), 2500);
     }
   </script>
-  <script src="app.js?v=7" defer></script>
+  <script src="app.js?v=8" defer></script>
   <script src="assistant/chat.js?v=7" type="module"></script>
+  <script src="flower-scene.js?v=8" type="module"></script>
 </head>
 <body>
   <button id="splash" type="button" aria-label="Skip AG introduction">
@@ -114,24 +116,15 @@
         </div>
       </div>
       <div class="scene" aria-hidden="true">
+        <div class="flower-home">
+          <div class="flower" aria-hidden="true">
+            <img src="assets/lily.webp" alt="" width="1080" height="1080" fetchpriority="high">
+            <canvas width="720" height="720"></canvas>
+          </div>
+        </div>
         <div class="drift">
-          <div class="trajectory"><i></i></div>
-          <div class="orbit-trace"></div>
           <div class="traveller">
-            <svg class="tether" viewBox="0 0 500 625" fill="none">
-              <defs>
-                <linearGradient id="cord" x1="384" y1="225" x2="429" y2="62" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#182434"/><stop offset=".25" stop-color="#495a72"/><stop offset=".55" stop-color="#879dbe"/><stop offset=".8" stop-color="#384358"/><stop offset="1" stop-color="#182536"/>
-                </linearGradient>
-                <path id="cable" d="M277 187C358 199 352 257 439 256 556 255 523 77 677 88S778 227 890 219"/>
-              </defs>
-              <use href="#cable" stroke="#070b12" stroke-width="6.4"/>
-              <use href="#cable" stroke="url(#cord)" stroke-width="5"/>
-              <use href="#cable" stroke="#aecdfb" stroke-width="1.2" transform="translate(0,-2.3)" opacity=".64"/>
-              <use href="#cable" stroke="#020819" stroke-width="4" stroke-dasharray=".7 1.7" opacity=".34"/>
-            </svg>
-            <img src="assets/eva.webp" alt="" class="suit" width="1122" height="1402" fetchpriority="high">
-            <span class="glint"></span>
+            <img src="assets/eva.webp" alt="" class="suit" width="1122" height="1402" decoding="async">
           </div>
         </div>
       </div>

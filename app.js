@@ -447,7 +447,7 @@ $('.copy').addEventListener('click', async()=>{
     }
   }
   function renderSphere(){
-    if(!ctx)return;
+    if(!ctx||document.querySelector('.flower-moving'))return;
     const a=phase*1.6,cos=Math.cos(a),sin=Math.sin(a);
     ctx.clearRect(0,0,440,440);
     ctx.fillStyle='rgba(188,224,255,.69)';ctx.beginPath();
