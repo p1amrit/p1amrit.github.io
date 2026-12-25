@@ -66,3 +66,15 @@
 body:has(.flower-lite) .topbar.scrolled{
   -webkit-backdrop-filter:none;backdrop-filter:none;background-color:#030712fa;
 }
+
+/* Only the circular center of the home bloom takes input. A vertical swipe
+   or a pinch stays with the browser from the start of the gesture. */
+#main>.flower.interactive,.scene:has(.flower.interactive){z-index:1}
+.spin-flower{
+  position:absolute;inset:8%;border-radius:50%;pointer-events:auto;
+  cursor:grab;touch-action:pan-y pinch-zoom;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.spin-flower:focus-visible{outline:2px dashed #b5deff;outline-offset:4px}
+.spin-flower:active{cursor:grabbing}
+#main>.flower.turning picture,#main>.flower.turning picture:after{animation-play-state:paused}

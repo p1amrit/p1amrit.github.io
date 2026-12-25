@@ -1,9 +1,12 @@
+import {flowerInput} from './flower-input.js?v=12';
+
 const main=document.querySelector('#main');
 const home=document.querySelector('.flower-home');
 const flower=home.querySelector('.flower');
 const canvas=flower.querySelector('canvas');
 const mobile=matchMedia(flower.querySelector('source').media);
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const input=flowerInput(flower,reducedMotion);
 const hero=document.querySelector('#home');
 const projects=document.querySelector('#projects');
 const about=document.querySelector('#about');
@@ -16,6 +19,7 @@ let renderer,frame=0,dirty=true,base,clock=0,last=0;
 let px=0,py=0,aimX=0,aimY=0;
 let still=reducedMotion.matches,lite=false,small=false,slow=0;
 let track,slopes,leave,arrival,endSize,endX,endY;
+let nativeScroll,interactiveEnd;
 const pose=new Float64Array(9);
 let position=0,velocity=0;
 
@@ -46,8 +50,33 @@ function sizeBuffer(){
   const size=Math.round(Math.min(limit,Math.max(400,base*Math.min(1.65,devicePixelRatio))));
   if(canvas.width!==size)canvas.width=canvas.height=size;
 }
+function placement(x,y,diameter){
+  return 'translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) scale('+diameter/base+')';
+}
+// Let the compositor follow the scroll position even when the main thread
+// is busy. Sample the same curve used in browsers without scroll timelines.
+function animateHome(h){
+  if(!window.ScrollTimeline||!window.Animation||!('rangeEnd' in Animation.prototype))return;
+  const frames=[];
+  for(let i=0;i<=32;i++){
+    const y=leave*i/32;
+    const [cx,cy,size,spin]=sample(y);
+    frames.push({
+      transform:placement(cx,cy,size)+' rotate('+((spin-.13)*.78)+'rad)',
+      opacity:ease(clamp((leave-y)/(h*.18)))
+    });
+  }
+  try{
+    const timeline=new ScrollTimeline({source:document.scrollingElement});
+    const animation=flower.animate(frames,{timeline,rangeEnd:leave+'px'});
+    if(animation.timeline===timeline)return animation;
+    animation.cancel();
+  }catch{ /* Use the frame-driven path on partial implementations. */ }
+}
 function measure(){
   dirty=false;
+  nativeScroll?.cancel();
+  nativeScroll=null;
   const box=home.getBoundingClientRect();
   const w=document.documentElement.clientWidth,h=innerHeight;
   const startX=box.left+box.width/2,startY=box.top+box.height/2+scrollY;
@@ -66,6 +95,7 @@ function measure(){
 
   // Scroll offset, x, y, diameter, spin, pitch, bank, opacity, stem, curl.
   const initial=[0,startX,startY,base,.13,.54,.23,1,1,0];
+  interactiveEnd=p*.48;
   // On phones, finish the turn before the project heading scrolls under it.
   // Anchor the path to the hero so the browser toolbar cannot shift it.
   if(mobile.matches){
@@ -77,6 +107,7 @@ function measure(){
       [leave,stacked ? .70*w : startX,.22*p,base*.24,1.9,0,0,1,0,0]
     ];
     slopes=tangents(track);
+    nativeScroll=animateHome(h);
     return;
   }
   // On desktop the flower recedes during About. Skills has its own globe.
@@ -124,10 +155,8 @@ function update(now){
   if(dirty)measure();
   const scroll=Math.max(0,scrollY);
   const draw=mobile.matches?null:renderer;
-  const hidden=scroll>=leave&&scroll<=arrival;
-  flower.classList.toggle('resting',hidden);
-  if(hidden){
-    // No ongoing frame loop or GPU work behind the globe.
+  if(syncRegion(scroll)||(nativeScroll&&scroll<leave)){
+    // The browser animates the mobile hero. No frame loop behind the globe.
     last=0;
     return;
   }
@@ -154,14 +183,15 @@ function update(now){
       ease(clamp((scroll-arrival)/Math.min(innerHeight*.36,endSize))),0,-.06]:sample(position);
   const alpha=ending?opacity*ease(clamp(y/(endSize*.66))):
     opacity*ease(clamp((leave-scroll)/(innerHeight*.18)));
-  let bob=0,rotation='';
+  let rotation='';
   if(draw){
-    clock+=dt;
-    const chase=1-Math.exp(-dt*6.5);
+    if(!input.held)clock+=dt;
+    const chase=input.held?0:1-Math.exp(-dt*6.5);
     px+=(aimX-px)*chase;
     py+=(aimY-py)*chase;
-    bob=diameter*.007*Math.sin(clock*1.05);
-    const turn=spin+.088*clock+.29*px;
+    // Let the model float independently of its hit target and focus ring.
+    canvas.style.translate='0 '+(.7*Math.sin(clock*1.05))+'%';
+    const turn=spin+.088*clock+.29*px-input.angle;
     const roll=bank+.05*px+.038*Math.sin(.78*clock);
     const tilt=pitch+.13*py+.047*Math.sin(.73*clock);
     // Two stable sizes avoid continuously reallocating the drawing buffer.
@@ -175,9 +205,15 @@ function update(now){
     const angle=mobile.matches?(spin-.13)*.78:spin*.34+bank-.27;
     rotation=' rotate('+angle+'rad)';
   }
-  flower.style.transform='translate3d('+x+'px,'+(y+bob)+'px,0) translate(-50%,-50%) scale('+diameter/base+')'+rotation;
+  flower.style.transform=placement(x,y,diameter)+rotation;
   flower.style.opacity=alpha;
   if(draw||position!==scroll)queue();
+}
+function syncRegion(scroll){
+  input.enable(scroll<interactiveEnd);
+  const hidden=scroll>=leave&&scroll<=arrival;
+  flower.classList.toggle('resting',hidden);
+  return hidden;
 }
 function resize(){dirty=true;queue()}
 async function loadModel(){
@@ -194,6 +230,9 @@ function setup(){
   last=0;
   if(still){
     cancelAnimationFrame(frame);frame=0;
+    nativeScroll?.cancel();
+    nativeScroll=null;
+    input.enable(true);
     main.classList.remove('flower-moving','flower-lite');
     flower.classList.remove('rendered','resting');
     flower.removeAttribute('style');
@@ -204,7 +243,7 @@ function setup(){
   else if(renderer===undefined)loadModel();
   main.classList.add('flower-moving');
   main.classList.toggle('flower-lite',mobile.matches||lite);
-  main.prepend(flower);
+  hero.after(flower);
   resize();
 }
 window.addEventListener('pointermove',event=>{
@@ -213,14 +252,26 @@ window.addEventListener('pointermove',event=>{
   aimY=2*event.clientY/innerHeight-1;
 },{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>{aimX=aimY=0});
-window.addEventListener('scroll',queue,{passive:true});
-window.addEventListener('resize',resize);
+window.addEventListener('scroll',()=>{
+  // During native scrolling only crossing a section boundary needs JS.
+  if(nativeScroll&&!dirty&&scrollY<=arrival){
+    syncRegion(scrollY);
+    last=0;
+    return;
+  }
+  queue();
+},{passive:true});
+window.addEventListener('resize',()=>{
+  // Mobile address bars resize the viewport during a swipe. ResizeObserver
+  // handles real changes to the hero without rebuilding its timeline mid-swipe.
+  if(!nativeScroll||!window.ResizeObserver||scrollY>=leave)resize();
+});
 window.addEventListener('pageshow',resize);
 document.addEventListener('visibilitychange',()=>{last=0;queue()});
 document.addEventListener('close',resize,true);
 if(window.ResizeObserver){
   const observer=new ResizeObserver(resize);
-  for(const node of [hero,projects,about,skills,contact])observer.observe(node);
+  for(const node of [hero,home,projects,about,skills,contact])observer.observe(node);
 }
 canvas.addEventListener('webglcontextlost',e=>{
   e.preventDefault();renderer=null;

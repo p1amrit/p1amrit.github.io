@@ -11,6 +11,7 @@ const hero = $('.hero');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(pointer:fine) and (min-width:821px)');
 const progress = $('.reading');
+const scrollTimeline = CSS.supports('animation-timeline: scroll(root)');
 const dialog = $('#project-info');
 const splash = $('#splash');
 const askPanel = $('#ask-panel');
@@ -101,7 +102,7 @@ function paint(now){
   }
   topbar.classList.toggle('scrolled',scroll>26);
   root.classList.toggle('away',scroll>=height);
-  progress.style.transform='scaleX('+Math.min(1,scroll/limit).toFixed(5)+')';
+  if(!scrollTimeline||paused)progress.style.transform='scaleX('+Math.min(1,scroll/limit).toFixed(5)+')';
   // Touch layouts use the one-time entrance animations. Avoid changing
   // inherited styles and scaling entire sections during native scrolling.
   if(paused || !fine.matches || dialog.open || askPanel.open) return;
