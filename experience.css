@@ -147,7 +147,7 @@
 /* Section entrances, driven by native scrolling. No snapping or blocked wheel events. */
 :root{scroll-padding-top:calc(90px + var(--safe-t))}
 @media(max-width:820px){:root{scroll-padding-top:calc(74px + var(--safe-t))}}
-@media(prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (pointer:fine) and (min-width:821px){
   .js:not(.still) :is(.section,.contact){
     opacity:calc(1 - var(--depth,0) * .52);
   }
@@ -162,6 +162,8 @@
     opacity:calc(1 - var(--depth,0) * .9);
   }
   .js:not(.still) :is(.section,.contact):focus-within{opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
   .reveal.seen{animation:scene-in .78s var(--ease) backwards}
   .projects .project:nth-child(3).seen{animation-delay:.065s}
   .projects .project:nth-child(4).seen{animation-delay:.13s}

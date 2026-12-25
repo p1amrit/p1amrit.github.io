@@ -1,9 +1,8 @@
-import {createFlower} from './flower.js?v=10';
-
 const main=document.querySelector('#main');
 const home=document.querySelector('.flower-home');
 const flower=home.querySelector('.flower');
 const canvas=flower.querySelector('canvas');
+const mobile=matchMedia(flower.querySelector('source').media);
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const hero=document.querySelector('#home');
 const projects=document.querySelector('#projects');
@@ -13,7 +12,7 @@ const contact=document.querySelector('#contact');
 const dialogs=[...document.querySelectorAll('dialog')];
 const clamp=t=>Math.max(0,Math.min(1,t));
 const ease=t=>t*t*(3-2*t);
-let draw,frame=0,dirty=true,base,clock=0,last=0;
+let renderer,frame=0,dirty=true,base,clock=0,last=0;
 let px=0,py=0,aimX=0,aimY=0;
 let still=reducedMotion.matches,lite=false,small=false,slow=0;
 let track,slopes,leave,arrival,endSize,endX,endY;
@@ -60,18 +59,33 @@ function measure(){
   endX=w*.5;
   endY=c+pad-endSize*.51-12;
   const middle=Math.min(w*.39,h*.62,640);
-  base=Math.min(box.width,box.height*(stacked?1.12:1));
+  const maxHeight=stacked?(mobile.matches ? .96 : 1.12):1;
+  base=Math.min(box.width,box.height*maxHeight);
   flower.style.width=flower.style.height=base+'px';
-  sizeBuffer();
+  if(!mobile.matches&&renderer)sizeBuffer();
 
   // Scroll offset, x, y, diameter, spin, pitch, bank, opacity, stem, curl.
-  // The flower recedes during About. Skills has its own interactive globe.
+  const initial=[0,startX,startY,base,.13,.54,.23,1,1,0];
+  // On phones, finish the turn before the project heading scrolls under it.
+  // Anchor the path to the hero so the browser toolbar cannot shift it.
+  if(mobile.matches){
+    leave=p*.67;
+    arrival=Math.max(leave,c-h*.60);
+    track=[
+      initial,
+      [.37*p,stacked ? .54*w : startX-.015*w,.46*p,base*.72,.86,0,0,1,0,0],
+      [leave,stacked ? .70*w : startX,.22*p,base*.24,1.9,0,0,1,0,0]
+    ];
+    slopes=tangents(track);
+    return;
+  }
+  // On desktop the flower recedes during About. Skills has its own globe.
   const gap=a-Math.min(.46*h,.32*(a-p));
   const edge=a-.13*Math.min(h,a-p);
   leave=k-Math.min(.36*h,.49*(k-a));
   arrival=Math.max(leave,c-h*.60);
   track=[
-    [0,startX,startY,base,.13,.54,.23,1,1,0],
+    initial,
     [.37*p,stacked ? .54*w : startX-.015*w,.46*h,base*.72,.86,1.02,.02,1,.50,-.07],
     [.64*p,w*(narrow ? .69 : .65),h*(narrow ? .27 : .34),middle*.69,1.57,1.42,-.36,.94,0,-.1],
     [p-(narrow ? .20 : .10)*h,w*(narrow ? .99 : .68),.24*h,middle*.49,2.08,1.57,-.20,narrow ? .26 : .82,0,.03],
@@ -109,10 +123,11 @@ function update(now){
   last=now;
   if(dirty)measure();
   const scroll=Math.max(0,scrollY);
-  if(scroll>=leave&&scroll<=arrival){
+  const draw=mobile.matches?null:renderer;
+  const hidden=scroll>=leave&&scroll<=arrival;
+  flower.classList.toggle('resting',hidden);
+  if(hidden){
     // No ongoing frame loop or GPU work behind the globe.
-    flower.style.visibility='hidden';
-    flower.style.opacity='0';
     last=0;
     return;
   }
@@ -132,11 +147,6 @@ function update(now){
       sizeBuffer();
     }
   }
-  clock+=dt;
-  const chase=1-Math.exp(-dt*6.5);
-  px+=(aimX-px)*chase;
-  py+=(aimY-py)*chase;
-
   // Ease the rotation, but keep the center anchored above the contact text.
   const progress=ease(clamp((position-arrival)/(innerHeight*.62)));
   const [x,y,diameter,spin,pitch,bank,opacity,stem,curl]=ending?
@@ -144,15 +154,16 @@ function update(now){
       ease(clamp((scroll-arrival)/Math.min(innerHeight*.36,endSize))),0,-.06]:sample(position);
   const alpha=ending?opacity*ease(clamp(y/(endSize*.66))):
     opacity*ease(clamp((leave-scroll)/(innerHeight*.18)));
-  const bob=diameter*.007*Math.sin(clock*1.05);
-  const turn=spin+.088*clock+.29*px;
-  const roll=bank+.05*px+.038*Math.sin(.78*clock);
-  const tilt=pitch+.13*py+.047*Math.sin(.73*clock);
-  const fallback=draw?'':' rotate('+(spin*.34+bank-.27)+'rad)';
-  flower.style.visibility='visible';
-  flower.style.transform='translate3d('+x+'px,'+(y+bob)+'px,0) translate(-50%,-50%) scale('+diameter/base+')'+fallback;
-  flower.style.opacity=alpha;
+  let bob=0,rotation='';
   if(draw){
+    clock+=dt;
+    const chase=1-Math.exp(-dt*6.5);
+    px+=(aimX-px)*chase;
+    py+=(aimY-py)*chase;
+    bob=diameter*.007*Math.sin(clock*1.05);
+    const turn=spin+.088*clock+.29*px;
+    const roll=bank+.05*px+.038*Math.sin(.78*clock);
+    const tilt=pitch+.13*py+.047*Math.sin(.73*clock);
     // Two stable sizes avoid continuously reallocating the drawing buffer.
     if(lite&&(small?diameter>445:diameter<375)){
       small=!small;
@@ -160,25 +171,39 @@ function update(now){
     }
     draw(clock*.8,turn,tilt,roll,curl,stem,lite);
     if(!flower.classList.contains('rendered'))flower.classList.add('rendered');
+  }else{
+    const angle=mobile.matches?(spin-.13)*.78:spin*.34+bank-.27;
+    rotation=' rotate('+angle+'rad)';
   }
+  flower.style.transform='translate3d('+x+'px,'+(y+bob)+'px,0) translate(-50%,-50%) scale('+diameter/base+')'+rotation;
+  flower.style.opacity=alpha;
   if(draw||position!==scroll)queue();
 }
 function resize(){dirty=true;queue()}
+async function loadModel(){
+  // Phones use the high-resolution petal layers and never compile shaders.
+  renderer=null;
+  try{
+    const {createFlower}=await import('./flower.js?v=10');
+    if(mobile.matches||still){renderer=undefined;return}
+    renderer=createFlower(canvas);
+    resize();
+  }catch{ /* Keep the responsive image if WebGL or the module is unavailable. */ }
+}
 function setup(){
   last=0;
   if(still){
     cancelAnimationFrame(frame);frame=0;
     main.classList.remove('flower-moving','flower-lite');
-    flower.classList.remove('rendered');
+    flower.classList.remove('rendered','resting');
     flower.removeAttribute('style');
     home.append(flower);
     return;
   }
-  if(draw===undefined){
-    try{draw=createFlower(canvas)}catch{draw=null}
-  }
+  if(mobile.matches)flower.classList.remove('rendered');
+  else if(renderer===undefined)loadModel();
   main.classList.add('flower-moving');
-  main.classList.toggle('flower-lite',lite);
+  main.classList.toggle('flower-lite',mobile.matches||lite);
   main.prepend(flower);
   resize();
 }
@@ -198,10 +223,11 @@ if(window.ResizeObserver){
   for(const node of [hero,projects,about,skills,contact])observer.observe(node);
 }
 canvas.addEventListener('webglcontextlost',e=>{
-  e.preventDefault();draw=null;
+  e.preventDefault();renderer=null;
   flower.classList.remove('rendered');
   queue();
 });
-canvas.addEventListener('webglcontextrestored',()=>{draw=undefined;setup()});
+canvas.addEventListener('webglcontextrestored',()=>{renderer=undefined;setup()});
+mobile.addEventListener('change',setup);
 reducedMotion.addEventListener('change',event=>{still=event.matches;setup()});
 setup();

@@ -102,7 +102,9 @@ function paint(now){
   topbar.classList.toggle('scrolled',scroll>26);
   root.classList.toggle('away',scroll>=height);
   progress.style.transform='scaleX('+Math.min(1,scroll/limit).toFixed(5)+')';
-  if(paused || dialog.open || askPanel.open) return;
+  // Touch layouts use the one-time entrance animations. Avoid changing
+  // inherited styles and scaling entire sections during native scrolling.
+  if(paused || !fine.matches || dialog.open || askPanel.open) return;
   // Drive each scene directly from page position. Wheel and touch keep native inertia.
   for (let i=0;i<sections.length;i++){
     const start=bounds[i]-scroll;
@@ -121,11 +123,9 @@ function paint(now){
   last=now;
   x+=(tx-x)*step;
   y+=(ty-y)*step;
-  if(fine.matches){
-    const t=Math.min(1,scroll/height);
-    $('.horizon').style.transform='translate3d('+(-x*.19).toFixed(1)+'px,'+(t*height*.087-y*.2).toFixed(1)+'px,0) scale('+(1.015+t*.085).toFixed(3)+')';
-    $('#stars').style.transform='translate3d('+(-x*.36).toFixed(1)+'px,'+(-y*.36).toFixed(1)+'px,0)';
-  }
+  const t=Math.min(1,scroll/height);
+  $('.horizon').style.transform='translate3d('+(-x*.19).toFixed(1)+'px,'+(t*height*.087-y*.2).toFixed(1)+'px,0) scale('+(1.015+t*.085).toFixed(3)+')';
+  $('#stars').style.transform='translate3d('+(-x*.36).toFixed(1)+'px,'+(-y*.36).toFixed(1)+'px,0)';
   if(Math.abs(tx-x)+Math.abs(ty-y)>.06) schedule();
 }
 hero.addEventListener('pointermove',e=>{
