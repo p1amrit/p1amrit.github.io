@@ -1,6 +1,6 @@
 // Track the user's turn independently of the scroll path and the idle motion.
 // The same gesture controls the WebGL model and the two mobile petal layers.
-export function flowerInput(flower, reduced){
+export function flowerInput(flower, reduced, motion){
   const button=flower.querySelector('.spin-flower');
   const petals=flower.querySelector('picture');
   let drag=null,angle=0,speed=0,frame=0,last=0,moved=false;
@@ -24,7 +24,8 @@ export function flowerInput(flower, reduced){
   function scatter(count,sign){
     if(reduced.matches||!flower.animate||document.hidden)return;
     const small=matchMedia('(pointer:coarse)').matches;
-    const limit=small?9:15;
+    const limit=motion.level===2?4:motion.level===1?7:small?9:15;
+    if(motion.level===2)count=Math.ceil(count*.5);
     for(let i=0;i<count&&sparks.size<limit;i++){
       const node=document.createElement('i');
       node.className='pollen';

@@ -183,3 +183,13 @@
   @keyframes scene-in{from{opacity:.18;transform:translateY(28px) scale(.985)}}
   @keyframes heading-in{from{clip-path:inset(0 0 99% 0);translate:0 .4em}to{clip-path:inset(0 -8% -14% -8%);translate:none}}
 }
+
+/* Keep headings and skill tags together on devices under frame pressure. */
+.lite .constellation i,.sheet-open .galaxy{animation-play-state:paused}
+.reveal.simple-entry.seen{animation:soft-entry .32s var(--ease) backwards}
+@keyframes soft-entry{from{opacity:.25}}
+.reveal.simple-entry.seen :is(h2,.devices,.browser,.dice-table,dd span),
+.reveal.simple-entry.seen:is(h2){animation:none}
+.lite.scrolling .ring b{animation-play-state:paused}
+[data-quality=light] #ask-panel::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:#01040ae6}
+[data-quality=light] #ask-panel[open] .relay-sky img{animation-play-state:paused}

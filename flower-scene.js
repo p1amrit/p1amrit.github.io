@@ -1,4 +1,5 @@
-import {flowerInput} from './flower-input.js?v=13';
+import {flowerInput} from './flower-input.js?v=14';
+import {motion} from './adaptive.mjs?v=14';
 
 const main=document.querySelector('#main');
 const home=document.querySelector('.flower-home');
@@ -6,7 +7,7 @@ const flower=home.querySelector('.flower');
 const canvas=flower.querySelector('canvas');
 const mobile=matchMedia(flower.querySelector('source').media);
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const input=flowerInput(flower,reducedMotion);
+const input=flowerInput(flower,reducedMotion,motion);
 const hero=document.querySelector('#home');
 const projects=document.querySelector('#projects');
 const about=document.querySelector('#about');
@@ -18,7 +19,7 @@ const ease=t=>t*t*(3-2*t);
 let renderer,frame=0,dirty=true,base,clock=0,last=0;
 let px=0,py=0,aimX=0,aimY=0;
 const magnet=new Float32Array(3);
-let still=reducedMotion.matches,lite=false,small=false,slow=0;
+let still=reducedMotion.matches,quality=motion.level,small=false;
 let track,slopes,leave,arrival,endSize,endX,endY;
 let nativeScroll,interactiveEnd;
 const pose=new Float64Array(9);
@@ -47,7 +48,7 @@ function sample(y){
   return pose;
 }
 function sizeBuffer(){
-  const limit=lite?(small?320:520):940;
+  const limit=quality===2?(small?320:520):quality===1?720:940;
   const size=Math.round(Math.min(limit,Math.max(400,base*Math.min(1.65,devicePixelRatio))));
   if(canvas.width!==size)canvas.width=canvas.height=size;
 }
@@ -162,18 +163,18 @@ function update(now){
     return;
   }
   const ending=scroll>arrival;
-  if(!dt||ending!==(position>arrival)){
+  // In browsers without native timelines, use the same scroll position as
+  // the compositor. A phone never needs a second animation after a swipe.
+  if(mobile.matches||!dt||ending!==(position>arrival)){
     position=scroll;
     velocity=0;
   }else follow(scroll,dt);
 
-  // Keep frame delivery in step with the display. On slower GPUs lower
-  // rendering cost instead of skipping frames during a gesture.
-  if(draw&&!lite){
-    slow=dt>.025?slow+1:Math.max(0,slow-.5);
-    if(slow>=8){
-      lite=true;
-      main.classList.add('flower-lite');
+  if(draw){
+    motion.sample(now);
+    if(quality!==motion.level){
+      quality=motion.level;
+      main.classList.toggle('flower-lite',quality>0);
       sizeBuffer();
     }
   }
@@ -196,7 +197,7 @@ function update(now){
     const roll=bank+.05*px+.038*Math.sin(.78*clock);
     const tilt=pitch+.13*py+.047*Math.sin(.73*clock);
     // Two stable sizes avoid continuously reallocating the drawing buffer.
-    if(lite&&(small?diameter>445:diameter<375)){
+    if(quality===2&&(small?diameter>445:diameter<375)){
       small=!small;
       sizeBuffer();
     }
@@ -204,7 +205,7 @@ function update(now){
     magnet[0]+=(input.field.x-magnet[0])*followPointer;
     magnet[1]+=(input.field.y-magnet[1])*followPointer;
     magnet[2]+=(input.field.power-magnet[2])*followPointer;
-    draw(clock*.8,turn,tilt,roll,curl,stem,lite,magnet);
+    draw(clock*.8,turn,tilt,roll,curl,stem,quality===2,magnet);
     if(!flower.classList.contains('rendered'))flower.classList.add('rendered');
   }else{
     const angle=mobile.matches?(spin-.13)*.78:spin*.34+bank-.27;
@@ -247,7 +248,8 @@ function setup(){
   if(mobile.matches)flower.classList.remove('rendered');
   else if(renderer===undefined)loadModel();
   main.classList.add('flower-moving');
-  main.classList.toggle('flower-lite',mobile.matches||lite);
+  quality=motion.level;
+  main.classList.toggle('flower-lite',mobile.matches||quality>0);
   hero.after(flower);
   resize();
 }
@@ -258,8 +260,9 @@ window.addEventListener('pointermove',event=>{
 },{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>{aimX=aimY=0});
 window.addEventListener('scroll',()=>{
+  if(still)return;
   // During native scrolling only crossing a section boundary needs JS.
-  if(nativeScroll&&!dirty&&scrollY<=arrival){
+  if(!dirty&&scrollY<=arrival&&(nativeScroll||(mobile.matches&&scrollY>=leave))){
     syncRegion(scrollY);
     last=0;
     return;

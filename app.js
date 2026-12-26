@@ -1,4 +1,4 @@
-'use strict';
+import {motion} from './adaptive.mjs?v=14';
 const $ = (sel, node=document) => node.querySelector(sel);
 const $$ = (sel, node=document) => Array.from(node.querySelectorAll(sel));
 const root = document.documentElement;
@@ -69,6 +69,7 @@ document.addEventListener('keydown',e=>{
 root.classList.add('js');
 
 // One paint callback combines scroll and pointer changes. It stops when idle.
+let nextBoundary=0,previousBoundary=0;
 let lastNav=-1, paused=false, previousWidth=innerWidth, pending=0, readLayout=true;
 let bounds=[],height=0,docHeight=0,active=-1,tx=0,ty=0,x=0,y=0,last=0;
 function schedule(){
@@ -102,11 +103,31 @@ function paint(now){
   }
   topbar.classList.toggle('scrolled',scroll>26);
   root.classList.toggle('away',scroll>=height);
+  if(scrollTimeline&&!fine.matches&&!paused){
+    const offset=innerHeight*.32;
+    const start=current>0?Math.min(limit-2,bounds[current]-offset):0;
+    const end=current+1===bounds.length?Infinity:Math.min(limit-2,bounds[current+1]-offset);
+    previousBoundary=Math.max(start,scroll>26?26:0,scroll>=height?height:0);
+    nextBoundary=Math.min(end,scroll<=26?26:Infinity,scroll<height?height:Infinity);
+  }
   if(!scrollTimeline||paused)progress.style.transform='scaleX('+Math.min(1,scroll/limit).toFixed(5)+')';
   // Touch layouts use the one-time entrance animations. Avoid changing
   // inherited styles and scaling entire sections during native scrolling.
   if(paused || !fine.matches || dialog.open || askPanel.open) return;
-  // Drive each scene directly from page position. Wheel and touch keep native inertia.
+  // On a busy device leave the content at its natural size. Updating inherited
+  // transforms on whole sections can otherwise compete with the scroll itself.
+  if(motion.level===2){
+    if(sceneStates.length){
+      for(const section of sections){
+        section.style.removeProperty('--depth');
+        section.style.removeProperty('--direction');
+      }
+      sceneStates.length=0;
+      $('.horizon').style.removeProperty('transform');
+      $('#stars').style.removeProperty('transform');
+    }
+    return;
+  }
   for (let i=0;i<sections.length;i++){
     const start=bounds[i]-scroll;
     const end=(bounds[i+1]??docHeight)-scroll;
@@ -130,7 +151,7 @@ function paint(now){
   if(Math.abs(tx-x)+Math.abs(ty-y)>.06) schedule();
 }
 hero.addEventListener('pointermove',e=>{
-  if(!fine.matches || paused || e.pointerType==='touch')return;
+  if(!fine.matches || paused || motion.level===2 || e.pointerType==='touch')return;
   tx=(e.clientX/innerWidth-.5)*35;
   ty=(e.clientY/innerHeight-.5)*26;
   schedule();
@@ -164,7 +185,13 @@ window.addEventListener('resize',()=>{
     schedule();
   }
 },{passive:true});
-window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('scroll',()=>{
+  if(scrollTimeline&&!fine.matches&&!paused&&!readLayout){
+    const y=Math.max(0,scrollY);
+    if(y>previousBoundary&&y<nextBoundary)return;
+  }
+  schedule();
+},{passive:true});
 window.addEventListener('pageshow',measure);
 askPanel.addEventListener('close',measure);
 window.addEventListener('load',measure);
@@ -179,7 +206,11 @@ if(window.IntersectionObserver){
   const reveal=new IntersectionObserver(entries=>{
     for(const entry of entries){
       if(!entry.isIntersecting)continue;
-      if(!paused)entry.target.classList.add('seen');
+      if(!paused&&motion.level!==2){
+        // Keep the chosen entrance for this element so recovery won't replay it.
+        if(motion.level>0)entry.target.classList.add('simple-entry');
+        entry.target.classList.add('seen');
+      }
       reveal.unobserve(entry.target);
     }
   },{rootMargin:'0px 0px 36px 0px'});
@@ -390,10 +421,6 @@ $('.copy').addEventListener('click', async()=>{
 // Ambient motion. Mobile gets fewer layers, and no extra work when the scene is off screen.
 (function(){
   if (!document.createDocumentFragment) return;
-  const limited=(navigator.deviceMemory && navigator.deviceMemory<=3) ||
-      (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=3) ||
-      (navigator.connection && navigator.connection.saveData);
-  root.classList.toggle('lite',Boolean(limited));
   let focusTarget,card;
   function clearMouse(){
     if(focusTarget){
@@ -406,8 +433,9 @@ $('.copy').addEventListener('click', async()=>{
     }
     focusTarget=card=null;
   }
-  if(!limited){
+  if(matchMedia('(any-pointer:fine)').matches){
     document.addEventListener('pointermove',e=>{
+      if(motion.level>0)return clearMouse();
       if(!fine.matches||paused||e.pointerType!=='mouse'||dialog.open||askPanel.open)return;
       const button=e.target.closest('.actions .btn, .quiet-link, .copy');
       const tile=e.target.closest('.project');
@@ -491,7 +519,7 @@ $('.copy').addEventListener('click', async()=>{
   }
   choose(0);
   let phase=-.58,width=0,radiusY=0,orbFrame=0,visible=false,focused=false;
-  let drag=null,hover=false,velocity=0,previous=0,previousDraw=0,suppressClick=0,slow=0;
+  let drag=null,hover=false,velocity=0,previous=0,previousDraw=0,suppressClick=0;
   const twoPi=2*Math.PI;
   const dots3D=[];
   for(let k=1;k<24;k++){
@@ -523,7 +551,8 @@ $('.copy').addEventListener('click', async()=>{
       const z=Math.sin(a),xx=width*Math.cos(a),yy=radiusY*z;
       const ox=xx*.951+yy*.309,oy=yy*.951-xx*.309;
       b.style.transform='translate3d('+ox.toFixed(1)+'px,'+oy.toFixed(1)+'px,0) scale('+(1+.08*z).toFixed(3)+')';
-      b.style.zIndex=String(20+Math.round(z*10));
+      const order=String(20+Math.round(z*10));
+      if(b.style.zIndex!==order)b.style.zIndex=order;
     });
   }
   function sizeOrbit(){
@@ -538,13 +567,14 @@ $('.copy').addEventListener('click', async()=>{
     orbFrame=0;
     if(!visible || paused || document.hidden || dialog.open || askPanel.open || focused || hover || drag)return;
     const delta=previous?Math.min(now-previous,64):16;
-    if(delta>33 && delta<62 && ++slow>16)root.classList.add('lite');
+    motion.sample(now);
     previous=now;
-    if(now>lockUntil){
+    if(now>lockUntil&&!(motion.level>0&&motion.scrolling)){
       phase+=delta*(.000128+velocity);
       velocity*=Math.exp(-delta/260);
       drawOrbit();
-      if(now-previousDraw>(root.classList.contains('lite')?105:44)){renderSphere();previousDraw=now}
+      const interval=motion.level===2?110:motion.level===1?70:44;
+      if(now-previousDraw>=interval){renderSphere();previousDraw=now}
     }
     queue();
   }
@@ -596,7 +626,8 @@ $('.copy').addEventListener('click', async()=>{
     g.clearRect(0,0,w,h);
     g.save();g.translate(w/2,h/2);g.rotate(-.21);
     const gaussian=()=>random()+random()+random()-1.5;
-    for(let k=0;k<(limited?2100:4900);k++){
+    const count=motion.level>0?2100:4900;
+    for(let k=0;k<count;k++){
       const r=Math.sqrt(random())*746;
       const a=(k%3)*twoPi/3+2.6*Math.log(1+r*.011)+gaussian()*.28;
       const x=r*Math.cos(a)+gaussian()*33,y=r*.37*Math.sin(a)+gaussian()*48;
@@ -608,11 +639,17 @@ $('.copy').addEventListener('click', async()=>{
     }
     g.restore();
   }
-  galaxy();
   if(window.IntersectionObserver){
-    const contactWatch=new IntersectionObserver(entries=>$('.contact').classList.toggle('starry',entries[0].isIntersecting));
-    contactWatch.observe($('.contact'));
-  }
+    const contact=$('.contact');
+    const prepare=new IntersectionObserver(entries=>{
+      if(!entries[0].isIntersecting)return;
+      prepare.disconnect();
+      galaxy();
+    },{rootMargin:'600px 0px'});
+    prepare.observe(contact);
+    const contactWatch=new IntersectionObserver(entries=>contact.classList.toggle('starry',entries[0].isIntersecting));
+    contactWatch.observe(contact);
+  }else galaxy();
 })();
 
 

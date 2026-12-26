@@ -86,3 +86,8 @@ body:has(.flower-lite) .topbar.scrolled{
   background:white;box-shadow:0 0 5px 1px currentColor,0 0 14px 3px currentColor;
 }
 @media(prefers-reduced-motion:reduce){.pollen{display:none}}
+
+/* The scroll path and manual rotation always run. On a busy device freeze
+   only the two idle petal motions, then continue them from the same pose. */
+.lite.scrolling #main>.flower picture,
+.lite.scrolling #main>.flower picture:after{animation-play-state:paused}
