@@ -1,4 +1,4 @@
-import {flowerInput} from './flower-input.js?v=12';
+import {flowerInput} from './flower-input.js?v=13';
 
 const main=document.querySelector('#main');
 const home=document.querySelector('.flower-home');
@@ -17,6 +17,7 @@ const clamp=t=>Math.max(0,Math.min(1,t));
 const ease=t=>t*t*(3-2*t);
 let renderer,frame=0,dirty=true,base,clock=0,last=0;
 let px=0,py=0,aimX=0,aimY=0;
+const magnet=new Float32Array(3);
 let still=reducedMotion.matches,lite=false,small=false,slow=0;
 let track,slopes,leave,arrival,endSize,endX,endY;
 let nativeScroll,interactiveEnd;
@@ -199,7 +200,11 @@ function update(now){
       small=!small;
       sizeBuffer();
     }
-    draw(clock*.8,turn,tilt,roll,curl,stem,lite);
+    const followPointer=1-Math.exp(-dt*12);
+    magnet[0]+=(input.field.x-magnet[0])*followPointer;
+    magnet[1]+=(input.field.y-magnet[1])*followPointer;
+    magnet[2]+=(input.field.power-magnet[2])*followPointer;
+    draw(clock*.8,turn,tilt,roll,curl,stem,lite,magnet);
     if(!flower.classList.contains('rendered'))flower.classList.add('rendered');
   }else{
     const angle=mobile.matches?(spin-.13)*.78:spin*.34+bank-.27;
@@ -220,7 +225,7 @@ async function loadModel(){
   // Phones use the high-resolution petal layers and never compile shaders.
   renderer=null;
   try{
-    const {createFlower}=await import('./flower.js?v=10');
+    const {createFlower}=await import('./flower.js?v=13');
     if(mobile.matches||still){renderer=undefined;return}
     renderer=createFlower(canvas);
     resize();

@@ -1,7 +1,15 @@
-import {answer} from './engine.mjs?v=9';
+import {answer} from './engine.mjs?v=13';
 import {renderAnswer,typeAnswer} from './reply.mjs?v=5';
 
 const panel=document.querySelector('#ask-panel');
+const showcase=document.querySelector('#project-info');
+const askCase=showcase.querySelector('.ask-case');
+const caseQuestions={
+  vizor:'How does VIZOR screen sharing work?',
+  cardpay:'How was CardPay tested?',
+  luvdo:'What stack does Luvdo use?',
+  folio:'How does Folio protect privacy?'
+};
 const trigger=document.querySelector('.ask-trigger');
 const body=panel.querySelector('.chat-body');
 const welcome=panel.querySelector('.chat-welcome');
@@ -18,7 +26,7 @@ const sets=[
     ['ask-meeting','What did Amrit do on VIZOR?'],
     ['ask-timer','Give me a 30-second overview'],
     ['ask-compare','Compare VIZOR and CardPay'],
-    ['code','Which projects use WebRTC?']
+    ['work','Which project fits my role?']
   ],
   [
     ['shield','How does Folio keep files private?'],
@@ -55,6 +63,7 @@ const related={
 };
 const visited=new Set();
 function followUps(model,result){
+  if(result.prompts)return result.prompts;
   const ids=result.context.ids;
   const project=ids.length===1?ids[0]:'';
   const choices=related[result.key]||(ids.length>1?related.compare:related[project])||
@@ -184,6 +193,25 @@ async function ask(question){
     finishTyping=null;
     if(turn!==revision)return;
     label.append(copyButton(content));
+    if(model&&result.key!=='unknown'&&result.key!=='banter'&&result.key!=='thanks'){
+      const ids=result.context.ids;
+      if(ids.length>0&&ids.length<=2){
+        const actions=element('div','case-actions');
+        for(const id of ids){
+          const button=element('button','open-case','Explore '+model.projects[id].name);
+          button.type='button';
+          button.setAttribute('aria-haspopup','dialog');
+          button.setAttribute('aria-controls','project-info');
+          button.prepend(icon('grid'));
+          button.addEventListener('click',()=>{
+            completeReply();
+            document.dispatchEvent(new CustomEvent('open-project',{detail:id}));
+          });
+          actions.append(button);
+        }
+        reply.append(actions);
+      }
+    }
     addSources(reply,result.sources);
     const prompts=model?followUps(model,result):[question];
     suggest(prompts.map(q=>[null,q]));
@@ -231,19 +259,31 @@ function resize(){
   panel.classList.toggle('compact',viewport.height<=550);
 }
 function sync(){
-  document.documentElement.classList.toggle('sheet-open',panel.open);
+  document.documentElement.classList.toggle('sheet-open',panel.open||showcase.open);
   window.syncMotion?.();
 }
-trigger.addEventListener('click',()=>{
-  panel.showModal();
+function openChat(){
+  if(!panel.open)panel.showModal();
   resize();
   sync();
   loadModel();
   if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
+}
+trigger.addEventListener('click',openChat);
+document.addEventListener('ask-project',async e=>{
+  if(!Object.hasOwn(caseQuestions,e.detail))return;
+  if(panel.open)showcase.close();
+  openChat();
+  if(busy)await loadModel();
+  if(panel.open)ask(caseQuestions[e.detail]);
 });
 panel.querySelector('.chat-close').addEventListener('click',()=>panel.close());
 panel.addEventListener('click',event=>{if(event.target===panel)panel.close()});
-panel.addEventListener('close',()=>{completeReply();sync();trigger.focus({preventScroll:true})});
+panel.addEventListener('close',()=>{
+  completeReply();
+  sync();
+  if(!panel.open&&!showcase.open)trigger.focus({preventScroll:true});
+});
 window.visualViewport?.addEventListener('resize',resize);
 window.visualViewport?.addEventListener('scroll',resize);
 reset.addEventListener('click',()=>{
@@ -277,4 +317,4 @@ form.addEventListener('submit',event=>{
   input.focus({preventScroll:true});
 });
 suggest(sets[setIndex]);
-trigger.hidden=typeof panel.showModal!=='function';
+trigger.hidden=askCase.hidden=typeof panel.showModal!=='function';

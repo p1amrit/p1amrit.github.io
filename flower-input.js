@@ -5,6 +5,48 @@ export function flowerInput(flower, reduced){
   const petals=flower.querySelector('picture');
   let drag=null,angle=0,speed=0,frame=0,last=0,moved=false;
   const limit=x=>Math.max(-8,Math.min(8,x));
+  // The canvas uses normalized view coordinates. The phone layers use the
+  // same attraction in CSS pixels, only while the visitor moves a pointer.
+  const field={x:0,y:0,power:0};
+  const sparks=new Set();
+  let lastSpark=0;
+  function attract(x,y,size){
+    if(reduced.matches)return;
+    field.x=1.68*x/size;
+    field.y=-1.68*y/size;
+    field.power=Math.max(0,1-.62*Math.hypot(field.x,field.y));
+    if(!flower.classList.contains('rendered'))petals.style.translate=(x*.105*field.power)+'px '+(y*.105*field.power)+'px';
+  }
+  function relax(){
+    field.power=0;
+    petals.style.removeProperty('translate');
+  }
+  function scatter(count,sign){
+    if(reduced.matches||!flower.animate||document.hidden)return;
+    const small=matchMedia('(pointer:coarse)').matches;
+    const limit=small?9:15;
+    for(let i=0;i<count&&sparks.size<limit;i++){
+      const node=document.createElement('i');
+      node.className='pollen';
+      node.setAttribute('aria-hidden','true');
+      const a=angle+i*2.4+Math.random()*.8;
+      const radius=25+Math.random()*11;
+      node.style.left=50+radius*Math.cos(a)+'%';
+      node.style.top=50+radius*Math.sin(a)+'%';
+      node.style.color=Math.random()<.23?'#ffda92':'#aceaff';
+      const drift=sign*(.85+Math.random()*.6);
+      const x=Math.cos(a)-Math.sin(a)*drift,y=Math.sin(a)+Math.cos(a)*drift;
+      const distance=(small?22:36)*(1+Math.random());
+      flower.append(node);
+      const flight=node.animate([
+        {opacity:0,transform:'scale(.25)'},
+        {opacity:1,offset:.16,transform:'translate('+x*distance*.28+'px,'+y*distance*.28+'px) scale(1)'},
+        {opacity:0,transform:'translate('+x*distance+'px,'+(y*distance+12)+'px) scale(.14)'}
+      ],{duration:520+Math.random()*420,easing:'ease-out'});
+      sparks.add(flight);
+      flight.onfinish=flight.oncancel=()=>{sparks.delete(flight);node.remove()};
+    }
+  }
   function turn(delta){
     angle+=delta;
     petals.style.rotate=angle+'rad';
@@ -12,6 +54,7 @@ export function flowerInput(flower, reduced){
   function stop(){
     if(drag&&button.hasPointerCapture(drag.id))button.releasePointerCapture(drag.id);
     drag=null;
+    relax();
     speed=0;
     cancelAnimationFrame(frame);
     frame=0;
@@ -36,7 +79,7 @@ export function flowerInput(flower, reduced){
   }
   function nudge(direction){
     if(reduced.matches)turn(direction*Math.PI/6);
-    else spin(speed+direction*4.4);
+    else{spin(speed+direction*4.4);scatter(6,direction)}
   }
   button.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0||drag)return;
@@ -48,7 +91,14 @@ export function flowerInput(flower, reduced){
     button.setPointerCapture(e.pointerId);
   });
   button.addEventListener('pointermove',e=>{
-    if(!drag||drag.id!==e.pointerId)return;
+    if(!drag){
+      if(e.pointerType==='mouse'&&!reduced.matches){
+        const rect=button.getBoundingClientRect();
+        attract(e.clientX-rect.left-rect.width/2,e.clientY-rect.top-rect.height/2,rect.width);
+      }
+      return;
+    }
+    if(drag.id!==e.pointerId)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     const x=drag.x-drag.cx,y=drag.y-drag.cy;
     const movement=Math.hypot(dx,dy);
@@ -70,14 +120,22 @@ export function flowerInput(flower, reduced){
     }
     const ms=Math.max(1,e.timeStamp-drag.t);
     speed+=(limit(delta*1000/ms)-speed)*(1-Math.exp(-ms/35));
+    attract(x+dx,y+dy,drag.size);
     turn(delta);
+    if(Math.abs(speed)>.65&&e.timeStamp-lastSpark>75){
+      scatter(2,Math.sign(speed));
+      lastSpark=e.timeStamp;
+    }
     drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;
   });
+  button.addEventListener('pointerleave',()=>{if(!drag)relax()});
   button.addEventListener('pointerup',e=>{
     if(!drag||drag.id!==e.pointerId)return;
-    const flick=moved&&e.timeStamp-drag.t<85&&!reduced.matches?speed:0;
+    // Ease out the flick if a slow display delivers the last move late.
+    const release=Math.exp(-Math.max(0,e.timeStamp-drag.t-45)/70);
+    const flick=moved&&!reduced.matches?speed*release:0;
     stop();
-    if(Math.abs(flick)>.08)spin(flick);
+    if(Math.abs(flick)>.08){spin(flick);scatter(4,Math.sign(flick))}
   });
   for(const type of ['pointercancel','lostpointercapture']){
     button.addEventListener(type,e=>{if(drag?.id===e.pointerId)stop()});
@@ -94,11 +152,12 @@ export function flowerInput(flower, reduced){
   document.addEventListener('visibilitychange',stop);
   reduced.addEventListener('change',stop);
   return {
+    field,
     get angle(){return angle},
     get held(){return moved&&!!drag},
     enable(on){
       if(button.hidden===!on)return;
-      if(!on)stop();
+      if(!on){stop();for(const flight of sparks)flight.cancel()}
       button.hidden=!on;
       flower.classList.toggle('interactive',on);
     }

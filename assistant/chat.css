@@ -279,3 +279,13 @@
   grid-template-rows:auto minmax(0,1fr) auto;
 }
 #ask-panel.compact .chat-expand{display:none}
+
+#ask-title small{margin-left:3px;color:var(--accent);font-size:.74em;letter-spacing:0;font-weight:600}
+.case-actions{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:.55rem}
+.open-case{display:inline-flex;align-items:center;gap:8px;color:#c9e4ff;min-height:44px;font-size:.9rem;font-weight:650}
+.open-case .ico{width:16px;height:16px;color:var(--accent)}
+.open-case::after{content:"→";transition:translate .18s var(--ease)}
+.open-case:hover::after{translate:3px}
+.open-case:hover{color:white}
+.case-actions+.references{margin-top:5px}
+@media(max-width:380px){#ask-title small{display:none}}

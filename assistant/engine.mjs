@@ -1,3 +1,4 @@
+import {guide} from './guide.mjs?v=13';
 import {banter} from './banter.mjs?v=9';
 import {tokenize,features,correct} from './words.mjs?v=4';
 
@@ -33,10 +34,30 @@ const unique=list=>[...new Set(list)];
 
 // Only store topic identifiers between turns. The user's text never becomes an answer or link.
 export function answer(model,input,previous=''){
-  const {facts,projects,technologies}=model;
+  const {projects}=model;
   const prior=typeof previous==='string'
     ? {ids:Object.hasOwn(projects,previous)?[previous]:[],key:previous}
     : previous;
+  const response=respond(model,input,prior);
+  const ctx=response.context;
+  if(response.key==='projects')ctx.ids=Object.keys(projects);
+  if(response.key==='demos')ctx.ids=['vizor','folio','luvdo','cardpay'];
+  if(response.key==='thanks'||response.key==='unknown'&&!ctx.ids.length){
+    response.context=prior;
+  }else if(ctx.ids.length&&!ctx.order){
+    const sameList=ctx.ids.length===1&&prior.order?.includes(ctx.ids[0]);
+    ctx.order=sameList?prior.order:ctx.ids;
+    if(sameList){
+      if(prior.track)ctx.track=prior.track;
+      // “Compare those two” refers to the latest pair, even in a longer list.
+      if(prior.ids.length===1&&prior.ids[0]!==ctx.ids[0])ctx.pair=[prior.ids[0],ctx.ids[0]];
+      else if(prior.pair)ctx.pair=prior.pair;
+    }
+  }
+  return response;
+}
+function respond(model,input,prior){
+  const {facts,projects,technologies}=model;
   const question=input.trim().slice(0,300);
   const aside=banter(question,prior.aside);
   if(aside){
@@ -57,7 +78,7 @@ export function answer(model,input,previous=''){
     const keys=unique(extra?[key,extra]:[key]);
     const id=key.split('.')[0];
     return result(key,keys.map(k=>facts[k][0]).join('\n\n'),
-      keys.flatMap(k=>facts[k][1]),Object.hasOwn(projects,id)?[id]:[]);
+      keys.flatMap(k=>facts[k][1]),Object.hasOwn(projects,id)?[id]:key==='challenge'?['cardpay']:[]);
   };
   const unknown=()=>result('unknown',...facts.unknown,named);
   const clarify=()=>result('clarify','Which project do you mean? I can look up VIZOR, CardPay, Folio or Luvdo.',[]);
@@ -66,6 +87,26 @@ export function answer(model,input,previous=''){
   // Do not infer a skill from an unrelated mention or a spelling match.
   if(/\b(?:in|use|know|with|using|knows|learn|on) go\b|\bgo (?:developer|programming|language)\b/.test(q))return unknown();
   if(/\b(?:java|aws|azure|golang|django|php|ruby|rust|flutter|angular|vue|swift|kubernetes|c\+\+|c#)(?![a-z])/.test(q))return unknown();
+  // Resolve positions against the last ordered list even after a detail question.
+  const order=prior.order||prior.ids;
+  if(!named.length&&order.length){
+    const position=q.match(/\b(?:the )?(first|second|third|fourth|last) (?:one|project|app)\b|^(first|second|third|fourth|last)[.?! ]*$/);
+    if(position){
+      const label=position[1]||position[2];
+      const id=label==='last'?order.at(-1):order[['first','second','third','fourth'].indexOf(label)];
+      if(!id)return clarify();
+      if(!technical.test(q)&&!details.test(q)&&!tech.length)return fact(id);
+      named.push(id);
+    }
+    if(order.length>=2&&/\b(?:compare (?:those|them|both|the two|these)|both demos|their stacks|each of them)\b/.test(q)){
+      const pair=prior.pair||order.slice(0,2);
+      named.push(...(prior.ids.length>2&&!/\b(?:two|both)\b/.test(q)?prior.ids:pair));
+    }
+  }
+  if(!named.length&&!/\b(?:resume|cv|contact|email|linkedin)\b/.test(q)){
+    const guided=guide({model,q,prior,tech,result,fact,unknown});
+    if(guided)return guided;
+  }
   if(more.test(q)&&prior.key){
     const next=nextFacts[prior.key]||prior.ids[0]||'projects';
     return fact(next===prior.key?'projects':next);
@@ -88,11 +129,6 @@ export function answer(model,input,previous=''){
     &&!/(?:i am|i'm|we are|we're) looking for/.test(q))return fact('availability');
   if(!named.length&&/\b(?:ibm|pbel|internships?)\b/.test(q)&&/\b(?:during|what did|where|how long|when|experience|details)\b/.test(q))return fact('internship');
   if(!named.length && hiring.test(q) && !/\b(?:completed|ibm|pbel|past|previous|history|experience|where|when|did he|has he)\b/.test(q)){
-    if(/\b(?:backend|fastapi|python|server side)\b/.test(q))return fact('fit.backend');
-    if(/\b(?:frontend|react|nextjs|ui)\b/.test(q))return fact('fit.front');
-    if(/\b(?:kotlin|android|mobile)\b/.test(q))return fact('fit.android');
-    if(/\b(?:security|cybersecurity|appsec)\b/.test(q)&&!q.includes('intern'))return fact('fit.security');
-    if(/\b(?:software|fullstack|sde)\b/.test(q))return fact('fit.fullstack');
     if(/\bwhy\b.*\b(?:hire|shortlist|choose)\b/.test(q))return fact('pitch');
     if(/\b(?:strongest|best) projects?\b/.test(q))return fact('pitch');
   }

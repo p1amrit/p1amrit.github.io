@@ -21,8 +21,9 @@
   <link rel="stylesheet" href="style.css?v=9">
   <link rel="stylesheet" href="layout.css?v=9">
   <link rel="stylesheet" href="experience.css?v=12">
-  <link rel="stylesheet" href="assistant/chat.css?v=7">
-  <link rel="stylesheet" href="flower.css?v=12">
+  <link rel="stylesheet" href="assistant/chat.css?v=13">
+  <link rel="stylesheet" href="flower.css?v=13">
+  <link rel="stylesheet" href="showcase.css?v=13">
   <script>
     // Never delay a deep link, history restoration or a reduced-motion visit.
     if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
@@ -31,9 +32,9 @@
       setTimeout(() => document.documentElement.classList.remove('intro-running'), 2500);
     }
   </script>
-  <script src="app.js?v=12" defer></script>
-  <script src="assistant/chat.js?v=9" type="module"></script>
-  <script src="flower-scene.js?v=12" type="module"></script>
+  <script src="app.js?v=13" defer></script>
+  <script src="assistant/chat.js?v=13" type="module"></script>
+  <script src="flower-scene.js?v=13" type="module"></script>
 </head>
 <body>
   <button id="splash" type="button" aria-label="Skip AG introduction">
@@ -167,8 +168,10 @@
               <a class="details" href="#case-vizor" aria-label="View VIZOR details">Details<svg class="ico" aria-hidden="true"><use href="#plus"/></svg></a>
             </div>
           </div>
-          <div class="case" id="case-vizor">
-            <p class="story">In 2025, I led a team of four to build VIZOR. We used WebRTC for calls and Socket.IO for signaling. I added screen sharing by switching the video track mid-call, so participants stay connected. We deployed on Vercel and Render.</p>
+          <div class="case" id="case-vizor" data-category="Real-time video">
+            <p class="story">I led a team of four to build a video room guests can join with a link. No account required.</p>
+            <h4>Sharing a screen without dropping the call</h4>
+            <p class="decision">I swapped the outgoing camera track for a screen capture on the existing WebRTC connections. When sharing ends, the camera returns and everyone stays in the room.</p>
             <div class="tags"><span>React</span><span>WebRTC</span><span>Node.js</span><span>Socket.IO</span></div>
             <div class="project-links"><a class="btn fill" href="https://vizor-v1.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a><a class="btn outline" href="https://github.com/p1amrit/vizor-v3" target="_blank" rel="noopener noreferrer">View on GitHub</a><a class="btn outline" href="https://github.com/p1amrit/VIZOR" target="_blank" rel="noopener noreferrer">Earlier version</a></div>
             <a class="quiet-link close-case" href="#projects">Back to projects</a>
@@ -179,8 +182,10 @@
             <div class="devices"><img alt="" width="900" height="1727" decoding="async" loading="lazy" src="assets/amount.png"><img alt="" width="900" height="1727" decoding="async" loading="lazy" src="assets/tap.png"><img alt="" width="900" height="1727" decoding="async" loading="lazy" src="assets/confirmed.png"></div>
           </div>
           <div class="caption"><div><h3>CardPay</h3><p>Android payment simulator</p></div><a class="details" href="#case-cardpay" aria-label="View CardPay details"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></a></div>
-          <div class="case" id="case-cardpay">
-            <p class="story">I built an Android payment simulator and a merchant dashboard backed by a double-entry ledger. I tested up to 50 simultaneous refund requests against a single sale. The connected app passed 129 local tests.</p>
+          <div class="case" id="case-cardpay" data-category="Android &amp; backend">
+            <p class="story">I built an Android payment simulator and a merchant dashboard that share a double-entry ledger.</p>
+            <h4>What if two refunds arrive at once?</h4>
+            <p class="decision">I processed refunds in sequence for each sale so two requests can’t spend the same balance. I tested up to 50 simultaneous requests against one sale. The connected app passed 129 local tests.</p>
             <div class="tags"><span>Kotlin</span><span>Next.js</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span></div>
             <div class="project-links"><a class="btn fill" href="https://github.com/p1amrit/CardPay-Showcase" target="_blank" rel="noopener noreferrer">GitHub showcase</a><a class="btn outline" href="https://github.com/p1amrit/CardPay-Showcase#watch-the-demo" target="_blank" rel="noopener noreferrer">Watch demos</a><a class="btn outline" href="https://github.com/p1amrit/CardPay-Showcase/blob/main/VERIFICATION.md" target="_blank" rel="noopener noreferrer">Test results</a></div>
             <a class="quiet-link close-case" href="#projects">Back to projects</a>
@@ -189,8 +194,10 @@
         <article class="project reveal" data-id="luvdo">
           <div class="cover luvdo" aria-hidden="true"><div class="dice-table"><div class="die first"><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:2/2"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:2/2"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:2/1"></b><b style="grid-area:2/3"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i></div><div class="die second"><i><b style="grid-area:1/1"></b><b style="grid-area:1/3"></b><b style="grid-area:3/1"></b><b style="grid-area:3/3"></b></i><i><b style="grid-area:2/2"></b></i><i><b style="grid-area:1/1"></b><b style="grid-area:3/3"></b></i></div></div></div>
           <div class="caption"><div><h3>Luvdo</h3><p>Multiplayer Ludo with voice chat</p></div><a class="details" href="#case-luvdo" aria-label="View Luvdo details"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></a></div>
-          <div class="case" id="case-luvdo">
-            <p class="story">I wanted a game of online Ludo to feel like sitting around the same board. Players can talk while they play, team up in pairs and see their own pieces in the bottom-left corner. The server keeps the dice rolls and moves in sync across devices.</p>
+          <div class="case" id="case-luvdo" data-category="Multiplayer games">
+            <p class="story">I wanted online Ludo to feel like sitting around the same board, with friends talking as they play.</p>
+            <h4>One game, four points of view</h4>
+            <p class="decision">The server keeps rolls and moves in sync. Each device rotates the board locally so players always see their pieces at the bottom left. WebRTC carries the voice chat separately.</p>
             <div class="tags"><span>TypeScript</span><span>React</span><span>WebRTC</span><span>Socket.IO</span><span>Capacitor</span></div>
             <div class="project-links"><a class="btn fill" href="https://github.com/p1amrit/Luvdo" target="_blank" rel="noopener noreferrer">View on GitHub</a><a class="btn outline" href="https://luvdo.onrender.com/" target="_blank" rel="noopener noreferrer">Play Luvdo</a></div>
             <a class="quiet-link close-case" href="#projects">Back to projects</a>
@@ -199,8 +206,10 @@
         <article class="project reveal" data-id="folio">
           <div class="cover folio" aria-hidden="true"><div class="browser"><i></i><img src="assets/folio.png" width="1280" height="960" decoding="async" loading="lazy" alt=""></div></div>
           <div class="caption"><div><h3>Folio</h3><p>Local file previewer for the browser</p></div><a class="details" href="#case-folio" aria-label="View Folio details"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></a></div>
-          <div class="case" id="case-folio">
-            <p class="story">I built Folio to preview PDFs, spreadsheets, archives and code without uploading them. It reads files locally with the browser’s File API, renders PDFs with PDF.js and blocks scripted network requests.</p>
+          <div class="case" id="case-folio" data-category="Browser privacy">
+            <p class="story">I built a file viewer for people who want to open a PDF, spreadsheet, archive or code file without uploading it.</p>
+            <h4>Keeping documents on the device</h4>
+            <p class="decision">I used the browser’s File API to read files and PDF.js to draw the pages. A Content Security Policy blocks scripted network requests, so the viewer can work without an upload endpoint.</p>
             <div class="tags"><span>JavaScript</span><span>File API</span><span>PDF.js</span><span>CSS</span></div>
             <div class="project-links"><a class="btn fill" href="https://github.com/p1amrit/folio" target="_blank" rel="noopener noreferrer">View on GitHub</a><a class="btn outline" href="https://p1amrit.github.io/folio/" target="_blank" rel="noopener noreferrer">Try Folio</a></div>
             <a class="quiet-link close-case" href="#projects">Back to projects</a>
@@ -275,12 +284,17 @@
   <dialog id="project-info" aria-labelledby="project-title">
     <div class="panel">
       <button aria-label="Close project" class="close" autofocus><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button>
-      <div class="sheet-head"><span aria-hidden="true" class="grip"></span></div>
+      <div class="sheet-head">
+        <svg viewBox="0 0 76 42" aria-hidden="true" fill="currentColor"><use href="#ag-mark"/></svg>
+        <span>Selected projects</span><span class="project-count"></span>
+      </div>
       <div class="sheet-scroll"><div class="sheet-body">
       <div class="showroom"><div class="preview"></div><div class="experience" hidden></div></div>
       <div class="description">
+        <div class="project-category"></div>
         <h2 id="project-title" aria-live="polite"></h2>
         <div class="project-text"></div>
+        <button type="button" class="ask-case" hidden><svg class="ico" aria-hidden="true"><use href="#chat-icon"/></svg><span></span></button>
       </div>
       </div></div>
       <div class="pager"><button type="button" class="previous">Previous</button><span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="next">Next project</button></div>
@@ -290,7 +304,7 @@
     <div class="chat-shell">
       <div class="chat-head">
         <svg class="ico" aria-hidden="true"><use href="#chat-icon"/></svg>
-        <h2 id="ask-title">Ask Amrit</h2>
+        <h2 id="ask-title">Ask Amrit <small>2.0</small></h2>
         <a class="chat-resume" href="Amrit-Gupta-Resume.pdf" download aria-label="Download Resume (PDF)" title="Download Resume">
           <svg class="ico" aria-hidden="true"><use href="#download"/></svg><span>Resume</span>
         </a>

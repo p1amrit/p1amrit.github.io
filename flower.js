@@ -86,10 +86,11 @@ function lily(){
 const vertex=`
 attribute vec3 position, normal;
 attribute vec4 material;
-uniform vec3 angles;
+uniform vec3 angles, magnet;
 uniform float time, bloom, stem;
 varying vec3 N, P;
 varying vec4 M;
+varying float gleam;
 mat2 spin(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
 void main(){
   vec3 p=position, n=normal;
@@ -116,6 +117,12 @@ void main(){
   p.xz=yaw*p.xz; n.xz=yaw*n.xz;
   p.yz=tilt*p.yz; n.yz=tilt*n.yz;
   p.xy=roll*p.xy; n.xy=roll*n.xy;
+  // Draw the nearest petal tips toward the cursor. Apply the same field
+  // to the filaments so each tip stays with its stalk.
+  vec2 delta=magnet.xy-p.xy/(1.45*(1.-p.z*.13));
+  gleam=magnet.z*exp(-5.5*dot(delta,delta))*smoothstep(.04,.63,length(p));
+  p.xy+=delta*(.38*gleam)+magnet.xy*(.046*magnet.z);
+  p.z+=.12*gleam;
   P=p; N=n;
   float w=1.-p.z*.13;
   gl_Position=vec4(p.xy/1.45,-.24*p.z,w);
@@ -125,6 +132,7 @@ const fragment=`
 precision highp float;
 varying vec3 N,P;
 varying vec4 M;
+varying float gleam;
 uniform float stem;
 float highlight(float x,float sharp){return pow(max(x,0.),sharp);}
 void main(){
@@ -165,7 +173,7 @@ void main(){
     color=tint*(.67+.52*light)+ice*(spec+.33*strip+rim*.5);
     if(M.z>1.5)color+=mix(vec3(.56,.39,.3),vec3(.28,.22,.14),M.w);
   }
-  gl_FragColor=vec4(color,alpha);
+  gl_FragColor=vec4(color+gleam*vec3(.06,.14,.20),alpha);
 }
 `;
 
@@ -194,12 +202,13 @@ export function createFlower(canvas){
     gl.enableVertexAttribArray(id);
     gl.vertexAttribPointer(id,size,gl.FLOAT,false,40,offset*4);
   }
-  const [angles,clock,open,length]=['angles','time','bloom','stem'].map(name=>gl.getUniformLocation(program,name));
+  const [angles,clock,open,length,field]=['angles','time','bloom','stem','magnet'].map(name=>gl.getUniformLocation(program,name));
   gl.enable(gl.DEPTH_TEST);
-  return (time,spin,tilt,roll,bloom,stem,lite=false)=>{
+  return (time,spin,tilt,roll,bloom,stem,lite=false,magnet)=>{
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform3f(angles,spin,tilt,roll);
+    if(magnet)gl.uniform3fv(field,magnet);
     gl.uniform1f(clock,time);
     gl.uniform1f(open,bloom);
     gl.uniform1f(length,stem);

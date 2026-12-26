@@ -226,11 +226,41 @@ const sheet=$('.sheet-scroll');
 const sheetBody=$('.sheet-body');
 const dots=$$('.pips i');
 let selected=0, opener=null, swipe=null, gripY=null;
+// Match the selected card to its full-screen position without animating layout.
+let flight;
+function expandCover(from){
+  if(paused||!from?.width||!dialog.animate)return;
+  const preview=$('.showroom .preview');
+  const to=preview.getBoundingClientRect();
+  if(!to.width||!to.height)return;
+  const copy=preview.cloneNode(true);
+  copy.classList.add('flying-cover');
+  Object.assign(copy.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'});
+  dialog.append(copy);
+  preview.style.visibility='hidden';
+  const timing={duration:570,easing:'cubic-bezier(.2,.82,.22,1)'};
+  flight=copy.animate([
+    {transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale('+(from.width/to.width)+','+(from.height/to.height)+')',borderRadius:'26px'},
+    {transform:'none',borderRadius:'0'}
+  ],timing);
+  flight.onfinish=flight.oncancel=()=>{
+    copy.remove();
+    preview.style.visibility='';
+    flight=null;
+  };
+  $('.description',dialog).animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{...timing,delay:100,fill:'backwards'});
+}
 function selectProject(index,direction=0){
+  flight?.cancel();
   selected=(index+projects.length)%projects.length;
   const article=projects[selected];
   const details=$('.case',article).cloneNode(true);
   $('.close-case',details).remove();
+  dialog.dataset.project=article.dataset.id;
+  $('.project-category',dialog).textContent=details.dataset.category;
+  const number=n=>String(n).padStart(2,'0');
+  $('.project-count',dialog).textContent=number(selected+1)+' / '+number(projects.length);
+  $('.ask-case span',dialog).textContent='Ask Amrit about '+$('h3',article).textContent;
   const visual=$('.cover',article).cloneNode(true);
   $$('img',visual).forEach(img=>{img.loading='eager'});
   const preview=$('.preview');
@@ -255,17 +285,34 @@ function stepProject(direction){selectProject(selected+direction,direction)}
 function dismiss(){
   if(dialog.open)dialog.close();
 }
+function showProject(index,button,from){
+  selectProject(index);
+  opener=button;
+  dialog.showModal();
+  root.classList.add('sheet-open');
+  window.syncMotion?.();
+  expandCover(from);
+}
 if(typeof dialog.showModal==='function'){
+  document.addEventListener('open-project',e=>{
+    const index=projects.findIndex(p=>p.dataset.id===e.detail);
+    if(index<0)return;
+    if(dialog.open){
+      askPanel.close();
+      // Returning to the same case keeps the visitor's demo state intact.
+      if(index!==selected)selectProject(index);
+      $('.close',dialog).focus({preventScroll:true});
+    }else showProject(index,document.activeElement);
+  });
+  $('.ask-case',dialog).addEventListener('click',()=>{
+    document.dispatchEvent(new CustomEvent('ask-project',{detail:dialog.dataset.project}));
+  });
   projects.forEach((article,i)=>{
     const link=$('.details',article);
     link.setAttribute('aria-haspopup','dialog');
     link.addEventListener('click',e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-      selectProject(i);
-      opener=link;
-      dialog.showModal();
-      root.classList.add('sheet-open');
-      if(window.syncMotion)window.syncMotion();
+      showProject(i,link,$('.cover',article).getBoundingClientRect());
       e.preventDefault();
     });
   });
@@ -274,11 +321,12 @@ if(typeof dialog.showModal==='function'){
   $('.close').addEventListener('click',dismiss);
   dialog.addEventListener('click',e=>{if(e.target===dialog)dismiss()});
   dialog.addEventListener('close',()=>{
-    root.classList.remove('sheet-open');
+    flight?.cancel();
+    root.classList.toggle('sheet-open',askPanel.open);
     if(window.syncMotion)window.syncMotion();
     swipe=null;
     if(window.disposeDemo)window.disposeDemo();
-    if(opener)opener.focus({preventScroll:true});
+    if(opener&&!askPanel.open)opener.focus({preventScroll:true});
     measure();
   });
   dialog.addEventListener('keydown',e=>{
@@ -577,11 +625,11 @@ $('.copy').addEventListener('click', async()=>{
     cardpay:{
       title:'Try a refund',
       markup:'<div class="receipt"><span class="receipt-label">Simulated payment</span><strong class="balance">₹1,000</strong><span>Available to refund</span><div class="receipt-track"><i></i></div><p class="readout" role="status">Sale recorded</p></div>',
-      controls:['Refund ₹300','Refund ₹200','Reset'],
+      controls:['Refund ₹300','Refund ₹200','Refund ₹600','Reset'],
       init(stage,buttons){
         let amount=1000;
         buttons.forEach((button,i)=>button.onclick=()=>{
-          const value=[300,200,0][i];
+          const value=[300,200,600,0][i];
           const accepted=value<=amount;
           if(!value)amount=1000;
           else if(accepted)amount-=value;
@@ -592,10 +640,21 @@ $('.copy').addEventListener('click', async()=>{
       }
     },
     vizor:{
-      title:'Try reactions',
+      title:'Try the meeting room',
       markup:'<div class="meeting"><div class="speaker"><span>AG</span><small>You</small></div><div class="speaker"><span>G</span><small>Guest</small></div></div><p class="readout" role="status">Simulated meeting</p>',
-      controls:['Wave','Applaud','Celebrate'],
+      controls:['Wave','Applaud','Celebrate','Share screen'],
       init(stage,buttons){
+        const share=buttons.pop();
+        share.setAttribute('aria-pressed','false');
+        share.onclick=()=>{
+          const speaker=$('.speaker',stage);
+          const sharing=speaker.classList.toggle('presenting');
+          $('span',speaker).textContent=sharing?'VIZOR':'AG';
+          $('small',speaker).textContent=sharing?'Your screen':'You';
+          share.textContent=sharing?'Stop sharing':'Share screen';
+          share.setAttribute('aria-pressed',String(sharing));
+          $('.readout',stage).textContent=sharing?'Screen track active · Guest stays connected':'Camera restored · Guest stays connected';
+        };
         buttons.forEach((button,i)=>button.onclick=()=>{
           const icon=['👋','👏','🎉'][i];
           const status=$('.readout',stage);
@@ -691,12 +750,13 @@ $('.copy').addEventListener('click', async()=>{
     }
     toggle.textContent=model.title;toggle.setAttribute('aria-expanded','false');
     toggle.onclick=()=>{
+      flight?.cancel();
       const open=show.hidden;
       show.hidden=!open;
       $('.preview').hidden=open;
       toggle.textContent=open?'Back to cover':model.title;
       toggle.setAttribute('aria-expanded',String(open));
-      if(sheet.scrollTop>40)sheet.scrollTop=0;
+      sheet.scrollTop=0;
     };
   };
 })();

@@ -78,3 +78,11 @@ body:has(.flower-lite) .topbar.scrolled{
 .spin-flower:focus-visible{outline:2px dashed #b5deff;outline-offset:4px}
 .spin-flower:active{cursor:grabbing}
 #main>.flower.turning picture,#main>.flower.turning picture:after{animation-play-state:paused}
+/* Light follows a turn, with a bounded number of short-lived sparks. */
+.flower:not(.rendered) picture{transition:translate .46s var(--ease)}
+.flower.turning picture{transition-duration:.12s}
+.flower .pollen{
+  position:absolute;width:4px;height:4px;border-radius:50%;pointer-events:none;
+  background:white;box-shadow:0 0 5px 1px currentColor,0 0 14px 3px currentColor;
+}
+@media(prefers-reduced-motion:reduce){.pollen{display:none}}
